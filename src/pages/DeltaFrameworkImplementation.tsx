@@ -201,7 +201,7 @@ const DeltaFrameworkImplementation = () => {
             </blockquote>
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
-            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <div className="space-y-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               <p>
                 DELTA comes from Tom Davenport, Jeanne Harris and Bob Morison's <em>Analytics at Work</em>. It names five things
                 an organization needs to compete on analytics: accessible, high-quality <strong className="text-foreground">Data</strong>,
@@ -227,7 +227,7 @@ const DeltaFrameworkImplementation = () => {
           <ScrollReveal>
             <p className="eyebrow">Starting point</p>
             <h2 className="mt-3">One company, two versions of the numbers.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               The merged company needed one view of the business, and leaders who trusted it.
             </p>
           </ScrollReveal>
@@ -352,7 +352,7 @@ const DeltaFrameworkImplementation = () => {
           <ScrollReveal>
             <SectionHeading eyebrow="Hard problems" title="Three challenges, and how we met them" />
           </ScrollReveal>
-          <StaggerContainer className="grid gap-6 md:grid-cols-3">
+          <StaggerContainer className="grid gap-6 lg:grid-cols-3">
             {problems.map((pr) => (
               <StaggerItem key={pr.title} className="h-full">
                 <div className="surface-card h-full p-7">
@@ -376,7 +376,7 @@ const DeltaFrameworkImplementation = () => {
             <h2>The culture that made AI agents work.</h2>
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
-            <p className="text-lg leading-relaxed text-navy-muted">
+            <p className="max-w-measure text-lg leading-relaxed text-navy-muted">
               Data literacy, governance discipline and certified metrics turned out to be the prerequisites for AI agents. Agents
               that draft models and metric definitions need a governed layer to write into, and a team that already trusts
               certified data learns to trust governed agent output much faster.

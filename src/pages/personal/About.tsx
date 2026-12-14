@@ -28,7 +28,7 @@ const About = () => {
             <Portrait className="mx-0" />
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
-            <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <div className="max-w-measure space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
                 I started as an intelligence analyst in the U.S. Army, moved into software engineering, and then spent a
                 decade with Practice Velocity and Experity, a healthcare SaaS company, leading software development and later
@@ -83,7 +83,7 @@ const About = () => {
                       <p className="font-mono text-sm text-muted-foreground">{job.period}</p>
                       <p className="mt-1 font-semibold text-foreground">{job.org}</p>
                     </div>
-                    <div className="max-w-3xl">
+                    <div className="max-w-measure">
                       <h3>{job.role}</h3>
                       {job.summary && <p className="mt-2 leading-relaxed text-muted-foreground">{job.summary}</p>}
                       {job.points.length > 0 && (
@@ -111,7 +111,7 @@ const About = () => {
           <ScrollReveal>
             <SectionHeading eyebrow="Skills" title="What I bring" />
           </ScrollReveal>
-          <StaggerContainer className="grid gap-6 md:grid-cols-3">
+          <StaggerContainer className="grid gap-6 lg:grid-cols-3">
             {competencies.map((group) => (
               <StaggerItem key={group.title} className="h-full">
                 <div className="surface-card h-full p-7">

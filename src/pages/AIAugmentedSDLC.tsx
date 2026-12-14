@@ -153,7 +153,7 @@ const AIAugmentedSDLC = () => {
             </blockquote>
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
-            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <div className="space-y-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               <p>
                 In most engineering organizations the constraint is build capacity: the team ships as fast as it can write code,
                 tests and documentation. An AI-augmented organization moves that constraint to{" "}
@@ -204,12 +204,12 @@ const AIAugmentedSDLC = () => {
           <ScrollReveal>
             <p className="eyebrow">In production</p>
             <h2 className="mt-3">Seven specialist agents, one rule: a person merges.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               I first ran this model with a data and analytics engineering team. Seven domain-specialized agents drafted the
               team's everyday artifacts and opened pull requests for engineers to review. Each was piloted on low-risk work, held
               to full production review, and expanded only after it earned the team's trust.
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-measure text-lg leading-relaxed text-muted-foreground">
               The same approach works for other teams: if a team produces something a person can review, an agent can draft it.
             </p>
           </ScrollReveal>
@@ -303,7 +303,7 @@ const AIAugmentedSDLC = () => {
           <ScrollReveal>
             <p className="eyebrow">People</p>
             <h2 className="mt-3">Every role changes. None of them goes away.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               An AI-augmented SDLC is an organization design problem as much as a technical one. The work moves toward judgment,
               and every role needs to know what that means for them.
             </p>
@@ -376,7 +376,7 @@ const AIAugmentedSDLC = () => {
           <ScrollReveal>
             <p className="eyebrow">Measures</p>
             <h2 className="mt-3">What to measure, and what not to.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               Track whether agent work gets accepted, how fast it moves, and whether it holds up, and share those numbers with the
               team. Volume metrics reward the wrong behavior.
             </p>
