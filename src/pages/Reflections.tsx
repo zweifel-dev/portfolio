@@ -45,7 +45,7 @@ const Reflections = () => {
 
       <section className="page-section">
         <div className="page-container">
-          <ol className="mx-auto max-w-4xl">
+          <ol className="mx-auto max-w-[46rem]">
             {reflections.map((reflection, index) => (
               <li key={reflection.title} className="border-t py-12 first:border-t-0 first:pt-0 lg:py-14">
                 <ScrollReveal>

@@ -44,7 +44,7 @@ export const RelatedWork = ({ routes }: { routes: string[] }) => {
             </Link>
           }
         />
-        <StaggerContainer className="grid gap-6 md:grid-cols-3">
+        <StaggerContainer className="grid gap-6 lg:grid-cols-3">
           {items.map((item) => (
             <StaggerItem key={item.to} className="h-full">
               <Link to={item.to} className="surface-card group flex h-full flex-col p-7">

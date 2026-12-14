@@ -82,7 +82,7 @@ const Company = () => (
     <section className="page-section border-t bg-muted">
       <div className="page-container">
         <p className="eyebrow mb-3">Customers and reviewers</p>
-        <p className="max-w-3xl text-lg leading-relaxed">
+        <p className="max-w-measure text-lg leading-relaxed">
           Looking for a product's privacy policy, terms or how to delete your data? Everything is on the{" "}
           <Link to="/support" className="font-medium text-primary underline-offset-4 hover:underline">
             Support page

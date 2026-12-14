@@ -22,7 +22,7 @@ const AiTraining = () => {
       <section className="page-section border-t">
         <div className="page-container">
           <SectionHeading eyebrow="Format" title="Hands-on labs" />
-          <ul className="grid gap-6 md:grid-cols-4">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {format.map((f) => (
               <li key={f.title} className="border-t-2 border-accent pt-5">
                 <h3>{f.title}</h3>

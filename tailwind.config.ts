@@ -14,6 +14,8 @@ export default {
       },
     },
     extend: {
+      // Comfortable line length for running text (about 75 to 80 characters of body copy)
+      maxWidth: { measure: "40rem" },
       colors: {
 				project: {
 					ma: { bg: "hsl(var(--project-ma-bg))", ink: "hsl(var(--project-ma-ink))", accent: "hsl(var(--project-ma-accent))" },

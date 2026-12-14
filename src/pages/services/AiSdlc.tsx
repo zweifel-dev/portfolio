@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ServiceLayout from "@/components/ServiceLayout";
 import SectionHeading from "@/components/SectionHeading";
+import MaturityList from "@/components/method/MaturityList";
 import { method } from "@/content/method/data";
 import { serviceBySlug } from "@/lib/services";
 
@@ -34,16 +35,8 @@ const AiSdlc = () => {
             title="The method behind the work"
             description="Every engagement follows the same method, and all of it is published on this site."
           />
-          <ol className="grid gap-3 md:grid-cols-5">
-            {method.maturity.map((l) => (
-              <li key={l.id} className="surface-card p-5">
-                <p className="font-mono text-xl font-semibold text-primary">{l.id}</p>
-                <p className="font-semibold">{l.shortName}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{l.operatingMode}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
+          <MaturityList className="max-w-measure" />
+          <p className="mt-6 max-w-measure leading-relaxed text-muted-foreground">
             Each stage of delivery follows the same{" "}
             <Link to="/method/stage-contract" className="font-medium text-primary underline-offset-4 hover:underline">
               six-part contract
@@ -64,7 +57,7 @@ const AiSdlc = () => {
       <section className="page-section border-t">
         <div className="page-container">
           <SectionHeading eyebrow="How an engagement runs" title="Assess, ground, pilot, scale" />
-          <ol className="grid gap-6 md:grid-cols-4">
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {phases.map((s, i) => (
               <li key={s.title} className="border-t-2 border-accent pt-5">
                 <p className="font-mono text-sm text-accent-ink">0{i + 1}</p>

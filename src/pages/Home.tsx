@@ -7,7 +7,7 @@ import FounderBlock from "@/components/FounderBlock";
 import { company } from "@/lib/company";
 import { services } from "@/lib/services";
 import { activeProjects } from "@/lib/projects";
-import { method } from "@/content/method/data";
+import MaturityList from "@/components/method/MaturityList";
 
 const Home = () => (
   <>
@@ -75,14 +75,7 @@ const Home = () => (
             Read the method <ArrowRight />
           </Link>
         </div>
-        <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5" aria-label="Maturity levels">
-          {method.maturity.map((l) => (
-            <li key={l.id} className="flex items-baseline gap-3 rounded-md border bg-card p-3 sm:block sm:text-center">
-              <p className="font-mono text-lg font-semibold text-primary">{l.id}</p>
-              <p className="text-sm leading-tight sm:mt-1 sm:text-xs text-muted-foreground">{l.shortName}</p>
-            </li>
-          ))}
-        </ol>
+        <MaturityList />
       </div>
     </section>
 

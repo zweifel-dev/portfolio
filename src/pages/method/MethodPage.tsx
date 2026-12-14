@@ -23,14 +23,14 @@ const Section = ({ section }: { section: MethodSection }) => {
         {section.heading}
       </h2>
       {section.body && (
-        <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
+        <div className="mt-5 max-w-measure space-y-4 leading-relaxed text-muted-foreground">
           {section.body.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
       )}
       {section.list && (
-        <List className={cn("mt-5 max-w-3xl space-y-3 leading-relaxed", section.ordered && "list-decimal pl-5")}>
+        <List className={cn("mt-5 max-w-measure space-y-3 leading-relaxed", section.ordered && "list-decimal pl-5")}>
           {section.list.map((item) =>
             section.ordered ? (
               <li key={item} className="pl-1 text-muted-foreground">
@@ -49,12 +49,31 @@ const Section = ({ section }: { section: MethodSection }) => {
         <figure className="mt-8">
           <Figure />
           {section.figureCaption && (
-            <figcaption className="mt-3 max-w-3xl text-sm text-muted-foreground">{section.figureCaption}</figcaption>
+            <figcaption className="mt-3 max-w-measure text-sm text-muted-foreground">{section.figureCaption}</figcaption>
           )}
         </figure>
       )}
       {section.table && (
-        <div className="mt-8 overflow-x-auto rounded-lg border">
+        // On phones each row becomes its own block; as a table its columns would be about 130px wide
+        <div className="mt-8 overflow-hidden rounded-lg border sm:hidden">
+          {section.table.caption && <p className="border-b bg-muted px-4 py-3 font-medium">{section.table.caption}</p>}
+          <dl className="divide-y">
+            {section.table.rows.map((row) => (
+              <div key={row.join("|")} className="space-y-3 px-4 py-4">
+                <dt className="font-semibold">{row[0]}</dt>
+                {row.slice(1).map((cell, i) => (
+                  <dd key={i} className="text-sm leading-relaxed text-muted-foreground">
+                    <span className="block font-medium text-foreground">{section.table.columns[i + 1]}</span>
+                    {cell}
+                  </dd>
+                ))}
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {section.table && (
+        <div className="mt-8 hidden overflow-x-auto rounded-lg border sm:block">
           <table className="w-full min-w-[32rem] text-left text-sm">
             {section.table.caption && (
               <caption className="border-b bg-muted px-4 py-3 text-left font-medium">{section.table.caption}</caption>
@@ -89,13 +108,13 @@ const Section = ({ section }: { section: MethodSection }) => {
         </div>
       )}
       {section.callout && (
-        <aside className="ruled-card mt-8 max-w-3xl p-6 pl-7">
+        <aside className="ruled-card mt-8 max-w-measure p-6 pl-7">
           <p className="eyebrow">{section.callout.label}</p>
           <p className="mt-2 leading-relaxed">{section.callout.text}</p>
         </aside>
       )}
       {section.after && (
-        <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
+        <div className="mt-6 max-w-measure space-y-4 leading-relaxed text-muted-foreground">
           {section.after.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -119,7 +138,8 @@ const MethodPage = () => {
     <>
       <PageHero eyebrow={`The Method · Part ${page.order} of ${methodPages.length}`} title={page.title} lead={page.summary} />
 
-      <div className="page-container grid gap-12 py-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:py-16">
+      {/* On wide monitors a third column lists this page's sections, so the extra width isn't left empty */}
+      <div className="page-container grid gap-12 py-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:py-16 2xl:grid-cols-[15rem_minmax(0,1fr)_14rem] 2xl:gap-12">
         <nav aria-label="Method" className="lg:sticky lg:top-24 lg:self-start">
           <p className="eyebrow mb-3">The Method</p>
           <ol className="space-y-1 border-l text-sm">
@@ -131,11 +151,12 @@ const MethodPage = () => {
                     to={methodPath(p.slug)}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "-ml-px flex min-h-11 items-center gap-2 border-l-2 border-transparent py-2 pl-4 text-muted-foreground transition-colors hover:text-foreground",
+                      // Baseline-aligned so the number sits on the first line when a title wraps; py-3 keeps one-line items 44px tall
+                      "-ml-px flex min-h-11 items-baseline gap-2 border-l-2 border-transparent py-3 pl-4 text-muted-foreground transition-colors hover:text-foreground",
                       current && "border-accent font-medium text-foreground"
                     )}
                   >
-                    <span className="font-mono text-xs">{p.order}</span>
+                    <span className="w-3 shrink-0 font-mono text-xs">{p.order}</span>
                     {p.navTitle}
                   </Link>
                 </li>
@@ -210,6 +231,28 @@ const MethodPage = () => {
             </div>
           </aside>
         </article>
+
+        <nav
+          aria-label="On this page"
+          className="hidden 2xl:sticky 2xl:top-24 2xl:block 2xl:max-h-[calc(100vh-7rem)] 2xl:self-start 2xl:overflow-y-auto"
+        >
+          <p className="eyebrow mb-3">On this page</p>
+          <ol className="space-y-1 border-l text-sm">
+            {page.sections.map((s) => {
+              const id = s.id ?? slugify(s.heading);
+              return (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 leading-snug text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+                  >
+                    {s.heading}
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
       </div>
     </>
   );
