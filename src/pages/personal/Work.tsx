@@ -23,7 +23,7 @@ const Work = () => (
                 <div>
                   <p className="eyebrow">{item.kicker}</p>
                   <h2 className="mt-2 text-[1.5rem]">{item.title}</h2>
-                  <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{item.summary}</p>
+                  <p className="mt-3 max-w-measure leading-relaxed text-muted-foreground">{item.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label="Topics">
                     {item.tags.map((tag) => (
                       <li key={tag} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">

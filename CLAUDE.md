@@ -55,6 +55,12 @@ npm run preview    # Preview production build
 - Color palette: navy `--primary` (buttons, links) and `--navy` (bands), gold `--accent` (fills, rules) and `--accent-ink` (gold text on white), all colors in HSL format
 - The gradient tokens (`gradient-primary`, `gradient-hero`, `gradient-card`, `gradient-accent`) are deliberately flat, and the `executive-*` shadows are quiet; both are configured in `tailwind.config.ts`
 - Buttons: `variant="accent"` (gold) and `variant="on-navy"` (outline for navy bands) in `src/components/ui/button.tsx`
+- **Layout rules** (readability):
+  - Choose column counts from the width a component actually gets, not the viewport. The Method article sits beside a 15rem sidebar and is only about 41rem wide at 1024px and 49rem at 1280px, so `md:grid-cols-5` there leaves about 100px per card. Keep at least 11rem of text width per column at the narrowest width a component renders.
+  - Uniform card grids use `.fit-grid` (`src/index.css`): `--fit-min` sets the narrowest column (default 15rem) and `--fit-max` the most columns (default 3). Pick `--fit-max` so the item count divides evenly, so the last row is never one or two cards on their own.
+  - Ordered sequences of five or more (maturity levels, phases, stage groups) go one row per item (label, content, evidence), not five tiles side by side. On md+ a single column-heading row replaces the per-cell labels, which stay for screen readers (`md:sr-only`). Use proportional columns with floors, such as `minmax(11rem,1fr)`, so wide screens share the extra room.
+  - Running text uses `max-w-measure` (40rem, about 75 to 80 characters). `page-container` widens on wide monitors (90rem at 2xl, 100rem from 1920px) for grids and figures; text keeps its measure.
+  - Check a layout change at 390, 640, 768, 900, 1024, 1100, 1280, 1536 and 1920px. The 1024 to 1279px band is the tightest for the Method pages.
 - Fonts: Inter Variable (sans, optical sizes) and JetBrains Mono Variable (mono), self-hosted through `@fontsource-variable` and imported at the top of `src/index.css`
 - Path alias: `@/` maps to `src/`
 

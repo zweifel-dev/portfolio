@@ -139,7 +139,7 @@ const TeamScalingLeadership = () => {
               Good leadership grows the people and the results together. Set strategy with data, give teams the room to act
               on it, and the results keep coming as the team grows.
             </blockquote>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-measure text-lg leading-relaxed text-muted-foreground">
               I pair the discipline I learned in the Army with empathy. People need to feel safe speaking up, and they need
               high standards. In my experience each of those makes the other easier.
             </p>
@@ -219,7 +219,7 @@ const TeamScalingLeadership = () => {
           <ScrollReveal>
             <p className="eyebrow">Development</p>
             <h2 className="mt-3">Growing the next leaders.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
               A team that grows from 15 to 65 needs new leaders faster than it can hire them, so I built the paths to grow them
               from within.
             </p>

@@ -19,17 +19,36 @@ const Note = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-// Figure 1
+// Column headings for a figure laid out as rows; on narrow screens each cell carries its own label instead.
+const RowHeadings = ({ columns, className }: { columns: string[]; className: string }) => (
+  <div
+    aria-hidden="true"
+    className={cn("hidden gap-x-6 pb-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] md:grid", className)}
+  >
+    {columns.map((c) => (
+      <span key={c}>{c}</span>
+    ))}
+  </div>
+);
+
+// Figure 1. One row per level: the figure sits beside the Method sidebar, where five cards side by side
+// would leave about 100px of text per card.
+// Proportional columns with floors: 11rem at the narrowest article width, sharing extra room on wide screens
+const ladderColumns = "sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-[minmax(11rem,1fr)_minmax(0,1.4fr)_minmax(11rem,1fr)]";
+
 export const MaturityLadder = () => (
   <div>
-    <ol className="grid gap-3 md:grid-cols-5">
+    <RowHeadings columns={["Level", "Typical behavior", "Exit evidence"]} className={cn(ladderColumns, "pl-6 pr-5 text-accent-ink")} />
+    <ol className="space-y-2">
       {method.maturity.map((l, i) => (
-        <li key={l.id} className="surface-card relative flex flex-col p-5">
-          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 rounded-t-lg bg-navy" style={{ opacity: 0.45 + i * 0.13 }} />
-          <p className="font-mono text-2xl font-semibold text-primary">{l.id}</p>
-          <h4 className="mt-1 text-base font-semibold uppercase tracking-wide">{l.shortName}</h4>
-          <p className="text-sm text-muted-foreground">{l.operatingMode}</p>
-          <ul className="mt-4 flex-1 space-y-1.5 text-sm text-muted-foreground">
+        <li key={l.id} className={cn("surface-card relative grid gap-3 overflow-hidden p-5 pl-6 sm:gap-x-6", ladderColumns)}>
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-navy" style={{ opacity: 0.45 + i * 0.13 }} />
+          <div>
+            <p className="font-mono text-2xl font-semibold text-primary">{l.id}</p>
+            <h4 className="mt-1 text-base font-semibold uppercase tracking-wide">{l.shortName}</h4>
+            <p className="text-sm text-muted-foreground">{l.operatingMode}</p>
+          </div>
+          <ul className="space-y-1.5 text-sm text-muted-foreground md:pt-1">
             {l.behaviors.map((b) => (
               <li key={b} className="flex gap-2">
                 <span aria-hidden="true" className="mt-[0.6em] h-px w-2.5 shrink-0 bg-accent" />
@@ -37,9 +56,11 @@ export const MaturityLadder = () => (
               </li>
             ))}
           </ul>
-          <div className="mt-4 border-t pt-3">
-            <Eyebrow>Exit evidence</Eyebrow>
-            <p className="mt-1 text-sm font-semibold">{l.exitEvidenceShort}</p>
+          <div className="border-t pt-3 sm:col-start-2 md:col-start-auto md:border-t-0 md:pt-1">
+            <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-accent-ink md:sr-only">
+              Exit evidence
+            </p>
+            <p className="mt-1 text-sm font-semibold md:mt-0">{l.exitEvidenceShort}</p>
           </div>
         </li>
       ))}
@@ -63,8 +84,9 @@ const cellTone = (v: string) =>
           : "bg-accent/10";
 
 // Figure 1a
+// Scrolls sideways on phones, so the scroll area is focusable and named for keyboard users
 export const ResponsibilityMatrix = () => (
-  <div className="overflow-x-auto">
+  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Responsibility matrix, scrolls sideways on small screens">
     <table className="w-full min-w-[36rem] border-separate border-spacing-1 text-center text-sm">
       <caption className="sr-only">Who leads each kind of work at each maturity level</caption>
       <thead>
@@ -104,7 +126,7 @@ export const ResponsibilityMatrix = () => (
 // Figure 2
 export const FoundationGrid = () => (
   <div>
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="fit-grid gap-3">
       {method.foundation.map((c) => (
         <li key={c.key} className="ruled-card p-5 pl-6">
           <h4 className="text-base font-semibold uppercase tracking-wide">{c.name}</h4>
@@ -127,7 +149,7 @@ export const FoundationGrid = () => (
 // Figure A1
 export const FoundationSetup = () => (
   <div className="rounded-lg bg-navy p-5 text-navy-foreground sm:p-6">
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ol className="fit-grid gap-3 [--fit-min:14.5rem]">
       {method.foundation.map((c, i) => (
         <li key={c.key} className="rounded-md border border-white/10 bg-white/[0.04] p-4">
           <p className="text-sm font-semibold uppercase tracking-wide">
@@ -160,7 +182,7 @@ export const SystemGraph = () => (
   <div className="space-y-3">
     <div>
       <Eyebrow>Standing organizational capabilities</Eyebrow>
-      <ul className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+      <ul className="mt-2 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
         {method.foundation.map((c) => (
           <li key={c.key} className="rounded-md border bg-card px-3 py-2.5 text-sm">
             <p className="font-semibold">{c.setupTitle}</p>
@@ -179,19 +201,27 @@ export const SystemGraph = () => (
     <ArrowDown aria-hidden="true" className="mx-auto h-5 w-5 text-accent-ink" />
     <div>
       <Eyebrow>Stage groups and systems of record</Eyebrow>
-      <ol className="mt-2 grid gap-2 md:grid-cols-5">
+      {/* One row per stage group, as in Figure 1: five cards side by side are too narrow at article width */}
+      <ol className="mt-2 space-y-2">
         {method.stageGroups.map((g) => (
-          <li key={g.group} className="surface-card flex flex-col p-4 text-sm">
-            <p className="font-mono text-lg font-semibold text-primary">{g.stages}</p>
-            <p className="font-semibold">{g.name}</p>
-            <ul className="mt-2 flex-1 space-y-1 text-xs text-muted-foreground">
+          <li
+            key={g.group}
+            className="surface-card grid gap-2 p-4 text-sm sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-5 md:grid-cols-[minmax(11rem,1fr)_minmax(0,1.4fr)_minmax(12rem,1fr)]"
+          >
+            <div>
+              <p className="font-mono text-lg font-semibold text-primary">{g.stages}</p>
+              <p className="font-semibold">{g.name}</p>
+            </div>
+            <ul className="space-y-1 text-xs text-muted-foreground sm:pt-1">
               {method.lifecycle
                 .filter((s) => s.group === g.group)
                 .map((s) => (
                   <li key={s.n}>{s.summary}</li>
                 ))}
             </ul>
-            <p className="mt-3 border-t pt-2 text-xs font-medium text-primary">{g.record}</p>
+            <p className="border-t pt-2 text-xs font-medium text-primary sm:col-start-2 md:col-start-auto md:border-l md:border-t-0 md:pl-4 md:pt-1">
+              {g.record}
+            </p>
           </li>
         ))}
       </ol>
@@ -209,7 +239,7 @@ export const SystemGraph = () => (
 // Figure 3
 export const StageContract = () => (
   <div>
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ol className="fit-grid gap-3">
       {method.contract.map((f, i) => (
         <li key={f.key} className="surface-card p-5">
           <div className="flex items-center gap-3">
@@ -253,49 +283,52 @@ export const StageStates = () => (
   </div>
 );
 
-// PROVE loop inside a stage
+const ContractStep = ({ title, detail }: { title: string; detail: string }) => (
+  <div className="rounded-md border bg-muted px-4 py-3 text-sm">
+    <Eyebrow>Contract</Eyebrow>
+    <p className="mt-1 font-semibold">{title}</p>
+    <p className="text-xs text-muted-foreground">{detail}</p>
+  </div>
+);
+
+// PROVE loop inside a stage. Stacked top to bottom: side by side, the two contract boxes left the
+// five steps about 60px each at article width, and their names ran out of their boxes.
 export const ProveLoop = () => (
   <div className="rounded-lg border bg-card p-5 sm:p-6">
-    <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
-      <div className="rounded-md border bg-muted px-4 py-3 text-sm lg:w-40">
-        <Eyebrow>Contract</Eyebrow>
-        <p className="mt-1 font-semibold">Event and input</p>
-        <p className="text-xs text-muted-foreground">Trigger, pinned inputs, scope</p>
-      </div>
-      <Arrow className="mx-auto rotate-90 lg:rotate-0" />
-      <div className="flex-1 rounded-lg bg-navy p-4 text-navy-foreground">
-        <p className="mb-3 text-center font-mono text-xs uppercase tracking-[0.14em] text-accent">Inside execution: the PROVE loop</p>
-        <ol className="grid gap-2 sm:grid-cols-5">
-          {method.prove.map((p, i) => (
-            <li key={p.key} className="relative rounded-md border border-white/15 bg-white/[0.05] px-3 py-3 text-center">
-              <p className="font-mono text-xl font-semibold text-accent">{p.name[0]}</p>
-              <p className="text-sm font-semibold">{p.name}</p>
-              <span className="sr-only">{i < method.prove.length - 1 ? ", then" : ", then back to Predict or on to the transition"}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 flex items-center justify-center gap-2 text-xs text-navy-muted">
-          <RotateCcw aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
-          Evolve starts the next cycle until validation criteria are met or a stop condition is hit
-        </p>
-      </div>
-      <Arrow className="mx-auto rotate-90 lg:rotate-0" />
-      <div className="rounded-md border bg-muted px-4 py-3 text-sm lg:w-40">
-        <Eyebrow>Contract</Eyebrow>
-        <p className="mt-1 font-semibold">Validation and transition</p>
-        <p className="text-xs text-muted-foreground">Advance, revise, rerun or escalate</p>
-      </div>
+    <ContractStep title="Event and input" detail="Trigger, pinned inputs, scope" />
+    <ArrowDown aria-hidden="true" className="mx-auto my-2 h-4 w-4 text-accent-ink" />
+    <div className="rounded-lg bg-navy p-4 text-navy-foreground">
+      <p className="mb-3 text-center font-mono text-xs uppercase tracking-[0.14em] text-accent">Inside execution: the PROVE loop</p>
+      <ol className="grid gap-2 sm:grid-cols-5">
+        {method.prove.map((p, i) => (
+          <li
+            key={p.key}
+            className="flex items-baseline gap-3 rounded-md border border-white/15 bg-white/[0.05] px-3 py-2 sm:block sm:py-3 sm:text-center"
+          >
+            <p className="font-mono text-xl font-semibold text-accent">{p.name[0]}</p>
+            <p className="text-sm font-semibold">{p.name}</p>
+            <span className="sr-only">{i < method.prove.length - 1 ? ", then" : ", then back to Predict or on to the transition"}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-navy-muted">
+        <RotateCcw aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-accent" />
+        Evolve starts the next cycle until validation criteria are met or a stop condition is hit
+      </p>
     </div>
+    <ArrowDown aria-hidden="true" className="mx-auto my-2 h-4 w-4 text-accent-ink" />
+    <ContractStep title="Validation and transition" detail="Advance, revise, rerun or escalate" />
   </div>
 );
 
 const fieldName = (k: string) => method.contract.find((f) => f.key === k)?.name ?? k;
 
+// Two columns, with "Prevents" under the description: a third fixed column left the description ~180px at 1024.
 export const ProveMapping = () => (
   <ol className="space-y-3">
     {method.prove.map((p) => (
-      <li key={p.key} className="grid gap-3 rounded-lg border bg-card p-5 md:grid-cols-[10rem_minmax(0,1fr)_14rem] md:gap-6">
-        <div>
+      <li key={p.key} className="grid gap-3 rounded-lg border bg-card p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-6">
+        <div className="sm:row-span-2">
           <h4 className="text-lg font-semibold">{p.name}</h4>
           <p className="mt-1 text-xs text-muted-foreground">
             Contract field: <span className="font-semibold text-foreground">{fieldName(p.contractField)}</span>
@@ -311,17 +344,23 @@ export const ProveMapping = () => (
   </ol>
 );
 
-// Figure 4 and A2
+// Figure 4 and A2. Serpentine rows of three (every second row runs right to left). Four per row left
+// ~150px per card beside the Method sidebar. Below md it is one plain column in stage order; the row
+// size and the md: switch must change together, or the reversed rows read out of order.
+const chainRow = 3;
+
 export const DeliveryChain = () => {
-  const rows = [method.lifecycle.slice(0, 4), method.lifecycle.slice(4, 8), method.lifecycle.slice(8, 12)];
+  const rows = Array.from({ length: Math.ceil(method.lifecycle.length / chainRow) }, (_, r) =>
+    method.lifecycle.slice(r * chainRow, (r + 1) * chainRow)
+  );
   return (
     <div>
       <ol className="space-y-3">
         {rows.map((row, r) => (
           <li key={r}>
-            <ol className={cn("grid gap-3 sm:grid-cols-2 lg:grid-cols-4", r === 1 && "lg:[direction:rtl]")}>
+            <ol className={cn("grid gap-3 md:grid-cols-3", r % 2 === 1 && "md:[direction:rtl]")}>
               {row.map((s) => (
-                <li key={s.n} className="surface-card p-4 lg:[direction:ltr]">
+                <li key={s.n} className="surface-card p-4 md:[direction:ltr]">
                   <p className="flex items-baseline gap-2">
                     <span className="font-mono text-xl font-semibold text-primary">{String(s.n).padStart(2, "0")}</span>
                     <span className="font-semibold uppercase tracking-wide">{s.shortName}</span>
@@ -390,7 +429,7 @@ export const ApprovalClasses = () => (
 );
 
 export const Scorecard = () => (
-  <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <ul className="fit-grid gap-3">
     {method.scorecard.map((s) => (
       <li key={s.name} className="ruled-card flex flex-col p-5 pl-6">
         <h4 className="font-semibold">{s.name}</h4>
@@ -401,29 +440,37 @@ export const Scorecard = () => (
   </ul>
 );
 
-// Figure A3
+// Figure A3. One row per phase, like Figure 1.
+const phaseColumns = "sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-[minmax(11rem,1fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]";
+const phaseLabel = "font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent";
+
 export const CapabilityPhases = () => (
   <div className="rounded-lg bg-navy p-5 text-navy-foreground sm:p-6">
-    <ol className="grid gap-3 md:grid-cols-5">
+    <RowHeadings columns={["Phase", "Required", "Exit evidence"]} className={cn(phaseColumns, "gap-x-5 px-4 text-accent")} />
+    <ol className="space-y-2">
       {method.capabilityPhases.map((p) => (
-        <li key={p.n} className="flex flex-col rounded-md border border-white/10 bg-white/[0.04] p-4">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">Phase 0{p.n}</p>
-          <h4 className="mt-1 text-base font-semibold uppercase tracking-wide">{p.name}</h4>
-          <p className="text-sm text-navy-muted">{p.goal}</p>
-          <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">Required</p>
-          <ul className="mt-1 flex-1 space-y-1 text-sm text-navy-muted">
-            {p.required.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-          <p className="mt-3 border-t border-white/10 pt-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">
-            Exit evidence
-          </p>
-          <ul className="mt-1 space-y-1 text-sm">
-            {p.exit.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
+        <li key={p.n} className={cn("grid gap-3 rounded-md border border-white/10 bg-white/[0.04] p-4 sm:gap-x-5", phaseColumns)}>
+          <div>
+            <p className={phaseLabel}>Phase 0{p.n}</p>
+            <h4 className="mt-1 text-base font-semibold uppercase tracking-wide">{p.name}</h4>
+            <p className="text-sm text-navy-muted">{p.goal}</p>
+          </div>
+          <div className="md:pt-1">
+            <p className={cn(phaseLabel, "md:sr-only")}>Required</p>
+            <ul className="mt-1 space-y-1 text-sm text-navy-muted md:mt-0">
+              {p.required.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="border-t border-white/10 pt-3 sm:col-start-2 md:col-start-auto md:border-t-0 md:pt-1">
+            <p className={cn(phaseLabel, "md:sr-only")}>Exit evidence</p>
+            <ul className="mt-1 space-y-1 text-sm md:mt-0">
+              {p.exit.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </div>
         </li>
       ))}
     </ol>

@@ -193,8 +193,10 @@ any leftover bg-gradient-* class renders as a solid color.
 }
 
 @layer components {
+  /* Page width grows on wide monitors so grids and figures get the room; running text keeps its own
+     max-w-2xl/3xl measure inside it, so line length doesn't grow with the screen. */
   .page-container {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem] min-[1920px]:max-w-[100rem];
   }
 
   /* Small uppercase label above headings */
@@ -246,6 +248,19 @@ any leftover bg-gradient-* class renders as a solid color.
 
   .page-section-sm {
     @apply py-12 lg:py-16;
+  }
+
+  /* Card grid that fits as many columns as its own width allows, each at least --fit-min wide and
+     never more than --fit-max columns (the second term makes a column wider than 1/(max+1) of the row).
+     Use it for uniform cards instead of viewport breakpoints (md:grid-cols-N), which don't know
+     the component may sit in a narrow column such as the Method article beside its sidebar.
+     Pick --fit-max so the item count divides evenly: six cards with the default 3 give 1, 2 or 3 per row. */
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(max(min(var(--fit-min, 15rem), 100%), calc(100% / (var(--fit-max, 3) + 1) + 1px)), 1fr)
+    );
   }
 
   /* Flat bordered card; links get a navy border on hover */

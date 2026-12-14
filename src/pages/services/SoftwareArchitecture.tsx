@@ -20,7 +20,7 @@ const SoftwareArchitecture = () => {
             title="Fast, without skipping the design"
             description="Speed comes from making the important decisions early and writing them down, then building in small steps that are tested and reviewed."
           />
-          <ol className="grid gap-6 md:grid-cols-4">
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="border-t-2 border-accent pt-5">
                 <p className="font-mono text-sm text-accent-ink">0{i + 1}</p>
@@ -29,7 +29,7 @@ const SoftwareArchitecture = () => {
               </li>
             ))}
           </ol>
-          <p className="mt-10 max-w-3xl leading-relaxed text-muted-foreground">
+          <p className="mt-10 max-w-measure leading-relaxed text-muted-foreground">
             We built our own products this way: Midnight Alibi, a puzzle game with its own case generator on iPhone,
             iPad and Android, and Vulpen Design, a floor-plan web app with live subscriptions.
           </p>
