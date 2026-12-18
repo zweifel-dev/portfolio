@@ -182,7 +182,7 @@
 .change-trace strong { font-size: clamp(1.25rem,5cqw,1.8rem); letter-spacing: -.04em; }
 .change-trace p { color: #d4d4d8; font-size: clamp(.88rem,3.6cqw,1.04rem); margin-top: .35rem; }
 .trace-next { justify-self: end; }
-.case-room { text-align: center; background: linear-gradient(#14121796, #1d1a21c0 72%, var(--tile)),url("/midnight-alibi/assets/manor-night.webp") center 58% / cover; padding: 6cqw 5cqw 1rem; }
+.case-room { text-align: center; background: linear-gradient(#14121796, #1d1a21c0 72%, var(--tile)),url("/brand/manor.webp") center 58% / cover; padding: 6cqw 5cqw 1rem; }
 .case-room span { font: .75rem "JetBrains Mono Variable",monospace; color: var(--spot); letter-spacing: .09em; text-transform: uppercase; }
 .case-room p { font: 550 clamp(1.45rem,6.4cqw,2.4rem)/1.15 "Bodoni Moda",serif; text-wrap: balance; min-height: 2.3em; margin-top: .65rem; }
 .case-people { display: flex; justify-content: center; gap: 5cqw; margin-bottom: .8rem; }
@@ -230,7 +230,7 @@
   .product-controls { border-top: none; border-bottom: 1px solid #ffffff22; padding: .55rem 0; gap: .32rem; }
   .product-picker { gap: .1rem; grid-template-columns: .8fr 1.1fr 1.1fr; }
   .product-picker button { font-size: clamp(.7rem,3vw,.86rem); min-height: 46px; padding: .25rem .1rem; }
-  .dock-icon, .product-arrows button:not([data-preview=pause]) { display: none; }
+  .dock-icon, .product-arrows { display: none; }
   .product-viewport { width: 100%; }
   .product-stage { grid-template-columns: minmax(0,1fr); align-content: start; padding: 1.15rem 0 1.65rem; gap: 1rem; min-height: 0; }
   .product-title, [data-product="ma"] .product-title { font-size: clamp(2.1rem,10.1vw,4rem); margin: .45rem 0; }
@@ -258,8 +258,7 @@
   @keyframes trace { to { stroke-dashoffset: -1000; } }
   @keyframes scene-in { from { transform: translateY(12px); opacity: .65; } }
   @keyframes lift { from { transform: translateY(16px); } }
-  .flow-pulse { animation: trace 8s linear infinite; }
-  [data-paused=true] .flow-pulse { animation-play-state: paused; }
+  .flow-pulse { animation: trace 4.5s ease-out both; }
   .hero-band h1 { animation: lift .46s cubic-bezier(.16,.85,.24,1) both; }
   .metric-heading { animation: lift .32s cubic-bezier(.16,.85,.24,1); }
   .change-path button[aria-pressed=true] span { animation: pulse-step .55s ease-out; }

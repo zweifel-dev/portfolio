@@ -11,23 +11,23 @@ import { featuredGuide, services } from "@/lib/services";
 import "./company.css";
 
 const decisions = {
-  foxtrail: "Follow a bug from the first report to the release that fixed it.",
+  foxtrail: "Compare delivery time, cost and success rates with and without AI.",
   "midnight-alibi": "Start a case in pencil. Find it by number in the app.",
   "vulpen-design": "Move a cabinet on the plan and it moves in the 3D kitchen, too.",
 };
 
 function DecisionArt({ project }: { project: Project }) {
-  if (project.slug === "foxtrail") return <FoxtrailExample startWithTrace />;
+  if (project.slug === "foxtrail") return <FoxtrailExample />;
   if (project.slug === "midnight-alibi") return (
     <a className="case-pair" href="/midnight-alibi/#book" aria-label="See the Midnight Alibi puzzle book">
-      <img src="/midnight-alibi/assets/book-cover.webp" alt="Puzzle book cover" />
-      <img src="/midnight-alibi/assets/screens/casebook.webp" alt="Case numbers in the app" />
+      <img loading="lazy" src="/brand/book.webp" alt="Puzzle book cover" />
+      <img loading="lazy" src="/midnight-alibi/assets/screens/casebook.webp" alt="Case numbers in the app" />
     </a>
   );
   return (
     <div className="kitchen-pair">
-      <img src="/brand/vulpen-plan.jpg" alt="Kitchen floor plan" />
-      <img src="/brand/vulpen-3d.jpg" alt="The same kitchen in 3D" />
+      <img loading="lazy" src="/brand/plan.webp" alt="Kitchen floor plan" />
+      <img loading="lazy" src="/brand/kitchen.webp" alt="The same kitchen in 3D" />
     </div>
   );
 }
@@ -50,7 +50,7 @@ function CompanyDial({ index, select }: { index: number; select: (index: number)
         {topics.map(({ id }, i) => (
           <path key={id} d="M250 14v64M250 108v17" transform={`rotate(${angle * i} 250 250)`} />
         ))}
-        <g className="dial-needle" style={{ transform: `rotate(${angle * index}deg)` }}>
+        <g opacity={index < 0 ? 0 : 1} className="dial-needle" style={{ transform: `rotate(${angle * index}deg)` }}>
           <path d="M159 43A226 226 0 0 1 341 43" strokeWidth="2" />
           <path d="M250 21v20" />
           <circle cx="250" cy="24" r="4" fill="currentColor" />
@@ -93,14 +93,14 @@ function TeamLinks() {
           </div>
         );
       })}
-      <Link to="/services" className="arrow-link mt-4">Consulting and training <ArrowRight /></Link>
+      <Link to="/services" className="arrow-link mt-4">Consulting and AI Lab <ArrowRight /></Link>
     </>
   );
 }
 
 export default function Company() {
-  const [index, select] = useState(0);
-  const selected = topics[index].id;
+  const [index, select] = useState(-1);
+  const selected = topics[index]?.id ?? "intro";
   return (
     <Scene className="company-sky">
       <div className="company-backdrop" key={selected} data-topic={selected} aria-hidden="true">
@@ -121,6 +121,11 @@ export default function Company() {
       <div className="company-layout">
         <CompanyDial index={index} select={select} />
         <div className="company-notes">
+          {index === -1 && <div className="company-intro">
+            <h2>Software, guides <em>and consulting.</em></h2>
+            <p>We make software for engineering teams and home designers. We publish mysteries, too.</p>
+            <button className="arrow-link" type="button" onClick={() => select(0)}>Explore Foxtrail <ArrowRight /></button>
+          </div>}
           {activeProjects.map(project => (
             <section key={project.slug} id={`company-${project.slug}`} data-active={selected === project.slug} data-product={project.colors}>
               <p className="company-category">{project.category}</p>

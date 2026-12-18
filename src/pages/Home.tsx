@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, GitBranch, GitMerge, KeyRound, ShieldCheck, UserRoundCheck, LockKeyhole } from "lucide-react";
-import { approvalExamples } from "@/lib/approvalExamples";
+import { ArrowRight, ArrowUpRight, ClipboardList, FileCode2, GitBranch, TestTubeDiagonal, ChartNoAxesCombined, Timer } from "lucide-react";
 import Choice from "@/components/Choice";
 import ServiceArt from "@/components/ServiceArt";
 import ProductCarousel from "@/components/ProductCarousel";
+import ProductFeatures from "@/components/ProductFeatures";
+import { activeProjects, type Project } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { guideBySlug, guides, methodPath } from "@/lib/guides";
 import "./guides.css";
@@ -33,10 +34,11 @@ function RunReport() {
   const [highlight, select] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    if (!window.matchMedia("(min-width: 851px) and (prefers-reduced-motion: no-preference)").matches) return;
+    const followScroll = window.matchMedia("(min-width: 851px) and (prefers-reduced-motion: no-preference)");
     const items = Array.from(list.current.children);
     let last = -1;
     const follow = () => {
+      if (!followScroll.matches) return;
       const middle = window.innerHeight * .52;
       for (let i = 0; i < items.length; i++) {
         const box = items[i].getBoundingClientRect();
@@ -54,12 +56,12 @@ function RunReport() {
   const current = results[highlight];
   const count = current.invoices + current.support;
   return (
-    <section className="run-report" data-product="ft" aria-labelledby="report-title">
+    <section className="run-report" data-tone="ft" data-label="Foxtrail" data-product="ft" aria-labelledby="report-title">
       <div className="page-container report-layout">
         <div className="report-intro">
           <p className="home-caption">Foxtrail · Sample report</p>
           <h2 id="report-title">{number(total)} agent runs</h2>
-          <p>The agents routed invoices and sorted support requests.</p>
+          <p>Invoice routing and support requests</p>
         </div>
         <div className="run-figure" aria-hidden="true">
           <svg viewBox="-250 -250 500 500" fill="none" strokeWidth="3.4" strokeLinecap="round">
@@ -83,8 +85,9 @@ function RunReport() {
             <li key={r.name}>
               <button type="button" aria-pressed={i === highlight} onClick={() => select(i)} style={{ color: r.color }}>
                 <strong>{number(r.invoices + r.support)}</strong> {r.name.toLowerCase()}
+                <span className="row-percent">{number((r.invoices + r.support) / total * 100)}%</span>
               </button>
-              <p>{number(r.invoices)} invoice runs · {r.support} support runs<span className="sr-only">, {number((r.invoices + r.support) / total * 100)}% of all runs</span></p>
+              <p>{number(r.invoices)} invoice runs · {r.support} support runs</p>
             </li>
           ))}
         </ol>
@@ -94,36 +97,49 @@ function RunReport() {
   );
 }
 
-function MoreProducts() {
+function MoreProducts({ project }: { project: Project }) {
   return (
-    <section className="studio" aria-labelledby="studio-title">
+    <section className="studio" data-tone="paper" data-label="Products" aria-labelledby="studio-title">
       <div className="page-container studio-layout">
         <h2 id="studio-title">More from <em>Zweifel Tech</em></h2>
-        <Link className="studio-book" data-product="ma" to="/projects?product=midnight-alibi&view=feature">
-          <div className="studio-art">
-            <img src="/midnight-alibi/assets/book-cover.webp" alt="" loading="lazy" width="480" height="722" />
-          </div>
-          <h3>Midnight Alibi <ArrowUpRight /></h3>
-          <p>A book of 80 mysteries to solve on paper or in the app.</p>
-        </Link>
-        <Link className="studio-room" data-product="vd" to="/projects?product=vulpen-design">
-          <div className="studio-art">
-            <img src="/brand/vulpen-3d.jpg" alt="" loading="lazy" />
-            <img src="/brand/vulpen-plan.jpg" alt="" loading="lazy" />
-          </div>
-          <h3>Vulpen Design <ArrowUpRight /></h3>
-          <p>From floor plan to furnished room.</p>
-        </Link>
+        {activeProjects.filter(p => p !== project).map((other, i) => {
+          const art = other.colors === "ma" ? "book" : other.colors === "vd" ? "room" : "report";
+          return (
+            <Link key={other.slug} className={`studio-${art} placement-${i}`} data-product={other.colors}
+              to={`/projects?product=${other.slug}${art === "book" ? "&view=feature" : ""}`}>
+              <div className="studio-art">
+                {art === "book" && <img className="studio-manor" loading="lazy" src="/brand/manor.webp" alt="" />}
+                {art === "room" && <img loading="lazy" src="/brand/kitchen.webp" alt="" />}
+                <img loading="lazy" src={art === "book" ? "/brand/book.webp" : art === "room" ? "/brand/plan.webp" : "/brand/foxtrail-tour.webp"}
+                  alt="" decoding="async" />
+              </div>
+              <h3>{other.name} <ArrowUpRight /></h3>
+              <p>{art === "book" ? "80 mysteries on paper and in the app." : art === "room" ? "From floor plan to furnished room." : "Delivery time and cost, with and without AI."}</p>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
 }
 
-const examples = [
-  { id: "B", icon: GitBranch, result: ShieldCheck },
-  { id: "C", icon: GitMerge, result: UserRoundCheck },
-  { id: "D", icon: KeyRound, result: LockKeyhole },
+const stages = [
+  { name: "Plan", icon: ClipboardList, result: FileCode2, guide: "stage-contract", link: "Write a task", title: "One task, clear limits" },
+  { name: "Build", icon: GitBranch, result: TestTubeDiagonal, guide: "prove", link: "Check the result", title: "A change you can test" },
+  { name: "Measure", icon: Timer, result: ChartNoAxesCombined, guide: "measurement", link: "Measure the impact", title: "Time, cost and quality" },
 ] as const;
+
+const featuredGuides = {
+  ft: ["", "stage-contract", "measurement"],
+  ma: ["foundation", "prove", "controls"],
+  vd: ["foundation", "stage-contract", "lifecycle"],
+} as const;
+
+const examples = {
+  ft: ["Define a successful delivery before the pilot starts.", "Check that retries count toward the cost of a change.", "Compare similar changes with and without AI. Include the work that needed a second try."],
+  ma: ["Write a rule for what makes a mystery solvable.", "Run the solver. Each case should have exactly one solution.", "Count the cases that pass on the first attempt. Include rejected cases in the cost."],
+  vd: ["Define how a room resize should affect the floor plan.", "Change one wall. Check that the plan and 3D view still agree.", "Track rework after release alongside time saved during development."],
+};
 
 function GuidePrint({ index }: { index: number }) {
   return (
@@ -139,32 +155,31 @@ function GuidePrint({ index }: { index: number }) {
   );
 }
 
-function GuidePreview() {
-  const [selected, select] = useState(1);
-  const { icon: Action, result: Result, id } = examples[selected];
-  const { decision, reason } = approvalExamples[id];
+function GuidePreview({ project }: { project: Project }) {
+  const [selected, select] = useState({ ft: 2, ma: 1, vd: 0 }[project.colors]);
+  const { icon: Action, result: Result, guide, link, title } = stages[selected];
   return (
-    <section id="guides" className="home-guides scroll-mt-16">
+    <section data-tone="paper" data-label="AI guides" id="guides" className="home-guides scroll-mt-16">
       <div className="page-container">
         <div>
-          <h2 className="home-caption">AI guides for software teams</h2>
-          <h3>Code review<br /><em>with AI</em></h3>
-          <Link className="arrow-link mt-3" to={`${methodPath("controls")}?action=${id}`}>Read the approval guide <ArrowRight /></Link>
+          <h2 className="home-caption">Software delivery with AI</h2>
+          <h3>AI SDLC <br /><em>guides</em></h3>
+          <Link className="arrow-link mt-3" to={methodPath(guide)}>{link} <ArrowRight /></Link>
         </div>
-        <div className="approval-example">
-          <Choice label="Choose an agent action" items={examples.map(e => approvalExamples[e.id].action)} current={selected} onChange={select} />
-          <div className="approval-flow" key={selected} aria-hidden="true">
+        <div className="stage-example">
+          <Choice label="Software delivery stages" items={stages.map(s => s.name)} current={selected} onChange={select} />
+          <div className="stage-flow" key={selected} aria-hidden="true">
             <span><Action /></span><i /><span><Result /></span>
           </div>
           <div aria-live="polite" aria-atomic="true">
-            <div key={decision} className="panel-in">
-              <strong>{decision}</strong>
-              <p>{reason}</p>
+            <div key={title} className="panel-in">
+              <strong>{title}</strong>
+              <p>{examples[project.colors][selected]}</p>
             </div>
           </div>
         </div>
         <nav aria-label="Featured AI guides" className="guide-shelf">
-          {(["stage-contract","prove","measurement"] as const).map((slug,i) => (
+          {featuredGuides[project.colors].map((slug, i) => (
             <Link key={slug} to={methodPath(slug)}>
               <GuidePrint index={i} />
               <span>{guideBySlug(slug).group}</span>
@@ -179,25 +194,32 @@ function GuidePreview() {
 }
 
 export default function Home() {
+  const [index, select] = useState(0);
+  const project = activeProjects[index];
+  const leadService = { ft: "ai-sdlc", ma: "ai-training", vd: "software-architecture" }[project.colors];
   const [params] = useSearchParams();
   const selected = services.find(service => service.slug === params.get("service"));
   if (selected) return <Navigate replace to={`/services?service=${selected.slug}`} />;
 
   return (
-    <div className="home">
-      <ProductCarousel />
-      <RunReport />
-      <MoreProducts />
-      <GuidePreview />
-      <section id="services" className="home-services">
+    <div className="home" data-lead={project.colors}>
+      <ProductCarousel current={index} select={select} />
+      {project.colors === "ft" ? <RunReport /> : (
+        <section key={project.slug} className="product-chapter" data-tone={project.colors} data-product={project.colors} data-label={project.name}>
+          <div className="page-container"><ProductFeatures project={project} /></div>
+        </section>
+      )}
+      <MoreProducts project={project} />
+      <GuidePreview key={"guide-" + project.slug} project={project} />
+      <section id="services" className="home-services" data-tone={project.colors} data-label="Consulting" data-product={project.colors}>
         <div className="page-container">
           <div>
-            <h2>Consulting <em>&amp;</em> training</h2>
+            <h2>Consulting <em>&amp;</em> AI Lab</h2>
             <Link to="/contact">Contact us <ArrowUpRight size={19} /></Link>
           </div>
-          <nav aria-label="Consulting and training">
-            {services.map(service => (
-              <Link key={service.slug} to={service.path}>
+          <nav aria-label="Consulting and AI Lab">
+            {[...services].sort((a,b) => Number(b.slug === leadService) - Number(a.slug === leadService)).map(service => (
+              <Link key={service.slug} to={`/services?service=${service.slug}`}>
                 <ServiceArt slug={service.slug} />{service.shortName}<ArrowRight />
               </Link>
             ))}

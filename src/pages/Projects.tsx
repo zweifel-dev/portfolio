@@ -1,177 +1,93 @@
-import { useRef, useState } from "react";
+import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Play, Plus, X } from "lucide-react";
-import { activeProjects, type Project } from "@/lib/projects";
+import { ArrowDown } from "lucide-react";
+import { activeProjects, suspects, type Project } from "@/lib/projects";
 import { ProductActions, ProductDemo } from "@/components/ProjectTile";
-import Scene from "@/components/Scene";
 import ProductFeatures from "@/components/ProductFeatures";
 import "./projects.css";
 
-const contents = {
-  foxtrail: ["Tour", "Follow a change", "Code search"],
-  "midnight-alibi": ["Casebook", "Try a clue", "Puzzle book"],
-  "vulpen-design": ["Kitchen", "See both views", "Floor area"],
+const stories = {
+  ft: ["Delivery time, cost and success rates", "Delivery metrics", "Compare similar changes with and without AI."],
+  ma: ["A mystery in the library", "The nine o’clock alibi", "Read the testimony. Rule out two suspects."],
+  vd: ["One room, two views", "From plan to kitchen", "Slide between the drawing and the finished room."],
 };
 
-// A single change runs through the same stages as the interactive trace.
-const stages = ["Ticket", "Code", "Review", "Deploy"];
-function Trails({ select }: { select: (step: number) => void }) {
+function Showcase({ project, index }: { project: Project; index: number }) {
+  const { slug, colors, name } = project;
+  const [opening, demo, prompt] = stories[colors];
   return (
-    <div className="catalog-trails" role="group" aria-label="Jump to a delivery step">
-      <svg viewBox="0 0 1400 850" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        {Array.from({ length: 65 }, (_, i) => {
-          const t = i / 64;
-          const a = 130 * Math.sin(t * Math.PI);
-          return <path key={i}
-            d={`M-80 ${680 + 180*t}C320 ${360 + 640*t} ${480 + a} ${1050 - 500*t} 670 ${400 + 150*t}
-              S${860 + 420*t} ${-225 + a} 1490 ${-100 + 680*t}`}
-            stroke={i < 30 ? "var(--spot)" : "var(--ft-pine)"}
-            strokeWidth="1" opacity={.1 + a / 530}
-            pathLength={1000} strokeDasharray={i % 4 === 0 ? "1 3" : undefined}
-            style={{ animationDelay: `${i * .009}s` }} />;
-        })}
-        <path className="highlight-trail" d="M-50 840 C100 632 200 672 260 700 S455 749 520 675 S694 592 780 633 S931 685 1040 650 S1240 633 1440 406"
-          stroke="var(--spot)" pathLength="1" strokeWidth="2" />
-      </svg>
-      {stages.map((stage,i) => (
-        <button key={stage} type="button" data-preview={`delivery-${i}`} onClick={() => select(i)} aria-label={`Follow the change · ${stage}`}
-          style={{ left: `${260 * (i+1) / 14}%`, top: `${[700,675,633,650][i] / 8.5}%`, animationDelay: `${.2+i*.38}s` }}>
-          {stage}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Tour() {
-  const video = useRef<HTMLVideoElement>(null);
-  const playButton = useRef<HTMLButtonElement>(null);
-  const [started, start] = useState(false);
-  const [failed, setFailed] = useState(false);
-  function close() {
-    video.current.pause();
-    start(false);
-    requestAnimationFrame(() => playButton.current?.focus({ preventScroll: true }));
-  }
-  return (
-    <div className="fox-tour" data-playing={started && !failed}
-      onKeyDown={e => { if (e.key === "Escape" && started) close(); }}>
-      <video ref={video} width={1280} height={800} muted playsInline controls={started} preload="none"
-        aria-label="Foxtrail delivery report tour, silent" aria-describedby="tour-description"
-        poster="/brand/foxtrail-tour.webp" src="/brand/foxtrail-tour.mp4"
-        onPlay={() => start(true)} onEnded={() => start(false)} onError={() => setFailed(true)} />
-      {started && !failed && <button type="button" className="tour-close" aria-label="Close tour"
-        onClick={close}><X /></button>}
-      {!failed && <button ref={playButton} hidden={started} type="button" className="tour-play" onClick={() => {
-        video.current.play().then(() => video.current?.focus({ preventScroll: true })).catch(() => setFailed(true));
-      }}><span><Play fill="currentColor" size={17} /> Watch the tour · 53s</span></button>}
-      {failed
-        ? <a className="tour-play" href="https://foxtrail.tech/#tour"><span>Watch on Foxtrail <ArrowUpRight size={16} /></span></a>
-        : <a className="tour-fallback" href="/brand/foxtrail-tour.mp4">Watch the tour · 53s</a>}
-      <p id="tour-description" className="sr-only">The October sample compares delivery time and costs with and without AI. The tour opens team spending, compares similar changes, then shows workflow results and review time.</p>
-    </div>
-  );
-}
-
-function Cover({ project, play }: { project: Project; play: () => void }) {
-  if (project.slug === "foxtrail") return <Tour />;
-  return (
-    <button type="button" className="catalog-cover" aria-label={`${contents[project.slug][1]} in ${project.name}`} onClick={play}>
-      {project.slug === "midnight-alibi" ? (
-        ["testimony", "board", "evidence"].map(name =>
-          <img key={name} src={`/midnight-alibi/assets/screens/${name}.webp`} alt="" width="360" height="640" />)
-      ) : (
-        <><img src="/brand/vulpen-3d.jpg" alt="A kitchen and laundry in Vulpen Design" /><img className="cover-plan" src="/brand/vulpen-plan.jpg" alt="" /></>
+    <article className="gallery-piece" data-product={colors} data-tone={colors} data-label={name}
+      id={slug} aria-labelledby={slug + "-title"}>
+      {colors !== "ft" && (
+        <div className="folio-background" aria-hidden="true">
+          <img loading="lazy" alt="" src={colors === "ma" ? "/brand/manor.webp" : "/brand/plan.webp"} />
+        </div>
       )}
-      <span><Play size={15} fill="currentColor" />{contents[project.slug][1]}</span>
-    </button>
-  );
-}
-
-function ProductInfo({ project }: { project: Project }) {
-  return (
-    <div className="catalog-info">
-      <h3>Inside {project.name}</h3>
-      <p>{project.platforms.join(" · ")}</p>
-      <ul>{project.built.map(item => <li key={item}>{item}</li>)}</ul>
-      <div className="flex flex-wrap gap-x-6">
-        <a href={project.support.help}>{project.support.helpLabel} <ArrowUpRight size={16} /></a>
-        <Link to="/support">Support and privacy</Link>
+      <div className="folio page-container">
+        <div className="folio-name">
+          <p className="feature-label">0{index+1} &nbsp; / &nbsp; {project.category}</p>
+          <h2 id={slug + "-title"}>{name}</h2>
+          <p>{opening}</p>
+        </div>
+        <div className="folio-art">
+          {colors === "ft" ?
+            <a href="https://foxtrail.tech/sample-report" className="folio-report">
+              <img src="/brand/dashboard.webp" alt="Open the Foxtrail sample report showing AI delivery metrics" width="1280" height="816" {...{fetchpriority:"high"}} />
+            </a> : colors === "ma" ?
+            <div className="alibi-portraits">
+              {suspects.map(name => <figure key={name}>
+                <img loading="lazy" src={`/midnight-alibi/assets/suspects/${name.toLowerCase()}-full.webp`} alt="" width="320" height="480" />
+                <figcaption>{name}</figcaption>
+              </figure>)}
+            </div> :
+            <img loading="lazy" src="/brand/kitchen.webp" alt="Vulpen Design kitchen and laundry in 3D" />}
+        </div>
+        <ProductActions project={project} gallery />
       </div>
-    </div>
+      <div className="page-container">
+        <section className="chapter-demo" id={slug+"-demo"}>
+          <div><h3>{demo}</h3><p>{prompt}</p></div>
+          <ProductDemo project={project} />
+        </section>
+        <section className="chapter-extra" id={slug+"-feature"} aria-label={name+" example"}>
+          <ProductFeatures project={project} />
+        </section>
+        <div className="folio-details" id={slug+"-about"}>
+          <p>{project.platforms.join(" · ")}</p>
+          <ul>{project.built.map(item => <li key={item}>{item}</li>)}</ul>
+          <Link to={"/support#"+slug}>Help &amp; privacy ↗</Link>
+        </div>
+      </div>
+    </article>
   );
 }
-
-type View = "cover" | "demo" | "feature" | "about";
-const views: View[] = ["cover", "demo", "feature", "about"];
 
 export default function Projects() {
-  const [params, setParams] = useSearchParams();
-  const selected = activeProjects.find(p => p.slug === params.get("product")) ?? activeProjects[0];
-  const view = views.find(v => v === params.get("view")) ?? (selected.slug === params.get("product") ? "demo" : "cover");
-  const [step, setStep] = useState(0);
-  function open(product: Project, next: View, initialStep = 0) {
-    setStep(initialStep);
-    setParams({ product: product.slug, ...(next !== "demo" && { view: next }) }, { replace: true });
-  }
-
+  const [params] = useSearchParams();
+  const slug = params.get("product");
+  const view = params.get("view");
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    if (activeProjects.some(p => p.slug === anchor)) {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" });
+      return;
+    }
+    if (!activeProjects.some(p => p.slug === slug)) return;
+    const part = view === "cover" ? "" : view === "feature" || view === "about" ? "-" + view : "-demo";
+    const frame = requestAnimationFrame(() => document.getElementById(slug + part)?.scrollIntoView({behavior:"instant"}));
+    return () => cancelAnimationFrame(frame);
+  }, [slug, view]);
   return (
-    <Scene className="catalog">
-      <h1 className="sr-only">Products</h1>
-      <div className="catalog-shelf">
-        {activeProjects.map(product => {
-          const active = selected === product;
-          const labels = [...contents[product.slug], "Details"];
-          return (
-            <article key={product.slug} aria-label={product.name} className="catalog-volume" data-product={product.colors} data-active={active} data-view={view}>
-              <button className="catalog-spine" data-preview={product.slug} type="button"
-                aria-label={product.name} aria-expanded={active} aria-controls={product.slug}
-                onClick={event => {
-                  const keyboard = event.detail === 0;
-                  open(product, "cover");
-                  if (keyboard) requestAnimationFrame(() => document.getElementById(product.slug)?.focus({ preventScroll: true }));
-                }}>
-                <img src={product.art.image} width={48} height={48} alt="" />
-                <span>{product.name}</span>
-                <Plus />
-              </button>
-              <div className="catalog-page" id={product.slug} tabIndex={-1}>
-                <div className="catalog-heading">
-                  <div>
-                    <span className="feature-label">
-                      <img src={product.art.image} width="44" height="44" alt="" />
-                      {product.category}
-                    </span>
-                    <h2>{product.name}</h2>
-                    <p className="catalog-note">{product.tagline}</p>
-                  </div>
-                  <ProductActions project={product} gallery />
-                </div>
-                <div className="catalog-controls" role="group" aria-label={`Explore ${product.name}`}>
-                  {views.map((v,j) => (
-                    <button key={v} type="button" data-preview={`${product.slug}-${v}`} aria-pressed={view === v}
-                      onClick={() => { if (v !== view) open(product, v); }}>{labels[j]}</button>
-                  ))}
-                </div>
-                {active && product.slug === "foxtrail" && <Trails select={i => {
-                  open(product, "demo", i);
-                  requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".change-path [aria-pressed=true]")?.focus({ preventScroll: true }));
-                }} />}
-                <div className="catalog-stage">
-                  {active && view !== "about" && (
-                    <div key={view} className="catalog-reveal">
-                      {view === "cover" ? <Cover project={product} play={() => open(product, "demo")} />
-                        : view === "demo" ? <ProductDemo project={product} gallery initialStep={step} />
-                        : <ProductFeatures project={product} />}
-                    </div>
-                  )}
-                  <div className="static-info" data-visible={active && view === "about"}><ProductInfo project={product} /></div>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+    <div className="catalog">
+      <div className="folio-index" data-tone="ft" data-label="Products">
+        <div className="page-container">
+          <h1>Products</h1>
+          <nav aria-label="Jump to product">
+            {activeProjects.map(p => <a key={p.slug} href={"#"+p.slug}>{p.name}<ArrowDown size={16}/></a>)}
+          </nav>
+        </div>
       </div>
-    </Scene>
+      {activeProjects.map((project, i) => <Showcase project={project} index={i} key={project.slug}/>)}
+    </div>
   );
 }

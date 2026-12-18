@@ -618,23 +618,23 @@ const scorecard: ScorecardArea[] = [
 ];
 
 const references: Reference[] = [
-  { n: 1, title: "DORA, 2025 State of AI-assisted Software Development", url: "https://dora.dev/research/2025/dora-report/" },
-  { n: 2, title: "DORA, AI Capabilities Model", url: "https://dora.dev/ai/capabilities-model/report/" },
+  { n: 1, title: "DORA, 2025 State of AI-assisted Software Development", url: "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf" },
+  { n: 2, title: "DORA, AI Capabilities Model", url: "https://services.google.com/fh/files/misc/2025_dora_ai_capabilities_model.pdf" },
   {
     n: 3,
     title: "Anthropic, Steering Claude Code: CLAUDE.md, skills, hooks and subagents (2026)",
-    url: "https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more",
+    url: "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more",
   },
   {
     n: 4,
     title: "GitHub, About protected branches",
     url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
   },
-  { n: 5, title: "Playwright documentation", url: "https://playwright.dev/docs/intro" },
+  { n: 5, title: "Playwright · Continuous integration", url: "https://playwright.dev/docs/ci" },
   {
     n: 6,
     title: "Postman, Running API collections and CI",
-    url: "https://learning.postman.com/docs/tests-and-scripts/running-collections/running-collections-overview",
+    url: "https://learning.postman.com/docs/postman-cli/postman-cli-run-collection/",
   },
   { n: 7, title: "DORA, software delivery performance metrics", url: "https://dora.dev/guides/dora-metrics/" },
   {
@@ -651,32 +651,32 @@ const references: Reference[] = [
 
 /** Sources for the PROVE page, carried over from the original PROVE article. */
 const proveReferences: Reference[] = [
-  { n: 1, title: 'Yao, S., et al. (2022). "ReAct: Synergizing Reasoning and Acting in Language Models." ICLR 2023.', url: "https://arxiv.org/abs/2210.03629" },
-  { n: 2, title: 'Shinn, N., et al. (2023). "Reflexion: Language Agents with Verbal Reinforcement Learning." NeurIPS 2023.', url: "https://arxiv.org/abs/2303.11366" },
-  { n: 3, title: 'Yao, S., et al. (2023). "Tree of Thoughts: Deliberate Problem Solving with Large Language Models." NeurIPS 2023.', url: "https://arxiv.org/abs/2305.10601" },
-  { n: 4, title: 'Zhou, A., et al. (2024). "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models." ICML 2024.', url: "https://arxiv.org/abs/2310.04406" },
-  { n: 5, title: 'Prasad, A., et al. (2024). "ADaPT: As-Needed Decomposition and Planning with Language Models." NAACL 2024 Findings.', url: "https://arxiv.org/abs/2311.05772" },
-  { n: 6, title: 'Wang, L., et al. (2024). "Plan-and-Execute Agents." LangChain Blog.', url: "https://blog.langchain.com/planning-agents/" },
-  { n: 7, title: 'Jha, S., et al. (2025). "Agent Evaluations on ITBench Diagnostic Tasks."', url: "https://arxiv.org/abs/2601.17915" },
-  { n: 8, title: 'Huang, Q., et al. (2025). "POPPER: LLM Agents for Hypothesis-Driven Falsification Experiments." Stanford/Harvard.', url: "https://arxiv.org/abs/2502.09858" },
-  { n: 9, title: 'Gottweis, J., et al. (2025). "AI Co-Scientist." Google DeepMind.', url: "https://arxiv.org/abs/2502.18864" },
-  { n: 10, title: 'He, Z., et al. (2024). "IDEA: An Abduction-Deduction-Induction Agent Framework."', url: "https://arxiv.org/abs/2408.00300" },
-  { n: 11, title: 'Wan, Y., et al. (2025). "Unveiling Confirmation Bias in Chain-of-Thought Reasoning." ACL 2025 Findings.', url: "https://aclanthology.org/2025.findings-acl.195" },
-  { n: 12, title: 'Liu, R., Neubig, G., & Andreas, J. (2024). "An Incomplete Loop: Instruction Inference, Instruction Following, and In-context Learning." CMU & MIT.', url: "https://arxiv.org/abs/2404.03028" },
-  { n: 13, title: 'Qiu, L., et al. (2024). "Phenomenal Yet Puzzling: Testing Inductive Reasoning Capabilities of Language Models."', url: "https://arxiv.org/abs/2310.08559" },
-  { n: 14, title: 'Giannone, D., et al. (2025). "Agentic Design Patterns: A System-Theoretic Framework."', url: "https://arxiv.org/abs/2601.19752" },
-  { n: 15, title: 'Google Cloud. (2025). "Choose a Design Pattern for Your Agentic AI System."', url: "https://cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" },
+  { n: 1, title: 'Yao, S., et al. (2022). "ReAct: Synergizing Reasoning and Acting in Language Models." ICLR 2023.', url: "https://arxiv.org/pdf/2210.03629" },
+  { n: 2, title: 'Shinn, N., et al. (2023). "Reflexion: Language Agents with Verbal Reinforcement Learning." NeurIPS 2023.', url: "https://arxiv.org/pdf/2303.11366" },
+  { n: 3, title: 'Yao, S., et al. (2023). "Tree of Thoughts: Deliberate Problem Solving with Large Language Models." NeurIPS 2023.', url: "https://arxiv.org/pdf/2305.10601" },
+  { n: 4, title: 'Zhou, A., et al. (2024). "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models." ICML 2024.', url: "https://arxiv.org/pdf/2310.04406" },
+  { n: 5, title: 'Prasad, A., et al. (2024). "ADaPT: As-Needed Decomposition and Planning with Language Models." NAACL 2024 Findings.', url: "https://arxiv.org/pdf/2311.05772" },
+  { n: 6, title: "LangChain Team (2024). Plan-and-Execute Agents.", url: "https://www.langchain.com/blog/planning-agents" },
+  { n: 7, title: "Jha, S., et al. Think Locally, Explain Globally: Graph-Guided LLM Investigations via Local Reasoning and Belief Propagation.", url: "https://arxiv.org/pdf/2601.17915" },
+  { n: 8, title: "Huang, K., et al. Automated Hypothesis Validation with Agentic Sequential Falsifications.", url: "https://arxiv.org/pdf/2502.09858" },
+  { n: 9, title: "Gottweis, J., et al. Accelerating Scientific Discovery with Co-Scientist.", url: "https://arxiv.org/pdf/2502.18864" },
+  { n: 10, title: "He, K., et al. IDEA: Enhancing the Rule Learning Ability of Large Language Model Agent through Induction, Deduction, and Abduction.", url: "https://arxiv.org/pdf/2408.10455" },
+  { n: 11, title: 'Wan, Y., et al. (2025). "Unveiling Confirmation Bias in Chain-of-Thought Reasoning." ACL 2025 Findings.', url: "https://aclanthology.org/2025.findings-acl.195.pdf" },
+  { n: 12, title: "Liu, E., & Neubig, G. An Incomplete Loop: Deductive, Inductive, and Abductive Reasoning in Language Models.", url: "https://arxiv.org/pdf/2404.03028" },
+  { n: 13, title: "Qiu, L., et al. Phenomenal Yet Puzzling: Testing Inductive Reasoning Capabilities of Language Models with Hypothesis Refinement.", url: "https://arxiv.org/pdf/2310.08559" },
+  { n: 14, title: "Dao, M.-D., et al. Agentic Design Patterns: A System-Theoretic Framework.", url: "https://arxiv.org/pdf/2601.19752" },
+  { n: 15, title: 'Google Cloud. (2025). "Choose a Design Pattern for Your Agentic AI System."', url: "https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" },
   { n: 16, title: 'Klu.ai. (2024). "ReACT Agent Model."', url: "https://klu.ai/glossary/react-agent-model" },
   { n: 17, title: 'Token Security. (2026). "Transparency and Explainability in Agentic AI Decision-Making."', url: "https://www.token.security/blog/transparency-and-explainability-in-agentic-ai-decision-making" },
-  { n: 18, title: 'Paracha, A. (2026). "The Two Agentic Loops: How to Design and Scale Agentic Apps." Plano AI Blog.', url: "https://planoai.dev/blog/the-two-agentic-loops-how-to-design-and-scale-agentic-apps" },
-  { n: 19, title: 'Oracle. (2025). "What Is the AI Agent Loop?"', url: "https://blogs.oracle.com/developers/what-is-the-ai-agent-loop-the-core-architecture-behind-autonomous-ai-systems" },
+  { n: 18, title: "Anthropic. Building effective agents.", url: "https://www.anthropic.com/research/building-effective-agents" },
+  { n: 19, title: "Anthropic. How Claude Code works. The agentic loop.", url: "https://code.claude.com/docs/en/how-claude-code-works" },
   { n: 20, title: 'NVIDIA. (2025). "Optimizing Data Center Performance with AI Agents and the OODA Loop Strategy."', url: "https://developer.nvidia.com/blog/optimizing-data-center-performance-with-ai-agents-and-the-ooda-loop-strategy/" },
   { n: 21, title: 'Sogeti. (2025). "Harnessing the OODA Loop for Agentic AI."', url: "https://www.sogeti.com/featured-articles/harnessing-the-ooda-loop-for-agentic-ai/" },
-  { n: 22, title: 'Huang, J., et al. (2024). "Large Language Models Cannot Self-Correct Reasoning Yet." ICLR 2024.', url: "https://arxiv.org/abs/2310.01798" },
-  { n: 23, title: 'Yang, J., et al. (2024). "ReliabilityBench: Assessing LLM Agent Reliability Under Production Perturbations."', url: "https://arxiv.org/abs/2407.17966" },
-  { n: 24, title: 'Xie, J., et al. (2025). "HiPER: Hierarchical Reinforcement Learning with Explicit Credit Assignment."', url: "https://arxiv.org/abs/2602.16165" },
-  { n: 25, title: 'Nottingham, K., et al. (2025). "HERAKLES: Hierarchical Skill Compilation for Open-ended LLM Agents."', url: "https://arxiv.org/abs/2508.14751" },
-  { n: 26, title: 'Arulkumaran, K., et al. (2025). "From AI for Science to Agentic Science."', url: "https://arxiv.org/abs/2508.14111" },
+  { n: 22, title: 'Huang, J., et al. (2024). "Large Language Models Cannot Self-Correct Reasoning Yet." ICLR 2024.', url: "https://arxiv.org/pdf/2310.01798" },
+  { n: 23, title: "Gupta, A. ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions.", url: "https://arxiv.org/pdf/2601.06112" },
+  { n: 24, title: "Peng, J., et al. HiPER: Hierarchical Reinforcement Learning with Explicit Credit Assignment for Large Language Model Agents.", url: "https://arxiv.org/pdf/2602.16165" },
+  { n: 25, title: "Carta, T., et al. HERAKLES: Hierarchical Skill Compilation for Open-ended LLM Agents.", url: "https://arxiv.org/pdf/2508.14751" },
+  { n: 26, title: "Wei, J., et al. From AI for Science to Agentic Science: A Survey on Autonomous Scientific Discovery.", url: "https://arxiv.org/pdf/2508.14111" },
 ];
 
 /** Figure A3: the five phases of capability progression and their exit criteria. */
@@ -719,11 +719,6 @@ const capabilityPhases = [
 ];
 
 export const method = {
-  title: "AI-Enabled Software Delivery",
-  subtitle: "Organizational foundation, stage contracts, delivery process and controls",
-  version: "9.3",
-  date: "October 31, 2026",
-  author: "Brandon Zweifel, Zweifel Tech LLC" as const,
   maturity,
   responsibility,
   foundation,

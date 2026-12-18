@@ -68,7 +68,6 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   pointer-events: none;
 }
 .orbit-art ellipse { stroke-dasharray: 1050; }
-.service-hero > .orbit-art { height: 115%; top: -8%; width: 60%; opacity: .24; }
 .chapter-list a { border-radius: 0 .8rem .8rem 0; transition: background-color .25s, padding .25s; }
 .chapter-list a[aria-current], .chapter-list a:hover { background-color: #fff7e4; padding-left: 1.35rem; border-color: hsl(var(--accent)); }
 .step-map {
@@ -153,7 +152,6 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   main :is(button, a.arrow-link, a.inline-flex) { min-height: 46px; }
   main [role="group"] button.min-h-12 { min-height: 48px; }
   .orbit-art { right: -14%; width: 62%; opacity: .24; }
-  .service-hero > .orbit-art { opacity: .13; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes draw-orbit { from { stroke-dashoffset: 1000; } }
@@ -181,7 +179,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mail-route { width: min(38%,24rem); color: hsl(var(--accent)); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes mail-arrival { from { transform: translate(-68px,56px); opacity: 0; } }
-  .mail-route g { animation: mail-arrival .9s cubic-bezier(.16,.82,.32,1); }
+  .mail-route[data-sent=true] g { animation: mail-arrival .9s cubic-bezier(.16,.82,.32,1); }
 }
 @media (max-width: 640px) {
   .mail-route { position: absolute; right: 1rem; top: 1rem; width: 28%; opacity: .45; }

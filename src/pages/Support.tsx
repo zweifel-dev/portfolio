@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { company, mailto } from "@/lib/company";
@@ -26,39 +28,43 @@ const links = (p: Project) =>
     p.support.deleteData && { href: p.support.deleteData, label: "Delete your data" },
   ].filter(Boolean) as { href: string; label: string }[];
 
-const Support = () => (
-  <>
-    <PageHero
-      eyebrow="Support"
-      title="Product help"
-    />
-    <section className="page-section">
-      <div className="page-container grid gap-6 lg:grid-cols-3">
-        {activeProjects.map((p) => (
-          <section key={p.slug} aria-labelledby={`${p.slug}-h`} className="support-card surface-card flex flex-col p-7 lg:p-8" data-product={p.colors}>
-            <img src={p.art.image} width="48" height="48" alt="" className="mb-4 h-16 w-16 rounded-lg object-cover" />
-            <h2 id={`${p.slug}-h`} className="text-[1.5rem]">
-              {p.name}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{p.category}</p>
-            <ul className="mt-5 flex-1 space-y-1">
-              {links(p).map((l) => (
-                <li key={l.href}>
-                  <SupportLink href={l.href}>{l.label}</SupportLink>
-                </li>
-              ))}
-            </ul>
-            <details className="disclosure mt-5 border-t text-sm">
-              <summary>Contact support</summary>
-              <p className="mb-2 text-muted-foreground">{p.support.note}</p>
-              <a href={p.support.email ? `mailto:${p.support.email}` : mailto(`Support: ${p.name}`)}
-                className="arrow-link break-all">{p.support.email ?? company.email}</a>
-            </details>
-          </section>
-        ))}
-      </div>
-    </section>
-  </>
-);
+const Support = () => {
+  const { hash } = useLocation();
+  useEffect(() => { document.getElementById(hash.slice(1))?.scrollIntoView(); }, [hash]);
+  return (
+    <>
+      <PageHero
+        eyebrow="Support"
+        title="Product help"
+      />
+      <section className="page-section" data-tone="read" data-label="Support">
+        <div className="page-container grid gap-6 lg:grid-cols-3">
+          {activeProjects.map((p) => (
+            <section id={p.slug} key={p.slug} aria-labelledby={`${p.slug}-h`} className="scroll-mt-24 support-card surface-card flex flex-col p-7 lg:p-8" data-product={p.colors}>
+              <img src={p.art.image} width="48" height="48" alt="" className="mb-4 h-16 w-16 rounded-lg object-cover" />
+              <h2 id={`${p.slug}-h`} className="text-[1.5rem]">
+                {p.name}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">{p.category}</p>
+              <ul className="mt-5 flex-1 space-y-1">
+                {links(p).map((l) => (
+                  <li key={l.href}>
+                    <SupportLink href={l.href}>{l.label}</SupportLink>
+                  </li>
+                ))}
+              </ul>
+              <details className="disclosure mt-5 border-t text-sm">
+                <summary>Contact support</summary>
+                <p className="mb-2 text-muted-foreground">{p.support.note}</p>
+                <a href={p.support.email ? `mailto:${p.support.email}` : mailto(`Support: ${p.name}`)}
+                  className="arrow-link break-all">{p.support.email ?? company.email}</a>
+              </details>
+            </section>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+};
 
 export default Support;

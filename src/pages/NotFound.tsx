@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const links = [
   { to: "/projects", label: "Products" },
   { to: "/guides", label: "AI guides" },
-  { to: "/services", label: "Consulting and training" },
+  { to: "/services", label: "Consulting and AI Lab" },
   { to: "/contact", label: "Contact" },
 ];
 

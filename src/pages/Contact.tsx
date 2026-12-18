@@ -65,9 +65,9 @@ const Contact = () => {
     <>
       <PageHero
         eyebrow="Contact"
-        title={topic === "training" ? "Plan a workshop" : topic === "support" ? "Product help" : "Get in touch"}
+        title={topic === "training" ? "Ask about the AI Lab" : topic === "support" ? "Product help" : "Get in touch"}
         aside={
-          <svg aria-hidden="true" viewBox="0 0 380 160" className="mail-route" fill="none" stroke="currentColor">
+          <svg data-sent={status.state === "sent"} aria-hidden="true" viewBox="0 0 380 160" className="mail-route" fill="none" stroke="currentColor">
             <path d="M6 135C96 135 183 73 151 52C119 30 81 119 178 119Q233 119 285 68" strokeDasharray="5 7" strokeWidth="2" />
             <g>
               <path d="m250 39 111-29-46 105-15-50zM300 65l61-55" strokeWidth="2.5" strokeLinejoin="round" />
@@ -77,7 +77,7 @@ const Contact = () => {
         }
       />
 
-      <section className="page-section-sm">
+      <section className="page-section-sm" data-tone="read">
         <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
           {status.state === "sent" ? (
             <div className="ruled-card p-8" role="status">
@@ -133,7 +133,7 @@ const Contact = () => {
                   maxLength={limits.body}
                   rows={4}
                   className={field}
-                  placeholder={topic === "training" ? "What would your team like to practice?" : topic === "support" ? "Which app are you using? What happened?" : "What are you working on?"}
+                  placeholder={topic === "training" ? "What would you like to try in the lab?" : topic === "support" ? "Which app are you using? What happened?" : "What are you working on?"}
                 />
               </label>
               {/* Honeypot: hidden from people and screen readers, filled in only by bots */}
