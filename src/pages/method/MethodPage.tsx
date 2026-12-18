@@ -175,13 +175,13 @@ const MethodPage = () => {
   return (
     <>
       <section className="hero-band">
-        <div className="page-container relative py-8 lg:py-12">
+        <div className="page-container relative py-5 lg:py-10">
           <p className="eyebrow mb-3">The Method · 0{page.order} / 0{methodPages.length}</p>
           <h1 className="hero-title relative z-10">{labels[index]}</h1>
           <OrbitArt key={index} phase={index} />
         </div>
       </section>
-      <div key={page.slug} className="page-container grid gap-6 py-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
+      <div key={page.slug} className="page-container grid gap-3 py-3 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
         <nav aria-label="Method" className="chapter-list lg:sticky lg:top-24 lg:self-start">
           <details className="disclosure border-b lg:hidden">
             <summary>All chapters</summary>
@@ -251,7 +251,7 @@ const MethodPage = () => {
                 <Link to="/services/ai-sdlc">Pilot details</Link>
               </Button>
               <Button asChild variant="on-navy">
-                <Link to="/contact">Start a conversation</Link>
+                <Link to="/contact">Contact us</Link>
               </Button>
             </div>
           </aside>

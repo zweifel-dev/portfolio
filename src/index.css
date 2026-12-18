@@ -367,6 +367,9 @@ any leftover bg-gradient-* class renders as a solid color.
   .product-viewport * { transform: none !important; }
 }
 
+/* Static markup is replaced by React on first load. */
+[data-snapshot] * { animation: none !important; }
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,

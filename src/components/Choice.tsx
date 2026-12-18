@@ -18,6 +18,7 @@ export default function Choice({ label, items, current, onChange, underline }: P
       {items.map((item, index) => (
         <button
           key={item}
+          data-preview={`${label}-${index}`}
           type="button"
           aria-pressed={index === current}
           className={cn(

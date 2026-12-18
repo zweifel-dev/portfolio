@@ -22,7 +22,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
               <Button asChild variant="accent">
                 <Link to={`/contact?topic=${service.cta.topic}`}>{service.cta.label} <ArrowRight /></Link>
               </Button>
-              <Link className="inline-flex min-h-11 items-center text-sm font-medium hover:underline" to="/services">All services</Link>
+              <Link className="inline-flex min-h-11 items-center text-sm font-medium hover:underline" to={`/services?service=${service.slug}`}>All services</Link>
             </div>
           </div>
           <ServiceExample service={service} />
@@ -32,7 +32,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
       <section className="border-t bg-muted">
         <div className="page-container page-section grid gap-9 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div>
-            <h2>Deliverables</h2>
+            <h2>What you get</h2>
             <div className="mt-5 divide-y border-y">
               {service.deliverables.map(([title, copy], i) => (
                 <details key={title} className="disclosure">
@@ -43,7 +43,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
             </div>
           </div>
           <div className="surface-card self-start p-6 sm:p-8">
-            <h2>Scorecard</h2>
+            <h2>What we measure</h2>
             <ul className="mt-6 grid gap-4">
               {service.measures.map(m => <li key={m} className="score-item flex items-center gap-3"><Check size={18} className="shrink-0 text-accent-ink" />{m}</li>)}
             </ul>

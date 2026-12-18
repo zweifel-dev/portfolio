@@ -26,12 +26,12 @@ export const services: Service[] = [
     name: "Software design and architecture",
     shortName: "Architecture",
     offer: "Build software",
-    summary: "Architecture · Development · Release",
+    summary: "Start with a working version your team can try.",
     audience: "Founders & product teams",
     planLabel: "See the build plan",
     steps: [
       ["Scope", "Define the first release and its constraints."],
-      ["Build", "Test a working version with your users."],
+      ["Build", "Try the first version with the people who’ll use it."],
       ["Scale", "Check performance and hand over the code."],
     ],
     deliverables: [
@@ -41,7 +41,7 @@ export const services: Service[] = [
       ["Handover", "Repository guidance, runbooks and a walkthrough with your engineers."],
     ],
     measures: ["Time to production", "Failure and recovery rates", "Load capacity", "Onboarding time"],
-    cta: { label: "Start a conversation", topic: "engagement" },
+    cta: { label: "Contact us", topic: "engagement" },
     relatedMethod: ["stage-contract", "lifecycle", "controls"],
   },
   {
@@ -51,7 +51,7 @@ export const services: Service[] = [
     name: "AI adoption in software delivery",
     shortName: "AI pilot",
     offer: "Pilot AI",
-    summary: "Speed · Cost · Rework",
+    summary: "See what changes when one team starts using AI.",
     audience: "Engineering leaders",
     planLabel: "See the pilot plan",
     steps: [
@@ -66,7 +66,7 @@ export const services: Service[] = [
       ["Rollout decision", "Review outcomes with the team. Choose which tasks to expand, adjust or pause."],
     ],
     measures: ["Delivery time", "Rework", "Acceptance checks", "Cost per success"],
-    cta: { label: "Start a conversation", topic: "engagement" },
+    cta: { label: "Contact us", topic: "engagement" },
     relatedMethod: ["", "foundation", "stage-contract", "prove", "lifecycle", "controls", "measurement"],
   },
   {
@@ -76,7 +76,7 @@ export const services: Service[] = [
     name: "AI training for engineering teams",
     shortName: "AI training",
     offer: "Train your team",
-    summary: "Hands-on AI review labs",
+    summary: "Practice reviewing code written by an AI assistant.",
     audience: "Developers, tech leads & managers",
     planLabel: "See the training plan",
     steps: [
@@ -90,7 +90,7 @@ export const services: Service[] = [
       ["Readiness assessment", "Compare skills before and after the labs and agree on the next task to delegate."],
     ],
     measures: ["Reviewed changes", "First-pass acceptance", "Review time", "Escaped defects"],
-    cta: { label: "Plan a training", topic: "training" },
+    cta: { label: "Plan a workshop", topic: "training" },
     relatedMethod: ["", "foundation", "prove"],
   },
 ];

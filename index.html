@@ -31,6 +31,18 @@
 </head>
 <body>
     <div id="root"></div>
+    <script>
+      // A cached page can paint before the carousel and its controls have loaded.
+      const previewRoot = document.getElementById("root");
+      if (previewRoot.hasChildNodes()) {
+        const remember = event => {
+          const button = event.target.closest("button[data-preview]");
+          if (button) previewRoot.dataset.preview = button.dataset.preview;
+        };
+        previewRoot.addEventListener("click", remember);
+        previewRoot.addEventListener("preview-ready", () => previewRoot.removeEventListener("click", remember), { once: true });
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

@@ -47,9 +47,9 @@ src/
 
 ## Interactive pages
 
-Home and Services share the illustrated selector in `src/components/ServicesExplorer.tsx`. The AI pilot and product carousel share the gauge in `src/components/FoxtrailExample.tsx`. Its figures come from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
+Home and Services share the illustrated selector in `src/components/ServicesExplorer.tsx`. The selected service stays in the URL when visitors follow All services. The AI pilot and product carousel share the sample comparison in `src/components/FoxtrailExample.tsx`. Its figures come from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
 
-Home, Projects, Company and Support share `src/lib/projects.ts`. The product carousel starts with Foxtrail. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
+Home, Projects, Company and Support share `src/lib/projects.ts`. The homepage carousel starts with Foxtrail. Projects has a separate gallery with a sample delivery, a two-clue mystery and a draggable comparison of the kitchen views. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
 
 The Method and personal case studies use `StepMap` for interactive walkthroughs. The full chapters, timelines and case studies use native disclosures. Keep their contents in the prerendered HTML and respect reduced motion when adding transitions. The personal site remains directly available at `/brandon` and has its own navigation.
 
@@ -57,13 +57,13 @@ The Method and personal case studies use `StepMap` for interactive walkthroughs.
 
 Company pages use navy and gold. Each product keeps its own palette in `src/index.css`, scoped to its previews in `src/showcase.css`. The colors come from Foxtrail's `web/shared/src/tokens/theme.css`, Midnight Alibi's `public/midnight-alibi/assets/site.css` and Vulpen Design's `src/ui/styles.css`. The site tests verify the rendered colors.
 
-The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. Shared transitions and the Method dial are in `src/motion.css`.
+The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. Shared transitions and the Method stage controls are in `src/motion.css`.
 
 ## Product imagery
 
 The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data.
 
-Midnight Alibi uses the game screenshots in `public/midnight-alibi/assets/screens/`. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
+The sample mystery uses portraits from `public/midnight-alibi/assets/suspects/` and the manor backdrop from the same game. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
 
 ## Deployment
 
