@@ -49,9 +49,9 @@ src/
 
 Home leads with products and shows an interactive example from the approval guide. The directory at `/guides` uses `src/lib/guides.ts` for titles, topics and shortcuts into the seven guides at their existing `/method` URLs.
 
-Consulting and training at `/services` uses the illustrated selector in `src/components/ServicesExplorer.tsx`. The selected offering stays in the URL. The AI pilot and product carousel share the sample comparison in `src/components/FoxtrailExample.tsx`. Its figures come from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
+Consulting and training at `/services` keeps the selected offering in the URL. The four tabs in the folder open a product example, exercise, plan and checklist for each service. Checklist entries stay in the page's memory until visitors leave. The pilot streams in `src/components/ServiceScenes.tsx` use the October cohorts from Foxtrail's public [sample report](https://foxtrail.tech/sample-report). Update the counts alongside `src/components/FoxtrailExample.tsx` when the sample changes.
 
-Home, Products, Company and Support share `src/lib/projects.ts`. The homepage carousel starts with Foxtrail. Products has a separate gallery with a sample delivery, a two-clue mystery and a draggable comparison of the kitchen views. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
+Home, Products, Company and Support share `src/lib/projects.ts`. The homepage carousel starts with Foxtrail. The Products shelf includes Foxtrail’s silent tour, a sample coding assistant conversation, a two-clue mystery, the puzzle book and an adjustable room plan. Use `/projects?product=vulpen-design` to open a specific demo. Add `&view=cover`, `&view=feature` or `&view=about` to link to other views. The Company dial connects products to design decisions and includes guides, consulting and contact links. The retry calculator uses a fictional flat cost per attempt.
 
 The guides and personal case studies use `StepMap` for interactive walkthroughs. The full chapters, timelines and case studies use native disclosures. Keep their contents in the prerendered HTML and respect reduced motion when adding transitions. The personal site remains directly available at `/brandon` and has its own navigation.
 
@@ -59,11 +59,11 @@ The guides and personal case studies use `StepMap` for interactive walkthroughs.
 
 Company pages use navy and gold. Each product keeps its own palette in `src/index.css`, scoped to its previews in `src/showcase.css`. The colors come from Foxtrail's `web/shared/src/tokens/theme.css`, Midnight Alibi's `public/midnight-alibi/assets/site.css` and Vulpen Design's `src/ui/styles.css`. The site tests verify the rendered colors.
 
-The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. Shared transitions and the guide navigation are in `src/motion.css`.
+The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. `src/components/Scene.tsx` uses Motion springs to move the background layers with the pointer on Products, Consulting and Company. Shared transitions and the guide navigation are in `src/motion.css`.
 
 ## Product imagery
 
-The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data.
+The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data. The silent video and poster are copies of `video/tour.mp4` and `img/tour-poster.webp` from the same public folder, named `foxtrail-tour.mp4` and `foxtrail-tour.webp` here.
 
 The sample mystery uses portraits from `public/midnight-alibi/assets/suspects/` and the manor backdrop from the same game. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
 

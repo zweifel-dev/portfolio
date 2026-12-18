@@ -24,8 +24,8 @@ export function ProductActions({ project, gallery = false }: { project: Project;
   );
 }
 
-export function ProductDemo({ project, gallery = false }: { project: Project; gallery?: boolean }) {
-  if (project.slug === "foxtrail") return <FoxtrailExample startWithTrace={gallery} />;
+export function ProductDemo({ project, gallery = false, initialStep }: { project: Project; gallery?: boolean; initialStep?: number }) {
+  if (project.slug === "foxtrail") return <FoxtrailExample startWithTrace={gallery} initialStep={initialStep} />;
   return project.slug === "midnight-alibi" ? <AlibiPreview /> : <RoomPreview />;
 }
 

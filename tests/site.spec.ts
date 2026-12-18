@@ -96,28 +96,33 @@ test.describe("company pages", () => {
   test("the consulting page owns the interactive plans and keeps the selected workshop", async ({ page }) => {
     await page.goto("/services");
     const example = page.locator("#example");
+    const exercise = page.getByRole("button", { name: "Exercise", exact: true });
+    await exercise.click();
     await example.getByRole("button", { name: /L4/ }).click();
     await expect(example).toContainText("Adaptive");
     await example.getByRole("button", { name: "Sample results" }).click();
     await example.getByRole("button", { name: "Cost" }).click();
     await expect(example).toContainText("27.8% lower");
-    await page.getByRole("button", { name: "Pilot plan" }).click();
-    await expect(example).toContainText("Baseline");
+    await page.getByRole("button", { name: "Plan", exact: true }).click();
+    await expect(page.locator("#file-page")).toContainText("Baseline");
     await page.getByRole("button", { name: "Software design" }).click();
+    await exercise.click();
     await example.getByRole("button", { name: "Prototype" }).click();
     await example.getByRole("checkbox").check();
     await expect(example).toContainText("Ada and Clara");
     await example.getByRole("button", { name: "Game", exact: true }).click();
     await expect(example.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
     await page.getByRole("button", { name: "AI code review workshops" }).click();
+    await exercise.click();
     await example.getByRole("button", { name: "Approve" }).click();
-    await expect(example).toContainText("runs once more");
+    await expect(example).toContainText("even without a coupon");
     await example.getByRole("button", { name: "Request changes" }).click();
-    await expect(example).toContainText("fourth attempt");
+    await expect(example).toContainText("first-time customer");
     await expect(page).toHaveURL(/service=ai-training/);
     await expect(page.getByRole("button", { name: "AI code review workshops" })).toHaveAttribute("aria-pressed", "true");
     await page.reload();
-    await expect(example).toContainText("Stop after three failures");
+    await exercise.click();
+    await expect(example).toContainText("Only returning customers");
     await page.getByRole("link", { name: "Workshop outline" }).click();
     const related = page.getByRole("navigation", { name: "Guides for reviewing AI code" });
     await expect(related.getByRole("link", { name: "Check an agent’s work" })).toHaveAttribute("href", "/method/prove");
@@ -125,10 +130,63 @@ test.describe("company pages", () => {
     await expect(page.locator("select[name=topic]")).toHaveValue("training");
   });
 
+  test("each service lets visitors change the outcome of a worked example", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/services");
+    const demo = page.locator("#file-page");
+    const choose = (name: string) => demo.getByRole("button", { name, exact: true }).click();
+    await expect(demo).toContainText("910 changes");
+    await choose("Without AI");
+    await expect(demo).toContainText("86.7%");
+    await expect(demo).toContainText("420 changes");
+    await choose("Replay example");
+    await expect(demo).toContainText("420 changes");
+    await page.getByRole("button", { name: "Software design" }).click();
+    const kitchen = demo.getByRole("slider", { name: "Compare kitchen views" });
+    await choose("2D plan");
+    await expect(kitchen).toHaveValue("100");
+    await choose("3D view");
+    await expect(kitchen).toHaveValue("0");
+    await page.getByRole("button", { name: "AI code review workshops" }).click();
+    await choose("Original rule");
+    await expect(demo).toContainText("Blocked");
+    await choose("AI edit");
+    await expect(demo).toContainText("Try 4");
+  });
+
   test("services index lists the three services", async ({ page }) => {
     await page.goto("/services");
     const links = await hrefs(page, "main a");
     for (const p of ["/services/software-architecture", "/services/ai-sdlc", "/services/ai-training"]) expect(links).toContain(p);
+  });
+
+  test("consulting checklists, examples and next steps follow the selected service", async ({ page }) => {
+    await page.goto("/services?service=ai-training");
+    const main = page.locator("main");
+    const checklist = main.getByRole("button", { name: "Checklist", exact: true });
+    const readPlan = async (name: string) => {
+      await main.getByRole("button", { name: "Plan", exact: true }).click();
+      await main.getByText(name + " · Example").click();
+    };
+    await checklist.click();
+    const prep = main.getByRole("region", { name: "Planning a workshop" });
+    await prep.getByRole("checkbox").first().check();
+    await expect(prep.getByRole("status")).toHaveText("1 of 3 ready");
+    await expect(main.getByRole("link", { name: "Plan a workshop" })).toHaveAttribute("href", "/contact?topic=training");
+    await readPlan("Review exercise");
+    await expect(main.getByText("A retry limit")).toBeVisible();
+    await main.getByRole("button", { name: "Software design" }).click();
+    await checklist.click();
+    await expect(main.getByRole("region", { name: "Planning a first release" }).getByRole("status")).toHaveText("0 of 3 ready");
+    await readPlan("Release plan");
+    await expect(main.getByText("A room planner")).toBeVisible();
+    await main.getByRole("button", { name: "AI pilot" }).click();
+    await readPlan("Pilot brief");
+    await expect(main.getByText("Bug fixes in checkout")).toBeVisible();
+    await expect(main.getByRole("link", { name: /Measure AI/ })).toHaveAttribute("href", "/method/measurement");
+    await main.getByRole("button", { name: "AI code review workshops" }).click();
+    await checklist.click();
+    await expect(prep.getByRole("checkbox").first()).toBeChecked();
   });
 
   test("every service page has a contact action", async ({ page }) => {
@@ -152,6 +210,11 @@ test.describe("company pages", () => {
     await expect(main).toContainText(/tech leads/i);
     await expect(main).toContainText(/managers/i);
     await expect(main).toContainText("Learning path");
+    await expect(main).toContainText("Stop after three failures");
+    await main.getByRole("button", { name: "Approve", exact: true }).click();
+    await expect(main).toContainText("runs once more");
+    await main.getByRole("button", { name: "Request changes" }).click();
+    await expect(main).toContainText("fourth attempt");
     for (const l of ["L1", "L2", "L3"]) await expect(main).toContainText(l);
     await main.getByRole("button", { name: /L3/ }).click();
     await expect(main.getByText("Agent limits")).toBeVisible();
@@ -160,7 +223,7 @@ test.describe("company pages", () => {
   test("projects page shows all products with their actions", async ({ page }) => {
     await page.goto("/projects");
     const main = page.locator("main");
-    const foxtrail = main.getByRole("article").filter({ has: page.getByRole("heading", { name: "Foxtrail" }) });
+    const foxtrail = main.locator("#foxtrail");
     await expect(foxtrail.getByRole("link", { name: "Open Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
     await expect(main).toContainText("Midnight Alibi");
     await expect(main).toContainText("Vulpen Design");
@@ -169,16 +232,52 @@ test.describe("company pages", () => {
     expect(links).toContain("https://vulpendesign.com");
     await expect(main.getByRole("article")).toHaveCount(3);
     await expect(main.locator(".product-viewport")).toHaveCount(0);
-    await main.getByRole("button", { name: "Follow a change in Foxtrail" }).click();
+    await main.getByRole("button", { name: "Follow the change · Review" }).click();
+    await expect(main.getByText("One more test")).toBeVisible();
+    await expect(main.getByRole("button", { name: "Review", exact: true })).toBeFocused();
+    await main.getByRole("button", { name: "Tour", exact: true }).click();
+    await main.getByRole("button", { name: "Follow a change", exact: true }).click();
     await expect(page).toHaveURL(/product=foxtrail/);
     await expect(main.getByText("A receipt went missing")).toBeVisible();
+    await main.getByRole("button", { name: "Midnight Alibi", exact: true }).click();
     await main.getByRole("button", { name: "Try a clue in Midnight Alibi" }).click();
     await expect(main.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
-    await expect(foxtrail.locator("details")).toHaveJSProperty("open", false);
-    await main.getByText("Inside Vulpen Design").click();
-    await expect(main.getByRole("slider")).toBeVisible();
+    await expect(foxtrail).toBeHidden();
+    await main.getByRole("button", { name: "Vulpen Design", exact: true }).click();
+    await main.getByRole("button", { name: "Details", exact: true }).click();
+    await expect(main.getByText("Inside Vulpen Design")).toBeVisible();
+    await main.getByRole("button", { name: "See both views", exact: true }).click();
+    const comparison = main.getByRole("slider", { name: "Compare kitchen views" });
+    await expect(comparison).toBeVisible();
     await page.reload();
-    await expect(main.getByRole("slider")).toBeInViewport();
+    await expect(comparison).toBeInViewport();
+  });
+
+  test("product examples work independently of the gallery demos", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/projects");
+    const main = page.locator("main");
+    await main.getByRole("button", { name: /Watch the tour/ }).click();
+    await expect.poll(() => main.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    await main.locator("video").evaluate((v: HTMLVideoElement) => v.pause());
+    await main.getByRole("button", { name: "Close tour" }).click();
+    await main.getByRole("button", { name: "Code search" }).click();
+    const choices = main.getByRole("group", { name: "Ask about the checkout example" });
+    await choices.getByRole("button", { name: "Glossary" }).click();
+    await expect(main.getByText("Team glossary / Paid")).toBeVisible();
+    await choices.getByRole("button", { name: "Decisions" }).click();
+    await expect(main.getByText("Decision / Receipt timing")).toBeVisible();
+    await main.getByRole("button", { name: "Midnight Alibi", exact: true }).click();
+    await main.getByRole("button", { name: "Puzzle book" }).click();
+    await expect(main.getByRole("link", { name: "Find the book" })).toHaveAttribute("href", "/midnight-alibi/#book");
+    await main.getByRole("button", { name: "Vulpen Design", exact: true }).click();
+    await main.getByRole("button", { name: "Floor area" }).click();
+    await expect(main.getByRole("heading", { name: "Vulpen Design" })).toBeInViewport();
+    const width = main.getByRole("slider", { name: /Width/ });
+    await width.press("End");
+    await expect(main.locator("output")).toContainText("240 sq ft");
+    await width.press("Home");
+    await expect(main.locator("output")).toContainText("96 sq ft");
   });
 
   test("mobile product choices, delivery trace and interactive clues", async ({ page }) => {
@@ -287,12 +386,30 @@ test.describe("company pages", () => {
     await page.goto("/company");
     const main = page.locator("main");
     await expect(main).toContainText("Foxtrail");
-    await expect(main).toContainText("2501 Chatham Rd Ste 5816");
+    await main.getByRole("button", { name: "Contact" }).click();
+    await expect(main.getByText("2501 Chatham Rd Ste 5816")).toBeVisible();
     await expect(main).toContainText("Springfield, IL 62704");
     await expect(main).toContainText("brandon@zweifeltech.com");
     expect(((await main.innerText()).match(/Zweifel Tech/g) ?? []).length).toBeLessThanOrEqual(1);
-    await main.getByRole("link", { name: /Vulpen Design/ }).click();
-    await expect(page.getByText("Inside Vulpen Design")).toBeVisible();
+    await main.getByRole("button", { name: /Vulpen Design/ }).click();
+    await main.getByRole("link", { name: "Explore Vulpen Design" }).click();
+    await expect(page.getByRole("slider", { name: "Compare kitchen views" })).toBeVisible();
+  });
+
+  test("company decisions show retry costs and the print edition", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/company");
+    const main = page.locator("main");
+    const cost = main.locator(".retry-cost");
+    await expect(cost).toContainText("$12");
+    await cost.getByRole("button", { name: "Add a retry" }).click();
+    await expect(cost).toContainText("$16");
+    await expect(cost.getByRole("button", { name: "Add a retry" })).toBeDisabled();
+    await cost.getByRole("button", { name: "Remove a retry" }).click();
+    await expect(cost).toContainText("$12");
+    await main.getByRole("button", { name: "Midnight Alibi", exact: true }).click();
+    await expect(main.getByRole("link", { name: /puzzle book/ })).toBeInViewport();
+    await expect(main.getByRole("link", { name: "Explore Midnight Alibi" })).toHaveAttribute("href", "/projects?product=midnight-alibi");
   });
 
   test("support page covers all products", async ({ page }) => {

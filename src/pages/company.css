@@ -1,0 +1,192 @@
+.company-sky {
+  --gold: #ffda80;
+  color: #f6f7ff;
+  background: radial-gradient(circle at 27% 49%, #264876 0, transparent 51%), hsl(var(--navy));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.company-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, #bfdafc55 1px,transparent 1px), radial-gradient(circle,#bfdafc29 1px,transparent 1px);
+  background-size: 83px 89px, 37px 41px;
+  mask-image: linear-gradient(100deg,black,transparent 85%);
+}
+.company-backdrop {
+  position: absolute;
+  inset: -5%;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--project-ft-accent);
+  translate: calc(var(--dx,0)*-2%) calc(var(--dy,0)*-2%);
+  mask-image: radial-gradient(ellipse 50% 75% at 75% 50%,#0001 35%,black);
+}
+.company-backdrop svg { width: 100%; height: 100%; opacity: .45; }
+.company-backdrop circle { fill: #142749; }
+.company-backdrop[data-topic=midnight-alibi] { background: url("/midnight-alibi/assets/manor-night.webp") center 45% / cover; opacity: .83; }
+.company-backdrop[data-topic=vulpen-design] {
+  background: url("/brand/vulpen-plan.jpg") 40% 65% / 160% auto;
+  filter: invert(1); mix-blend-mode: screen; rotate: 6deg; opacity: .42; inset: -17%;
+}
+.company-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  align-items: center;
+  gap: 6%;
+  max-width: 89rem;
+  min-height: calc(100svh - 72px);
+  margin: auto;
+  padding: 2rem 5vw;
+}
+.company-dial { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+.dial-tracks { width: 100%; position: absolute; color: #c5dcff47; }
+.company-dial::before, .company-dial::after {
+  content: ""; position: absolute; inset: -60%; border: 1px solid #cbdaff2e; border-radius: 50%;
+  scale: 1 .38; rotate: calc(-32deg + var(--dx,0)*9deg); pointer-events: none;
+}
+.company-dial::after { inset: -45%; rotate: calc(24deg - var(--dy,0)*9deg); border-style: dashed; }
+.dial-needle { transform-origin: center; color: var(--gold); transition: transform .85s cubic-bezier(.22,.79,.2,1); }
+.dial-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+.dial-center .company-mark { width: 28cqw; margin-bottom: 3cqw; translate: calc(var(--dx,0)*.65rem) calc(var(--dy,0)*.5rem); }
+.dial-center h1 { font-size: 6cqw; letter-spacing: -.055em; }
+.dial-center p { font-size: max(10px,2.6cqw); color: #d4e6fb; }
+.company-dial button {
+  position: absolute;
+  translate: -50% -5cqw;
+  display: grid;
+  justify-items: center;
+  font-size: clamp(.76rem,2.9cqw,1.12rem);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px #0b142f;
+  gap: 1.6cqw;
+  padding-inline: 1.2cqw;
+}
+.company-dial button span {
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  aspect-ratio: 1;
+  color: var(--gold);
+  background: var(--field,#172c51);
+  border: 1px solid #b2c8e88c;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px #0b142f88;
+  transition: transform .44s, box-shadow .44s;
+}
+.company-dial button img, .company-dial button svg { width: 60%; border-radius: 28%; height: auto; }
+.company-dial button[data-product=vd] span { overflow: hidden; position: relative; }
+.company-dial button[data-product=vd] img { height: 119%; width: 119%; max-width: none; position: absolute; object-fit: cover; }
+.company-dial button[data-product=ma] img { width: 92%; border-radius: 50%; }
+.company-dial button[aria-pressed=true] { color: var(--gold); }
+.company-dial button:is(:hover,:focus-visible,[aria-pressed=true]) span {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px #101c37,0 0 0 4px var(--gold),0 0 28px #ffda8060;
+}
+.company-notes section[data-active=false] { display: none; }
+.company-notes h2 { color: white; font-size: clamp(2.4rem,4.6vw,4.8rem); line-height: 1.05; letter-spacing: -.06em; margin-bottom: 1rem; }
+.company-notes h3 { margin-top: 2rem; }
+.company-notes section { --ink: var(--spot,var(--gold)); color: #d4e6fb; text-wrap: pretty; }
+.company-category { font: 500 .78rem "JetBrains Mono Variable",monospace; text-transform: uppercase; letter-spacing: .13em; color: var(--ink); margin-bottom: .8rem; }
+.company-notes .arrow-link { color: var(--ink); }
+.team-guide { display: flex; align-items: center; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid #bfdafc38; }
+.team-guide .service-art { color: hsl(var(--navy)); background: #f9f7f0; width: 3.6rem; padding: .36rem; border-radius: .8rem; flex-shrink: 0; }
+.team-guide .arrow-link { font-size: 1.2rem; line-height: 1.12; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes develop { from { opacity: 0; transform: scale(1.08); } }
+  @keyframes trace-branches { from { stroke-dashoffset: 1800; } }
+  .company-backdrop { animation: develop .95s ease-out; }
+  .company-backdrop path { stroke-dasharray: 1800; animation: trace-branches 2.1s ease-in-out; }
+  .company-notes section { animation: scene-in .55s cubic-bezier(.2,.8,.25,1); }
+  .company-dial button { animation: scene-in .65s backwards; }
+}
+@media (max-width: 850px) {
+  .company-dial::before, .company-dial::after { display: none; }
+  .company-backdrop { opacity: .5; }
+  .company-layout { grid-template-columns: minmax(0,1fr); gap: 1.8rem; padding: 1.2rem 5vw 2rem; max-width: 35rem; align-content: start; }
+  .company-sky { background: radial-gradient(circle at 50% 40vw,#264876 0,transparent 53%),hsl(var(--navy)); }
+  .company-dial button { font-size: clamp(.69rem,3.35cqw,1rem); }
+  .company-notes h2 { margin-bottom: .6rem; }
+  .company-category { margin-bottom: .45rem; }
+}
+.decision-art {
+  position: relative;
+  box-shadow: 0 30px 60px -25px #050f27a1;
+  min-height: min(30vw,22rem);
+  margin: 1.4rem 0 .6rem;
+  display: grid;
+  align-items: center;
+  border-radius: 1.45rem;
+  overflow: hidden;
+  background: var(--field);
+  color: var(--type);
+  container-type: inline-size;
+}
+.decision-art :focus-visible { outline: 2px solid var(--spot); outline-offset: -3px; }
+.retry-cost { padding: 6cqw; font-variant-numeric: tabular-nums; }
+.retry-cost > div:first-child { color: #d4d4d8; }
+.retry-cost strong { display: block; font-size: clamp(2.6rem,13cqw,5rem); letter-spacing: -.06em; line-height: 1.1; }
+.retry-cost button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tab);
+  transition: background-color .24s;
+}
+.retry-cost button:enabled:hover { background-color: var(--spot); color: var(--field); }
+.retry-cost button:disabled { opacity: .45; cursor: default; }
+.attempts { display: flex; gap: 1.4cqw; margin: 6cqw 0; }
+.attempts span {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2cqw;
+  font-weight: 580;
+  font-size: clamp(1rem,4cqw,1.6rem);
+  background: var(--spot);
+  color: var(--field);
+  border-radius: 2.6cqw;
+  min-height: 25cqw;
+  transition: background-color .28s;
+}
+.attempts span:last-child { background: var(--ft-pine); }
+.case-pair, .kitchen-pair { position: absolute; inset: 0; overflow: hidden; }
+#company-midnight-alibi .decision-art { background: transparent; box-shadow: none; overflow: visible; }
+.case-pair { overflow: visible; }
+.case-pair img {
+  position: absolute;
+  width: 44%;
+  max-height: 89%;
+  object-fit: contain;
+  left: 11%;
+  top: 4%;
+  rotate: -7deg;
+  filter: drop-shadow(0 .8rem 1rem #0008);
+  transition: rotate .45s;
+}
+.case-pair img + img { left: 52%; top: 10%; width: 34%; rotate: 9deg; border-radius: 5%; }
+.case-pair:hover img { rotate: -12deg; }
+.case-pair:hover img + img { rotate: 15deg; }
+.kitchen-pair img { position: absolute; height: 100%; max-width: none; width: 100%; object-fit: cover; scale: 1.8; object-position: 38% center; }
+.kitchen-pair img + img { clip-path: polygon(58% 0,100% 0,100% 100%,40% 100%); object-position: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .attempts span, .case-pair img, .kitchen-pair img + img { animation: scene-in .42s backwards; }
+  .attempts span:nth-child(2), .case-pair img + img { animation-delay: .09s; }
+  .attempts span:nth-child(3) { animation-delay: .16s; }
+}
+@media (max-width: 850px) {
+  .decision-art { min-height: min(61vw,20rem); }
+}
+@media (scripting: none) {
+  .company-dial button, .retry-cost { display: none; }
+  .company-notes section[data-active=false] { display: block; margin-top: 2rem; }
+  #company-foxtrail .decision-art { display: none; }
+  .company-layout { align-items: start; }
+}
