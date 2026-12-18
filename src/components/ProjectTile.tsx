@@ -41,7 +41,11 @@ export default function ProjectTile({ project }: { project: Project }) {
         <p className="text-pretty text-base tracking-tight sm:text-xl">{project.tagline}</p>
         <ProductActions project={project} />
       </div>
-      <div className="product-scene"><ProductDemo project={project} /></div>
+      <div className="product-scene">
+        {project.slug === "foxtrail" && <img className="report-underlay" src="/brand/foxtrail-dashboard.webp"
+          width={2560} height={1632} alt="" />}
+        <ProductDemo project={project} />
+      </div>
     </article>
   );
 }

@@ -41,7 +41,9 @@ export default function ProductCarousel() {
   return (
     <section ref={section} className="showcase" data-product={project.colors} data-paused={motionOff} aria-roledescription="carousel" aria-label="Products">
       <h1 className="sr-only">Zweifel Tech products</h1>
-      <ProductTrails />
+      <div className="showcase-art" key={project.slug} aria-hidden="true">
+        {project.slug === "foxtrail" ? <ProductTrails /> : <div className="showcase-landscape" />}
+      </div>
       <div className="page-container relative flex flex-col">
         <div className="product-controls">
           <div className="product-arrows flex items-center justify-center gap-2">

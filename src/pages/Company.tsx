@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Check, Mail, Minus, Plus, RotateCcw } from "lucide-react";
+import { ArrowRight, BookOpen, Mail } from "lucide-react";
 import Scene from "@/components/Scene";
+import FoxtrailExample from "@/components/FoxtrailExample";
 import ServiceArt from "@/components/ServiceArt";
 import { company } from "@/lib/company";
 import { methodPath } from "@/lib/guides";
@@ -10,41 +11,13 @@ import { featuredGuide, services } from "@/lib/services";
 import "./company.css";
 
 const decisions = {
-  foxtrail: "One bug fix can take several tries. We count the cost of each one.",
+  foxtrail: "Follow a bug from the first report to the release that fixed it.",
   "midnight-alibi": "Start a case in pencil. Find it by number in the app.",
   "vulpen-design": "Move a cabinet on the plan and it moves in the 3D kitchen, too.",
 };
 
-function RetryCost() {
-  const [retries, setRetries] = useState(2);
-  const cost = 4;
-  return (
-    <div className="retry-cost">
-      <div className="flex items-center justify-between gap-3 text-sm">
-        <span>Sample fix</span><span>${cost} per attempt</span>
-      </div>
-      <div className="attempts" aria-hidden="true">
-        {Array.from({ length: retries + 1 }, (_, i) => (
-          <span key={i}>{i === retries ? <Check /> : <RotateCcw />} ${cost}</span>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div aria-live="polite" aria-atomic="true">
-          <span className="text-sm">Cost of one fix</span>
-          <strong key={retries} className="panel-in">${cost * (retries + 1)}</strong>
-        </div>
-        <div className="flex items-center gap-2">
-          <button type="button" aria-label="Remove a retry" disabled={!retries} onClick={() => setRetries(retries - 1)}><Minus /></button>
-          <span className="w-16 text-center text-sm">{retries} {retries === 1 ? "retry" : "retries"}</span>
-          <button type="button" aria-label="Add a retry" disabled={retries === 3} onClick={() => setRetries(retries + 1)}><Plus /></button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function DecisionArt({ project }: { project: Project }) {
-  if (project.slug === "foxtrail") return <RetryCost />;
+  if (project.slug === "foxtrail") return <FoxtrailExample startWithTrace />;
   if (project.slug === "midnight-alibi") return (
     <a className="case-pair" href="/midnight-alibi/#book" aria-label="See the Midnight Alibi puzzle book">
       <img src="/midnight-alibi/assets/book-cover.webp" alt="Puzzle book cover" />
@@ -154,7 +127,7 @@ export default function Company() {
               <h2>{project.name}</h2>
               <p>{decisions[project.slug]}</p>
               <div className="decision-art"><DecisionArt project={project} /></div>
-              <Link to={`/projects?product=${project.slug}`} className="arrow-link">Explore {project.name} <ArrowRight /></Link>
+              <Link to={`/projects?product=${project.slug}${project.slug === "foxtrail" ? "&view=cover" : ""}`} className="arrow-link">Explore {project.name} <ArrowRight /></Link>
             </section>
           ))}
           <section id="company-teams" data-active={selected === "teams"}><TeamLinks /></section>

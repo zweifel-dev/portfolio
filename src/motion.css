@@ -37,17 +37,17 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @keyframes type-cursor { 50% { opacity: .1; } }
   @keyframes settle { from { transform: translateY(28px); } }
   .art-orbit { transform-origin: 60px 50px; }
-  :is(.service-row:hover, .service-row:focus-within, .service-row[data-active="true"]) .art-orbit {
+  :is(.home-services nav a, .team-guide):is(:hover, :focus-within) .art-orbit {
     animation: orbit 2.5s cubic-bezier(.17,.75,.15,1);
   }
-  :is(.service-row:hover, .service-row:focus-within, .service-row[data-active="true"]) .art-layer {
+  :is(.home-services nav a, .team-guide):is(:hover, :focus-within) .art-layer {
     animation: explode .8s ease-in-out 2;
   }
-  :is(.service-row:hover, .service-row:focus-within, .service-row[data-active="true"]) .art-cursor {
+  :is(.home-services nav a, .team-guide):is(:hover, :focus-within) .art-cursor {
     animation: type-cursor .48s ease 5;
   }
   .art-terminal { transform-origin: center; transition: transform .5s cubic-bezier(.3,1.55,.4,1); }
-  .service-row:is(:hover,:focus-within,[data-active=true]) .art-terminal { transform: rotate(-8deg); }
+  :is(.home-services nav a, .team-guide):is(:hover,:focus-within) .art-terminal { transform: rotate(-8deg); }
   main > section:not(.hero-band,.showcase):first-child, .hero-band h1 + *, .hero-band h1 + * + * { animation: lift .5s ease-out; }
   main > section:not(.hero-band,.showcase) { animation: settle .55s cubic-bezier(.2,.72,.17,1); }
   @supports (animation-timeline: view()) {
@@ -218,7 +218,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .portrait-hero picture { display: block; animation: scene-in .9s cubic-bezier(.2,.72,.1,1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .service-row a:hover, .dock-icon, .spot-action, .hero-band .orbit-art, .support-card, .support-card img,
+  .dock-icon, .spot-action, .hero-band .orbit-art, .support-card, .support-card img,
   .company-mark img, .company-mark::before, .round-control,
   .contact-tile .card-icon, .portrait-hero img, .evidence-link .stat-value { transform: none !important; }
 }

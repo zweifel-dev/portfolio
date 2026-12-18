@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInView } from "motion/react";
 import { ArrowUpRight, Check, RotateCcw, X } from "lucide-react";
 import type { Service } from "@/lib/services";
 import Choice from "./Choice";
@@ -80,13 +81,15 @@ function RetryRun({ run }: { run: number }) {
 
 export default function ServiceScene({ service }: { service: Service }) {
   const [run, replay] = useState(0);
+  const scene = useRef<HTMLDivElement>(null);
+  const active = useInView(scene, { amount: .25 });
   if (service.slug === "software-architecture") return <RoomPreview />;
   return (
-    <div className="service-scene scene-in">
+    <div ref={scene} className="service-scene scene-in" data-active={active}>
       <div>
         {service.slug === "ai-sdlc" ? <DeliveryFlow run={run} /> : <RetryRun run={run} />}
       </div>
-      <button className="replay" type="button" onClick={() => replay(run + 1)}><RotateCcw size={15} /> Replay example</button>
+      <button className="replay" type="button" onClick={() => replay(run + 1)}><RotateCcw size={15} /> {service.slug === "ai-sdlc" ? "Replay flow" : "Replay attempts"}</button>
     </div>
   );
 }

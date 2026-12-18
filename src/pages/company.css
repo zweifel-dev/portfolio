@@ -127,36 +127,7 @@
   container-type: inline-size;
 }
 .decision-art :focus-visible { outline: 2px solid var(--spot); outline-offset: -3px; }
-.retry-cost { padding: 6cqw; font-variant-numeric: tabular-nums; }
-.retry-cost > div:first-child { color: #d4d4d8; }
-.retry-cost strong { display: block; font-size: clamp(2.6rem,13cqw,5rem); letter-spacing: -.06em; line-height: 1.1; }
-.retry-cost button {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--tab);
-  transition: background-color .24s;
-}
-.retry-cost button:enabled:hover { background-color: var(--spot); color: var(--field); }
-.retry-cost button:disabled { opacity: .45; cursor: default; }
-.attempts { display: flex; gap: 1.4cqw; margin: 6cqw 0; }
-.attempts span {
-  flex: 1;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 2cqw;
-  font-weight: 580;
-  font-size: clamp(1rem,4cqw,1.6rem);
-  background: var(--spot);
-  color: var(--field);
-  border-radius: 2.6cqw;
-  min-height: 25cqw;
-  transition: background-color .28s;
-}
-.attempts span:last-child { background: var(--ft-pine); }
+#company-foxtrail .decision-art { background: transparent; min-height: 0; }
 .case-pair, .kitchen-pair { position: absolute; inset: 0; overflow: hidden; }
 #company-midnight-alibi .decision-art { background: transparent; box-shadow: none; overflow: visible; }
 .case-pair { overflow: visible; }
@@ -177,15 +148,14 @@
 .kitchen-pair img { position: absolute; height: 100%; max-width: none; width: 100%; object-fit: cover; scale: 1.8; object-position: 38% center; }
 .kitchen-pair img + img { clip-path: polygon(58% 0,100% 0,100% 100%,40% 100%); object-position: center; }
 @media (prefers-reduced-motion: no-preference) {
-  .attempts span, .case-pair img, .kitchen-pair img + img { animation: scene-in .42s backwards; }
-  .attempts span:nth-child(2), .case-pair img + img { animation-delay: .09s; }
-  .attempts span:nth-child(3) { animation-delay: .16s; }
+  .case-pair img, .kitchen-pair img + img { animation: scene-in .42s backwards; }
+  .case-pair img + img { animation-delay: .09s; }
 }
 @media (max-width: 850px) {
   .decision-art { min-height: min(61vw,20rem); }
 }
 @media (scripting: none) {
-  .company-dial button, .retry-cost { display: none; }
+  .company-dial button { display: none; }
   .company-notes section[data-active=false] { display: block; margin-top: 2rem; }
   #company-foxtrail .decision-art { display: none; }
   .company-layout { align-items: start; }
