@@ -1,6 +1,6 @@
 # zweifel.tech
 
-Personal website for Brandon Zweifel — Director of Software Engineering at HHAeXchange and founder of Zweifel Tech LLC.
+Company site for Zweifel Tech LLC, featuring [Foxtrail](https://foxtrail.tech), [Midnight Alibi](https://zweifel.tech/midnight-alibi/) and [Vulpen Design](https://vulpendesign.com). Brandon Zweifel's personal site lives at [`/brandon`](https://zweifel.tech/brandon/).
 
 **Live site:** [zweifel.tech](https://zweifel.tech)
 
@@ -9,14 +9,17 @@ Personal website for Brandon Zweifel — Director of Software Engineering at HHA
 - **Framework:** React 18 + TypeScript
 - **Build:** Vite 5
 - **Styling:** Tailwind CSS 3 + shadcn/ui (Radix UI)
-- **Animations:** Motion 12
-- **Routing:** react-router-dom 6 (client-side SPA)
+- **Interactions** use Motion 12, Embla Carousel 8 and native HTML disclosures.
+- **Routing** uses React Router 6 with prerendered HTML for every route.
 - **Hosting:** GitHub Pages
 
 ## Getting Started
 
+Use Node 22.18+ for the TypeScript route manifest. On Node 22.16, set `NODE_OPTIONS=--experimental-strip-types` before building.
+
 ```bash
 npm install
+npx playwright install chromium
 npm run dev       # Dev server at http://localhost:8080
 ```
 
@@ -29,6 +32,7 @@ npm run dev       # Dev server at http://localhost:8080
 | `npm run build:dev`| Development build        |
 | `npm run preview`  | Preview production build |
 | `npm run lint`     | Run ESLint               |
+| `npm run test:site`| Run Playwright and axe against the production build |
 
 ## Project Structure
 
@@ -40,6 +44,26 @@ src/
 ├── lib/              # Utilities (cn helper) and profile data
 └── index.css         # Tailwind config + CSS custom properties
 ```
+
+## Interactive pages
+
+Home and Services share the illustrated selector in `src/components/ServicesExplorer.tsx`. The AI pilot and product carousel share the gauge in `src/components/FoxtrailExample.tsx`. Its figures come from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
+
+Home, Projects, Company and Support share `src/lib/projects.ts`. The product carousel starts with Foxtrail. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
+
+The Method and personal case studies use `StepMap` for interactive walkthroughs. The full chapters, timelines and case studies use native disclosures. Keep their contents in the prerendered HTML and respect reduced motion when adding transitions. The personal site remains directly available at `/brandon` and has its own navigation.
+
+## Brand and motion
+
+Company pages use navy and gold. Each product keeps its own palette in `src/index.css`, scoped to its previews in `src/showcase.css`. The colors come from Foxtrail's `web/shared/src/tokens/theme.css`, Midnight Alibi's `public/midnight-alibi/assets/site.css` and Vulpen Design's `src/ui/styles.css`. The site tests verify the rendered colors.
+
+The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. Shared transitions and the Method dial are in `src/motion.css`.
+
+## Product imagery
+
+The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data.
+
+Midnight Alibi uses the game screenshots in `public/midnight-alibi/assets/screens/`. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
 
 ## Deployment
 

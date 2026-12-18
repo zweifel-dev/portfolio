@@ -23,8 +23,9 @@ export const experience: Role[] = [
     role: "Founder",
     period: "2026 – Present",
     summary:
-      "A software company that designs, architects and scales software, and helps engineering teams adopt AI across the delivery lifecycle. It builds and sells Midnight Alibi and Vulpen Design.",
+      "Software architecture, AI adoption and hands-on training for engineering teams.",
     points: [
+      "Built Foxtrail to compare delivery time, cost and rework on changes with and without AI.",
       "Designed and built Midnight Alibi end to end: the constraint solver that generates and grades its cases, the game, and its App Store and Google Play releases.",
       "Designed and built Vulpen Design, floor-plan and space-planning software with public sign-ups and paid plans.",
     ],

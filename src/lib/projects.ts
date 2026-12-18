@@ -1,8 +1,8 @@
-// Products Zweifel Tech LLC designed, built and sells. Home, Projects, Support and the footer read this list.
+// Products Zweifel Tech LLC designed, built and sells. Home, Projects, Company and Support read this list.
 // To retire a sold or discontinued product, set status to "retired": its tile and support section disappear.
 
 export interface Project {
-  slug: "midnight-alibi" | "vulpen-design";
+  slug: "foxtrail" | "midnight-alibi" | "vulpen-design";
   name: string;
   tagline: string;
   category: string;
@@ -10,17 +10,42 @@ export interface Project {
   built: string[];
   primaryAction: { label: string; href: string; external: boolean };
   support: { help: string; helpLabel: string; email?: string; privacy: string; terms: string; deleteData?: string; note?: string };
-  art: { image: string; alt: string; srcSet?: string; position?: string; contain?: boolean };
+  art: { image: string; alt: string };
   /** Tailwind color group from the --project-* tokens in index.css */
-  colors: "ma" | "vd";
+  colors: "ft" | "ma" | "vd";
   status: "active" | "retired";
 }
 
 export const projects: Project[] = [
   {
+    slug: "foxtrail",
+    name: "Foxtrail",
+    tagline: "AI impact on software delivery",
+    category: "Engineering analytics",
+    platforms: ["Self-hosted web app"],
+    built: [
+      "A trail from each ticket through code review and deployment to any follow-up bugs or reverts",
+      "Comparisons that match changes by team, product, size and type of work",
+      "Agent reports that count the cost of retries and failed attempts",
+      "Code search, a reviewed glossary and decision records for coding assistants over MCP",
+    ],
+    primaryAction: { label: "Explore Foxtrail", href: "https://foxtrail.tech", external: true },
+    support: {
+      help: "https://docs.foxtrail.tech",
+      helpLabel: "Documentation",
+      email: "support@foxtrail.tech",
+      privacy: "https://foxtrail.tech/privacy",
+      terms: "https://foxtrail.tech/terms",
+      note: "The privacy policy explains how to request deletion of your personal information.",
+    },
+    art: { image: "/brand/foxtrail.png", alt: "The Foxtrail logo, an orange fox head" },
+    colors: "ft",
+    status: "active",
+  },
+  {
     slug: "midnight-alibi",
     name: "Midnight Alibi",
-    tagline: "A murder-mystery logic puzzle: rebuild every suspect's night, hour by hour, and name the killer.",
+    tagline: "Murder mysteries by deduction",
     category: "Puzzle game and book",
     platforms: ["iPhone", "iPad", "Android"],
     built: [
@@ -38,16 +63,16 @@ export const projects: Project[] = [
       deleteData: "/midnight-alibi/delete-account/",
       note: "Writing about your account? Include your Player ID from Settings, then About.",
     },
-    art: { image: "/midnight-alibi/assets/manor-night.webp", alt: "A dark manor house under a night sky, from the game", position: "center 35%" },
+    art: { image: "/midnight-alibi/assets/icon-512.png", alt: "Midnight Alibi game icon" },
     colors: "ma",
     status: "active",
   },
   {
     slug: "vulpen-design",
     name: "Vulpen Design",
-    tagline: "Floor plans for remodeling contractors and homeowners: draw in 2D, check in 3D, and send drawings and quantities.",
+    tagline: "From 2D plans to 3D spaces",
     category: "Floor-plan software",
-    platforms: ["Web app", "Installable on desktop and mobile"],
+    platforms: ["Installable web app for desktop and mobile"],
     built: [
       "A 2D and 3D plan editor with quantities, title blocks and PDF, DXF and DWG export",
       "Accounts, organizations and seats, with subscriptions and billing through Stripe",
@@ -66,9 +91,6 @@ export const projects: Project[] = [
     art: {
       image: "/brand/vulpen-design-640.webp",
       alt: "The Vulpen Design logo, a fox head on navy",
-      srcSet: "/brand/vulpen-design-640.webp 640w, /brand/vulpen-design-1280.webp 1280w",
-      position: "center",
-      contain: true,
     },
     colors: "vd",
     status: "active",

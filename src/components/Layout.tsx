@@ -7,7 +7,6 @@ import { navItems } from "@/lib/routes";
 const linkClass = "inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground md:min-h-0";
 
 // The company site's frame: header, the current page and the company footer.
-// The footer's founder link is the only link from the company site to the personal pages.
 const Layout = () => {
   const siteLinks = [...navItems("primary"), { path: "/contact", label: "Contact" }];
   const helpLinks = navItems("footer");
@@ -31,9 +30,6 @@ const Layout = () => {
               <img src={company.logo.mark.src96} srcSet={`${company.logo.mark.src96} 1x, ${company.logo.mark.src192} 2x`} alt="" width={40} height={40} className="h-10 w-10" loading="lazy" />
               <p className="font-semibold">{company.legalName}</p>
             </div>
-            <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-              Software design, architecture and scale, and AI-enabled delivery for engineering teams.
-            </p>
             <address className="mt-4 text-sm not-italic text-muted-foreground">
               {company.mailingAddress.slice(1).map((line) => (
                 <span key={line} className="block">
@@ -68,11 +64,6 @@ const Layout = () => {
                 <a href={`mailto:${company.email}`} className={linkClass}>
                   {company.email}
                 </a>
-              </li>
-              <li>
-                <Link to="/brandon" className={linkClass}>
-                  Founder: {company.founder}
-                </Link>
               </li>
             </ul>
           </div>

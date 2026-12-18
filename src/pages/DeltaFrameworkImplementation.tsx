@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import ScrollReveal, { StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { CaseFacts, RelatedWork } from "@/components/CaseStudy";
+import { CaseGuide, CaseSection, RelatedWork } from "@/components/CaseStudy";
 
 const startingPoint = [
   ["Two architectures", "Separate technology stacks with incompatible data models"],
@@ -176,12 +176,12 @@ const pitfalls = [
 const DeltaFrameworkImplementation = () => {
   return (
     <>
-      <PageHero
-        eyebrow="Case study · Data culture"
-        title="Building a data culture with DELTA Plus"
-        lead="A merger left a healthcare SaaS company with two data stacks, two sets of metrics and uneven trust in both. I used the DELTA Plus model to turn data into shared infrastructure, and the culture it built later made the move to AI agents possible."
-      />
-      <CaseFacts
+      <PageHero eyebrow="Case study · Data culture" title="Shared metrics after a merger" className="[&>div]:py-9" />
+      <CaseGuide
+        title="Platform evolution"
+        steps={phases.map(p => ({
+          name: p.name, details: [["Goal", p.goal], ["First move", p.moves[0]]],
+        }))}
         facts={[
           { label: "Framework", value: "DELTA Plus (Davenport)" },
           { label: "Context", value: "Post-merger healthcare SaaS" },
@@ -191,234 +191,250 @@ const DeltaFrameworkImplementation = () => {
       />
 
       {/* The model */}
-      <section className="page-section">
-        <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
-          <ScrollReveal>
-            <p className="eyebrow">The model</p>
-            <h2 className="mt-3">Why DELTA Plus</h2>
-            <blockquote className="mt-8 border-l-2 border-accent pl-5 text-xl font-medium leading-relaxed text-foreground">
-              The hardest part was cultural. People had to stop seeing data as extra work and start using it to get ahead.
-            </blockquote>
-          </ScrollReveal>
-          <ScrollReveal delay={0.05}>
-            <div className="space-y-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
-              <p>
-                DELTA comes from Tom Davenport, Jeanne Harris and Bob Morison's <em>Analytics at Work</em>. It names five things
-                an organization needs to compete on analytics: accessible, high-quality <strong className="text-foreground">Data</strong>,
-                an <strong className="text-foreground">Enterprise</strong> orientation, analytical{" "}
-                <strong className="text-foreground">Leadership</strong>, strategic{" "}
-                <strong className="text-foreground">Targets</strong> and skilled{" "}
-                <strong className="text-foreground">Analysts</strong>. Davenport later added{" "}
-                <strong className="text-foreground">Technology</strong> and{" "}
-                <strong className="text-foreground">Analytical techniques</strong>; the extended model is often called DELTA Plus.
-              </p>
-              <p>
-                I chose it because it gives culture and leadership the same weight as the tools. After a merger, culture is
-                the harder problem.
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+      <CaseSection title="The DELTA Plus model">
+        <section className="pb-10 pt-6">
+          <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
+            <ScrollReveal>
+              <p className="eyebrow">The model</p>
+              <h2 className="mt-3">Why DELTA Plus</h2>
+              <blockquote className="mt-8 border-l-2 border-accent pl-5 text-xl font-medium leading-relaxed text-foreground">
+                The hardest part was cultural. People had to stop seeing data as extra work and start using it to get ahead.
+              </blockquote>
+            </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <div className="space-y-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
+                <p>
+                  DELTA comes from Tom Davenport, Jeanne Harris and Bob Morison's <em>Analytics at Work</em>. It names five things
+                  an organization needs to compete on analytics: accessible, high-quality <strong className="text-foreground">Data</strong>,
+                  an <strong className="text-foreground">Enterprise</strong> orientation, analytical{" "}
+                  <strong className="text-foreground">Leadership</strong>, strategic{" "}
+                  <strong className="text-foreground">Targets</strong> and skilled{" "}
+                  <strong className="text-foreground">Analysts</strong>. Davenport later added{" "}
+                  <strong className="text-foreground">Technology</strong> and{" "}
+                  <strong className="text-foreground">Analytical techniques</strong>; the extended model is often called DELTA Plus.
+                </p>
+                <p>
+                  I chose it because it gives culture and leadership the same weight as the tools. After a merger, culture is
+                  the harder problem.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Starting point */}
-      <section className="page-section border-t">
-        <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-          <ScrollReveal>
-            <p className="eyebrow">Starting point</p>
-            <h2 className="mt-3">One company, two versions of the numbers.</h2>
-            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
-              The merged company needed one view of the business, and leaders who trusted it.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.05}>
-            <dl className="divide-y border-y">
-              {startingPoint.map(([name, text]) => (
-                <div key={name} className="grid gap-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-                  <dt className="font-semibold text-foreground">{name}</dt>
-                  <dd className="leading-relaxed text-muted-foreground">{text}</dd>
-                </div>
-              ))}
-            </dl>
-          </ScrollReveal>
-        </div>
-      </section>
+      <CaseSection title="Conflicting data sources">
+        <section className="pb-10 pt-6">
+          <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+            <ScrollReveal>
+              <p className="eyebrow">Starting point</p>
+              <h2 className="mt-3">One company, two versions of the numbers.</h2>
+              <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
+                The merged company needed one view of the business, and leaders who trusted it.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <dl className="divide-y border-y">
+                {startingPoint.map(([name, text]) => (
+                  <div key={name} className="grid gap-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+                    <dt className="font-semibold text-foreground">{name}</dt>
+                    <dd className="leading-relaxed text-muted-foreground">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </ScrollReveal>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Pillars */}
-      <section className="page-section border-t bg-muted">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Seven pillars"
-              title="How I applied each one"
-              description="Each pillar pairs the model's principle with what we actually put in place."
-            />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {pillars.map((p, i) => (
-              // Seven cards: the last one spans the row instead of sitting alone
-              <StaggerItem key={p.name} className={i === pillars.length - 1 ? "h-full md:col-span-2 lg:col-span-3" : "h-full"}>
-                <div className="surface-card flex h-full flex-col p-7">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-md bg-navy font-mono text-base font-semibold text-accent">
-                      {p.letter}
-                    </span>
-                    <h3>{p.name}</h3>
-                    {p.plus && <span className="chip ml-auto">Plus</span>}
+      <CaseSection title="The seven pillars">
+        <section className="pb-10 pt-6 bg-muted">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Seven pillars"
+                title="How I applied each one"
+                description="Each pillar pairs the model's principle with what we actually put in place."
+              />
+            </ScrollReveal>
+            <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {pillars.map((p, i) => (
+                // Seven cards: the last one spans the row instead of sitting alone
+                <StaggerItem key={p.name} className={i === pillars.length - 1 ? "h-full md:col-span-2 lg:col-span-3" : "h-full"}>
+                  <div className="surface-card flex h-full flex-col p-7">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-md bg-navy font-mono text-base font-semibold text-accent">
+                        {p.letter}
+                      </span>
+                      <h3>{p.name}</h3>
+                      {p.plus && <span className="chip ml-auto">Plus</span>}
+                    </div>
+                    <p className="mt-4 font-medium leading-relaxed text-foreground">{p.principle}</p>
+                    <ul className="mt-4 space-y-2.5">
+                      {p.moves.map((m) => (
+                        <li key={m} className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                          <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                          <span>{m}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <p className="mt-4 font-medium leading-relaxed text-foreground">{p.principle}</p>
-                  <ul className="mt-4 space-y-2.5">
-                    {p.moves.map((m) => (
-                      <li key={m} className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
-                        <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
-                        <span>{m}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Maturity */}
-      <section className="page-section border-t">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Maturity"
-              title="Where you are decides what to do next"
-              description="Analytics at Work describes five stages of analytical maturity. This is how I read them, and where I'd focus at each."
-            />
-          </ScrollReveal>
-          <div className="hidden gap-8 border-b pb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground lg:grid lg:grid-cols-[3rem_14rem_1fr_1fr]">
-            <span />
-            <span>Stage</span>
-            <span>You'll notice</span>
-            <span>Focus on</span>
+      <CaseSection title="Assessing maturity">
+        <section className="pb-10 pt-6">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Maturity"
+                title="Where you are decides what to do next"
+                description="Analytics at Work describes five stages of analytical maturity. This is how I read them, and where I'd focus at each."
+              />
+            </ScrollReveal>
+            <div className="hidden gap-8 border-b pb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground lg:grid lg:grid-cols-[3rem_14rem_1fr_1fr]">
+              <span />
+              <span>Stage</span>
+              <span>You'll notice</span>
+              <span>Focus on</span>
+            </div>
+            <ol>
+              {stages.map(([name, sign, focus], i) => (
+                <li key={name}>
+                  <ScrollReveal>
+                    <div className="grid gap-2 border-b py-5 lg:grid-cols-[3rem_14rem_1fr_1fr] lg:items-baseline lg:gap-8">
+                      <span className="font-mono text-sm text-accent-ink">{i + 1}</span>
+                      <h3 className="text-lg">{name}</h3>
+                      <p className="leading-relaxed text-muted-foreground">
+                        <span className="eyebrow mr-2 lg:hidden">Sign</span>
+                        {sign}
+                      </p>
+                      <p className="font-medium leading-relaxed text-foreground">
+                        <span className="eyebrow mr-2 lg:hidden">Focus</span>
+                        {focus}
+                      </p>
+                    </div>
+                  </ScrollReveal>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol>
-            {stages.map(([name, sign, focus], i) => (
-              <li key={name}>
-                <ScrollReveal>
-                  <div className="grid gap-2 border-b py-5 lg:grid-cols-[3rem_14rem_1fr_1fr] lg:items-baseline lg:gap-8">
-                    <span className="font-mono text-sm text-accent-ink">{i + 1}</span>
-                    <h3 className="text-lg">{name}</h3>
-                    <p className="leading-relaxed text-muted-foreground">
-                      <span className="eyebrow mr-2 lg:hidden">Sign</span>
-                      {sign}
-                    </p>
-                    <p className="font-medium leading-relaxed text-foreground">
-                      <span className="eyebrow mr-2 lg:hidden">Focus</span>
-                      {focus}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        </section>
+      </CaseSection>
 
       {/* Phases */}
-      <section className="page-section border-t bg-muted">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading eyebrow="Implementation" title="Four phases, each delivering value" />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {phases.map((ph, i) => (
-              <StaggerItem key={ph.name} className="h-full">
-                <div className="ruled-card flex h-full flex-col p-6">
-                  <p className="font-mono text-sm text-accent-ink">Phase {i + 1}</p>
-                  <h3 className="mt-2 text-lg">{ph.name}</h3>
-                  <p className="mt-2 text-[0.9375rem] font-medium leading-relaxed text-foreground">{ph.goal}</p>
-                  <ul className="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
-                    {ph.moves.map((m) => (
-                      <li key={m}>{m}</li>
-                    ))}
-                  </ul>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <CaseSection title="All four phases">
+        <section className="pb-10 pt-6 bg-muted">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading eyebrow="Implementation" title="Four phases, each delivering value" />
+            </ScrollReveal>
+            <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {phases.map((ph, i) => (
+                <StaggerItem key={ph.name} className="h-full">
+                  <div className="ruled-card flex h-full flex-col p-6">
+                    <p className="font-mono text-sm text-accent-ink">Phase {i + 1}</p>
+                    <h3 className="mt-2 text-lg">{ph.name}</h3>
+                    <p className="mt-2 text-[0.9375rem] font-medium leading-relaxed text-foreground">{ph.goal}</p>
+                    <ul className="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                      {ph.moves.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Hard problems */}
-      <section className="page-section border-t">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading eyebrow="Hard problems" title="Three challenges, and how we met them" />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 lg:grid-cols-3">
-            {problems.map((pr) => (
-              <StaggerItem key={pr.title} className="h-full">
-                <div className="surface-card h-full p-7">
-                  <h3>{pr.title}</h3>
-                  <p className="eyebrow mt-5">Problem</p>
-                  <p className="mt-1 leading-relaxed text-muted-foreground">{pr.issue}</p>
-                  <p className="eyebrow mt-5">Approach</p>
-                  <p className="mt-1 leading-relaxed text-foreground">{pr.approach}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <CaseSection title="Integration, hiring and compliance">
+        <section className="pb-10 pt-6">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading eyebrow="Hard problems" title="Three challenges, and how we met them" />
+            </ScrollReveal>
+            <StaggerContainer className="grid gap-6 lg:grid-cols-3">
+              {problems.map((pr) => (
+                <StaggerItem key={pr.title} className="h-full">
+                  <div className="surface-card h-full p-7">
+                    <h3>{pr.title}</h3>
+                    <p className="eyebrow mt-5">Problem</p>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">{pr.issue}</p>
+                    <p className="eyebrow mt-5">Approach</p>
+                    <p className="mt-1 leading-relaxed text-foreground">{pr.approach}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* What it made possible */}
-      <section className="hero-band">
-        <div className="page-container grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16 lg:py-20">
-          <ScrollReveal>
-            <p className="eyebrow mb-4">What it made possible</p>
-            <h2>The culture that made AI agents work.</h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.05}>
-            <p className="max-w-measure text-lg leading-relaxed text-navy-muted">
-              Data literacy, governance discipline and certified metrics turned out to be the prerequisites for AI agents. Agents
-              that draft models and metric definitions need a governed layer to write into, and a team that already trusts
-              certified data learns to trust governed agent output much faster.
-            </p>
-            <Link
-              to="/brandon/work/ai-augmented-sdlc"
-              className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
-            >
-              The AI-Augmented SDLC Organization <ArrowRight className="h-4 w-4" />
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
+      <CaseSection title="Preparing for AI agents">
+        <section className="hero-band">
+          <div className="page-container grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16 lg:py-20">
+            <ScrollReveal>
+              <p className="eyebrow mb-4">What it made possible</p>
+              <h2>The culture that made AI agents work.</h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <p className="max-w-measure text-lg leading-relaxed text-navy-muted">
+                Data literacy, governance discipline and certified metrics turned out to be the prerequisites for AI agents. Agents
+                that draft models and metric definitions need a governed layer to write into, and a team that already trusts
+                certified data learns to trust governed agent output much faster.
+              </p>
+              <Link
+                to="/brandon/work/ai-augmented-sdlc"
+                className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
+              >
+                The AI-Augmented SDLC Organization <ArrowRight className="h-4 w-4" />
+              </Link>
+            </ScrollReveal>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Lessons */}
-      <section className="page-section">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading eyebrow="Lessons" title="What made the difference" />
-          </ScrollReveal>
-          <div className="grid gap-6 md:grid-cols-2">
-            {[
-              { label: "Success factors", items: successFactors },
-              { label: "Pitfalls avoided", items: pitfalls },
-            ].map((col) => (
-              <ScrollReveal key={col.label}>
-                <div className="surface-card h-full p-7">
-                  <p className="eyebrow">{col.label}</p>
-                  <dl className="mt-4 divide-y">
-                    {col.items.map(([name, text]) => (
-                      <div key={name} className="py-3">
-                        <dt className="font-semibold text-foreground">{name}</dt>
-                        <dd className="mt-0.5 leading-relaxed text-muted-foreground">{text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </ScrollReveal>
-            ))}
+      <CaseSection title="Lessons from implementation">
+        <section className="pb-10 pt-6">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading eyebrow="Lessons" title="What made the difference" />
+            </ScrollReveal>
+            <div className="grid gap-6 md:grid-cols-2">
+              {[
+                { label: "Success factors", items: successFactors },
+                { label: "Pitfalls avoided", items: pitfalls },
+              ].map((col) => (
+                <ScrollReveal key={col.label}>
+                  <div className="surface-card h-full p-7">
+                    <p className="eyebrow">{col.label}</p>
+                    <dl className="mt-4 divide-y">
+                      {col.items.map(([name, text]) => (
+                        <div key={name} className="py-3">
+                          <dt className="font-semibold text-foreground">{name}</dt>
+                          <dd className="mt-0.5 leading-relaxed text-muted-foreground">{text}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </CaseSection>
 
       <RelatedWork routes={["/brandon/work/ai-augmented-sdlc", "/brandon/work/team-scaling-leadership", "/method/prove"]} />
     </>

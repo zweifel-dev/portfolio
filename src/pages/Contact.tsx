@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { motion } from "motion/react";
+import { Send } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -17,6 +19,11 @@ const isTopic = (v: string | null): v is Topic => topics.some((t) => t.value ===
 
 const Contact = () => {
   const [params] = useSearchParams();
+  const [completed, setCompleted] = useState(0);
+  function updateProgress(event: FormEvent<HTMLFormElement>) {
+    const required = Array.from(event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]"));
+    setCompleted(required.filter(field => field.value.trim() && field.validity.valid).length);
+  }
   const initialTopic = params.get("topic");
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
@@ -44,6 +51,7 @@ const Contact = () => {
     try {
       await sendInquiry(inquiry);
       form.reset();
+      setCompleted(0);
       setStatus({ state: "sent", name: inquiry.name.split(" ")[0] });
     } catch {
       setStatus({ state: "error", message: `Your message didn't go through. Please try again, or email ${company.email}.` });
@@ -54,8 +62,7 @@ const Contact = () => {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Start a conversation."
-        lead="Tell us what you're building or changing. You'll get a reply by email."
+        title="Get in touch"
       />
 
       <section className="page-section">
@@ -70,7 +77,17 @@ const Contact = () => {
               </Button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-5" aria-label="Contact form" noValidate={false}>
+            <form onSubmit={onSubmit} onInput={updateProgress} className="inquiry-form grid gap-5" aria-label="Contact form">
+              <div className="flex items-center gap-5">
+                <div className="relative mx-3 h-px flex-1 border-t border-dashed border-slate-400" aria-hidden="true">
+                  <motion.span initial={false} className="absolute -top-3 -ml-3 grid h-6 w-6 place-items-center bg-white text-primary"
+                    animate={{ left: `${100 * completed / 3}%`, rotate: completed === 3 ? -10 : 30 }}
+                    transition={{ type: "spring", stiffness: 160, damping: 22 }}>
+                    <Send size={20} />
+                  </motion.span>
+                </div>
+                <span className="font-mono text-xs text-muted-foreground">{completed} / 3 required</span>
+              </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className={labelClass}>
                   Name
@@ -102,9 +119,9 @@ const Contact = () => {
                   required
                   minLength={10}
                   maxLength={limits.body}
-                  rows={7}
+                  rows={4}
                   className={field}
-                  placeholder="What you're working on, who's involved and when you need it."
+                  placeholder="Goals, timeline, questions…"
                 />
               </label>
               {/* Honeypot: hidden from people and screen readers, filled in only by bots */}
@@ -129,16 +146,13 @@ const Contact = () => {
 
           <aside className="space-y-8">
             <div>
-              <p className="eyebrow mb-3">Using a product?</p>
-              <p className="leading-relaxed text-muted-foreground">
-                Privacy policies, terms and data deletion for Midnight Alibi and Vulpen Design are on the support page.
-              </p>
+              <p className="eyebrow mb-3">Help &amp; privacy</p>
               <Link to="/support" className="arrow-link mt-2">
                 Product support <ArrowRight />
               </Link>
             </div>
             <div>
-              <p className="eyebrow mb-3">Prefer email?</p>
+              <p className="eyebrow mb-3">Email</p>
               <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">
                 {company.email}
               </a>

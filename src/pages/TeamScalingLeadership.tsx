@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import ScrollReveal, { StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { CaseFacts, RelatedWork } from "@/components/CaseStudy";
+import { CaseGuide, CaseSection, RelatedWork } from "@/components/CaseStudy";
 
 const chapters = [
   {
@@ -113,12 +113,12 @@ const lessons = [
 const TeamScalingLeadership = () => {
   return (
     <>
-      <PageHero
-        eyebrow="Case study · Leadership"
-        title="Scaling a team through change"
-        lead="I grew an R&D team from 15 people to more than 65 and led it through a merger, a sudden move to remote work and the shift to AI-augmented engineering. This is what held it together."
-      />
-      <CaseFacts
+      <PageHero eyebrow="Case study · Leadership" title="R&D growth · 15 to 65+" className="[&>div]:py-9" />
+      <CaseGuide
+        title="Four transitions"
+        steps={chapters.map(c => ({
+          name: c.label, details: [["Challenge", c.title], ["Response", c.points[0]]],
+        }))}
         facts={[
           { label: "Team size", value: "15 → 65+ people" },
           { label: "Changes led", value: "Growth, merger, remote work, AI" },
@@ -128,140 +128,150 @@ const TeamScalingLeadership = () => {
       />
 
       {/* Philosophy */}
-      <section className="page-section">
-        <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
-          <ScrollReveal>
-            <p className="eyebrow">Philosophy</p>
-            <h2 className="mt-3">People and performance, together.</h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.05}>
-            <blockquote className="border-l-2 border-accent pl-5 text-xl font-medium leading-relaxed text-foreground">
-              Good leadership grows the people and the results together. Set strategy with data, give teams the room to act
-              on it, and the results keep coming as the team grows.
-            </blockquote>
-            <p className="mt-6 max-w-measure text-lg leading-relaxed text-muted-foreground">
-              I pair the discipline I learned in the Army with empathy. People need to feel safe speaking up, and they need
-              high standards. In my experience each of those makes the other easier.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <CaseSection title="My leadership approach">
+        <section className="pb-10 pt-6">
+          <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
+            <ScrollReveal>
+              <p className="eyebrow">Philosophy</p>
+              <h2 className="mt-3">People and performance, together.</h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <blockquote className="border-l-2 border-accent pl-5 text-xl font-medium leading-relaxed text-foreground">
+                Good leadership grows the people and the results together. Set strategy with data, give teams the room to act
+                on it, and the results keep coming as the team grows.
+              </blockquote>
+              <p className="mt-6 max-w-measure text-lg leading-relaxed text-muted-foreground">
+                I pair the discipline I learned in the Army with empathy. People need to feel safe speaking up, and they need
+                high standards. In my experience each of those makes the other easier.
+              </p>
+            </ScrollReveal>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Four kinds of change */}
-      <section className="page-section border-t bg-muted">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Four kinds of change"
-              title="What each one asked of the team"
-              description="Each change stressed something different: hiring, identity, connection and trust."
-            />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 md:grid-cols-2">
-            {chapters.map((c, i) => (
-              <StaggerItem key={c.label} className="h-full">
-                <article className="ruled-card flex h-full flex-col p-7 lg:p-8">
-                  <p className="eyebrow">
-                    {String(i + 1).padStart(2, "0")} · {c.label}
-                  </p>
-                  <h3 className="mt-3">{c.title}</h3>
-                  <p className="mt-2 leading-relaxed text-foreground/80">{c.intro}</p>
-                  <ul className="mt-5 flex-1 space-y-2.5">
-                    {c.points.map((p) => (
-                      <li key={p} className="flex gap-3 leading-relaxed text-muted-foreground">
-                        <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {c.link && (
-                    <Link to={c.link.to} className="arrow-link mt-6">
-                      {c.link.label} <ArrowRight />
-                    </Link>
-                  )}
-                </article>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <CaseSection title="Hiring, merging and working remotely">
+        <section className="pb-10 pt-6 bg-muted">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Four kinds of change"
+                title="What each one asked of the team"
+                description="Each change stressed something different: hiring, identity, connection and trust."
+              />
+            </ScrollReveal>
+            <StaggerContainer className="grid gap-6 md:grid-cols-2">
+              {chapters.map((c, i) => (
+                <StaggerItem key={c.label} className="h-full">
+                  <article className="ruled-card flex h-full flex-col p-7 lg:p-8">
+                    <p className="eyebrow">
+                      {String(i + 1).padStart(2, "0")} · {c.label}
+                    </p>
+                    <h3 className="mt-3">{c.title}</h3>
+                    <p className="mt-2 leading-relaxed text-foreground/80">{c.intro}</p>
+                    <ul className="mt-5 flex-1 space-y-2.5">
+                      {c.points.map((p) => (
+                        <li key={p} className="flex gap-3 leading-relaxed text-muted-foreground">
+                          <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {c.link && (
+                      <Link to={c.link.to} className="arrow-link mt-6">
+                        {c.link.label} <ArrowRight />
+                      </Link>
+                    )}
+                  </article>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Inclusion */}
-      <section className="page-section border-t">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Inclusion"
-              title="Inclusion as an operating practice"
-              description="These were part of how the team hired, met, promoted and looked after each other, day to day."
-            />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {inclusion.map((card) => (
-              <StaggerItem key={card.title} className="h-full">
-                <div className="surface-card h-full p-6">
-                  <h3 className="text-lg">{card.title}</h3>
-                  <ul className="mt-4 space-y-2.5 text-[0.9375rem] leading-relaxed text-muted-foreground">
-                    {card.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <CaseSection title="Inclusive hiring and promotion">
+        <section className="pb-10 pt-6">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Inclusion"
+                title="Inclusion as an operating practice"
+                description="These were part of how the team hired, met, promoted and looked after each other, day to day."
+              />
+            </ScrollReveal>
+            <StaggerContainer className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {inclusion.map((card) => (
+                <StaggerItem key={card.title} className="h-full">
+                  <div className="surface-card h-full p-6">
+                    <h3 className="text-lg">{card.title}</h3>
+                    <ul className="mt-4 space-y-2.5 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                      {card.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Growing people */}
-      <section className="page-section border-t bg-muted">
-        <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-          <ScrollReveal>
-            <p className="eyebrow">Development</p>
-            <h2 className="mt-3">Growing the next leaders.</h2>
-            <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
-              A team that grows from 15 to 65 needs new leaders faster than it can hire them, so I built the paths to grow them
-              from within.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.05}>
-            <dl className="divide-y border-y">
-              {growth.map(([name, text]) => (
-                <div key={name} className="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-                  <dt className="font-semibold text-foreground">{name}</dt>
-                  <dd className="leading-relaxed text-muted-foreground">{text}</dd>
-                </div>
-              ))}
-            </dl>
-          </ScrollReveal>
-        </div>
-      </section>
+      <CaseSection title="Developing leaders">
+        <section className="pb-10 pt-6 bg-muted">
+          <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+            <ScrollReveal>
+              <p className="eyebrow">Development</p>
+              <h2 className="mt-3">Growing the next leaders.</h2>
+              <p className="mt-5 max-w-measure text-lg leading-relaxed text-muted-foreground">
+                A team that grows from 15 to 65 needs new leaders faster than it can hire them, so I built the paths to grow them
+                from within.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <dl className="divide-y border-y">
+                {growth.map(([name, text]) => (
+                  <div key={name} className="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
+                    <dt className="font-semibold text-foreground">{name}</dt>
+                    <dd className="leading-relaxed text-muted-foreground">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </ScrollReveal>
+          </div>
+        </section>
+      </CaseSection>
 
       {/* Lessons */}
-      <section className="page-section border-t">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading
-              eyebrow="Lessons"
-              title="What I'd tell a leader scaling a team now"
-              action={
-                <Link to="/brandon/reflections" className="arrow-link">
-                  More reflections <ArrowRight />
-                </Link>
-              }
-            />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-            {lessons.map(([title, body], i) => (
-              <StaggerItem key={title}>
-                <p className="font-mono text-sm text-accent-ink">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2">{title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{body}</p>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <CaseSection title="Lessons from scaling">
+        <section className="pb-10 pt-6">
+          <div className="page-container">
+            <ScrollReveal>
+              <SectionHeading
+                eyebrow="Lessons"
+                title="What I'd tell a leader scaling a team now"
+                action={
+                  <Link to="/brandon/reflections" className="arrow-link">
+                    More reflections <ArrowRight />
+                  </Link>
+                }
+              />
+            </ScrollReveal>
+            <StaggerContainer className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+              {lessons.map(([title, body], i) => (
+                <StaggerItem key={title}>
+                  <p className="font-mono text-sm text-accent-ink">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2">{title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{body}</p>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </CaseSection>
 
       <RelatedWork routes={["/brandon/work/ai-augmented-sdlc", "/brandon/work/delta-framework-implementation", "/services/ai-training"]} />
     </>

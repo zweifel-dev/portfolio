@@ -30,6 +30,8 @@ async function snapshot(page, base, urlPath, expectedTitle) {
   await page.waitForFunction(() => !document.querySelector("#main .animate-spin"), null, { timeout: 15000 });
   page.off("pageerror", onError);
   if (errors.length) throw new Error(`${urlPath}: ${errors.join("; ")}`);
+  // Without JavaScript the carousel becomes a list. Its links must all be reachable.
+  await page.locator(".product-viewport [inert]").evaluateAll(slides => slides.forEach(slide => { slide.inert = false; }));
   return `<!DOCTYPE html>\n${await page.evaluate(() => document.documentElement.outerHTML)}\n`;
 }
 

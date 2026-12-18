@@ -1,5 +1,5 @@
 // The personal site at /brandon: Brandon's bio, résumé and leadership case studies.
-// Kept apart from the company catalogs on purpose; the company site links here only from its footer.
+// Personal routes stay independent of company navigation.
 // Experity entries stay at résumé level, and the case studies stay anonymized (see "Content rules" in CLAUDE.md).
 // No phone number or home location: they are not shown anywhere on the site.
 import { Bot, FlaskConical, Microscope, Triangle, Users, type LucideIcon } from "lucide-react";
@@ -36,30 +36,27 @@ export const caseStudies: WorkItem[] = [
     to: "/brandon/work/ai-augmented-sdlc",
     icon: Bot,
     kicker: "Operating model",
-    title: "The AI-Augmented SDLC Organization",
-    summary:
-      "Agents draft at every stage of the software lifecycle; engineers review, decide and own what ships. The model, the guardrails, and how roles change.",
-    short: "Agents draft at every stage of the software lifecycle; engineers review, decide and own what ships.",
+    title: "Who decides what ships?",
+    summary: "Seven specialist agents drafted work. A person reviewed every change before merge.",
+    short: "Seven production agents and a human reviewer on every change.",
     tags: ["Agentic AI", "Operating model", "Change management"],
   },
   {
     to: "/brandon/work/team-scaling-leadership",
     icon: Users,
     kicker: "Leadership",
-    title: "Scaling a Team Through Change",
-    summary:
-      "Growing an R&D team from 15 to more than 65 people through a merger, a move to remote work and the AI transition, and the practices that held it together.",
-    short: "Growing an R&D team from 15 to 65+ through a merger, remote work and the AI transition.",
+    title: "Growing an R&D team through a merger",
+    summary: "From 15 to 65+ people, through a merger and a sudden shift to remote work.",
+    short: "How hiring and mentoring changed as the team grew from 15 to 65+.",
     tags: ["Team building", "Inclusive leadership", "M&A integration"],
   },
   {
     to: "/brandon/work/delta-framework-implementation",
     icon: Triangle,
     kicker: "Data culture",
-    title: "Building a Data Culture with DELTA Plus",
-    summary:
-      "Using the DELTA Plus model to turn post-merger data into trusted, shared infrastructure, and the foundation that made AI agents possible.",
-    short: "Turning post-merger data into trusted, shared infrastructure with the DELTA Plus model.",
+    title: "One definition for every metric",
+    summary: "Two teams brought different numbers to the same meeting. We used DELTA Plus to agree on one set of metrics.",
+    short: "Bringing two data platforms together after a merger with DELTA Plus.",
     tags: ["DELTA Plus", "Data governance", "Analytics maturity"],
   },
 ];

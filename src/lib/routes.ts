@@ -166,7 +166,7 @@ export const routes: RouteEntry[] = [
     component: Projects,
     title: "Projects · Zweifel Tech LLC",
     description:
-      "Products Zweifel Tech LLC designed, built and sells: Midnight Alibi, a mystery game and book, and Vulpen Design, floor-plan software.",
+      "Explore Foxtrail for engineering analytics, Midnight Alibi for mystery puzzles and Vulpen Design for floor plans. Built by Zweifel Tech LLC.",
     nav: { area: "primary", label: "Projects", order: 3 },
     section: "projects",
   },
@@ -184,7 +184,7 @@ export const routes: RouteEntry[] = [
     component: Support,
     title: "Support · Zweifel Tech LLC",
     description:
-      "Help, privacy policies, terms and data deletion for Midnight Alibi and Vulpen Design, the products of Zweifel Tech LLC.",
+      "Get support for Foxtrail, Midnight Alibi and Vulpen Design. Find documentation, privacy policies, terms and data deletion instructions.",
     nav: { area: "footer", label: "Support", order: 1 },
     section: "company",
   },
