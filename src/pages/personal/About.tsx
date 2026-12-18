@@ -39,8 +39,9 @@ const About = () => {
                 <Link to="/" className="font-medium text-foreground underline-offset-4 hover:underline">
                   Zweifel Tech LLC
                 </Link>
-                , which designs and scales software, helps teams adopt AI, and builds and sells Midnight Alibi and Vulpen
-                Design. I still write code: both products and the lab behind the company's training are my own work.
+                , which designs and scales software and helps teams adopt AI. We publish Foxtrail, a tool for comparing
+                software delivery with and without AI. I also built Midnight Alibi, Vulpen Design and the lab behind
+                the company's training.
               </p>
               <dl className="grid gap-x-8 gap-y-5 border-t pt-6 text-base sm:grid-cols-2">
                 {facts.map((f) => (

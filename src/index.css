@@ -344,6 +344,10 @@ any leftover bg-gradient-* class renders as a solid color.
 /* Project colors. Each product keeps its own look inside the company site (FR-022). */
 @layer base {
   :root {
+    /* Foxtrail: graphite, white and the teal used for results on graphite */
+    --project-ft-bg: 240 6% 10%;
+    --project-ft-ink: 0 0% 98%;
+    --project-ft-accent: 190 47% 56%;
     /* Midnight Alibi: noir with brass */
     --project-ma-bg: 264 12% 8%;
     --project-ma-ink: 42 42% 87%;

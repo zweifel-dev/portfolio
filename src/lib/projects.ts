@@ -1,8 +1,8 @@
-// Products Zweifel Tech LLC designed, built and sells. Home, Projects, Support and the footer read this list.
+// Products Zweifel Tech LLC designed, built and sells. Home, Projects, Company and Support read this list.
 // To retire a sold or discontinued product, set status to "retired": its tile and support section disappear.
 
 export interface Project {
-  slug: "midnight-alibi" | "vulpen-design";
+  slug: "foxtrail" | "midnight-alibi" | "vulpen-design";
   name: string;
   tagline: string;
   category: string;
@@ -12,11 +12,36 @@ export interface Project {
   support: { help: string; helpLabel: string; email?: string; privacy: string; terms: string; deleteData?: string; note?: string };
   art: { image: string; alt: string; srcSet?: string; position?: string; contain?: boolean };
   /** Tailwind color group from the --project-* tokens in index.css */
-  colors: "ma" | "vd";
+  colors: "ft" | "ma" | "vd";
   status: "active" | "retired";
 }
 
 export const projects: Project[] = [
+  {
+    slug: "foxtrail",
+    name: "Foxtrail",
+    tagline: "Compare delivery time, rework and cost per successful change for software built with and without AI.",
+    category: "Engineering analytics",
+    platforms: ["Self-hosted web app"],
+    built: [
+      "A trail from each ticket through code review and deployment to any follow-up bugs or reverts",
+      "Comparisons that match changes by team, product, size and type of work",
+      "Agent reports that count the cost of retries and failed attempts",
+      "Code search, a reviewed glossary and decision records for coding assistants over MCP",
+    ],
+    primaryAction: { label: "Explore Foxtrail", href: "https://foxtrail.tech", external: true },
+    support: {
+      help: "https://docs.foxtrail.tech",
+      helpLabel: "Documentation",
+      email: "support@foxtrail.tech",
+      privacy: "https://foxtrail.tech/privacy",
+      terms: "https://foxtrail.tech/terms",
+      note: "The privacy policy explains how to request deletion of your personal information.",
+    },
+    art: { image: "/brand/foxtrail.png", alt: "The Foxtrail logo, an orange fox head", contain: true },
+    colors: "ft",
+    status: "active",
+  },
   {
     slug: "midnight-alibi",
     name: "Midnight Alibi",
@@ -47,7 +72,7 @@ export const projects: Project[] = [
     name: "Vulpen Design",
     tagline: "Floor plans for remodeling contractors and homeowners: draw in 2D, check in 3D, and send drawings and quantities.",
     category: "Floor-plan software",
-    platforms: ["Web app", "Installable on desktop and mobile"],
+    platforms: ["Installable web app for desktop and mobile"],
     built: [
       "A 2D and 3D plan editor with quantities, title blocks and PDF, DXF and DWG export",
       "Accounts, organizations and seats, with subscriptions and billing through Stripe",

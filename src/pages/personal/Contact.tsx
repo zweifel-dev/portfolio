@@ -41,8 +41,7 @@ const Contact = () => (
           <p className="eyebrow">Company inquiries</p>
           <h2 className="mt-3 text-[1.375rem]">Looking for Zweifel Tech LLC?</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Engagements, product support for Midnight Alibi and Vulpen Design, press and partnerships go through the
-            company.
+            Contact the company about engagements, press, partnerships or support for Foxtrail, Midnight Alibi and Vulpen Design.
           </p>
           <Link to="/contact" className="arrow-link mt-5 min-h-11">
             Contact Zweifel Tech LLC <ArrowRight />

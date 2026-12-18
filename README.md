@@ -1,6 +1,6 @@
 # zweifel.tech
 
-Personal website for Brandon Zweifel — Director of Software Engineering at HHAeXchange and founder of Zweifel Tech LLC.
+Company site for Zweifel Tech LLC, featuring [Foxtrail](https://foxtrail.tech), [Midnight Alibi](https://zweifel.tech/midnight-alibi/) and [Vulpen Design](https://vulpendesign.com). Brandon Zweifel's personal site lives at [`/brandon`](https://zweifel.tech/brandon/).
 
 **Live site:** [zweifel.tech](https://zweifel.tech)
 
@@ -40,6 +40,12 @@ src/
 ├── lib/              # Utilities (cn helper) and profile data
 └── index.css         # Tailwind config + CSS custom properties
 ```
+
+## Product listings
+
+Home, Projects, Company and Support share the product details in `src/lib/projects.ts`. The AI adoption page also shows Foxtrail's dashboard and links to the [sample report](https://foxtrail.tech/sample-report).
+
+The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data.
 
 ## Deployment
 

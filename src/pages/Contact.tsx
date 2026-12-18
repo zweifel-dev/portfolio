@@ -131,7 +131,7 @@ const Contact = () => {
             <div>
               <p className="eyebrow mb-3">Using a product?</p>
               <p className="leading-relaxed text-muted-foreground">
-                Privacy policies, terms and data deletion for Midnight Alibi and Vulpen Design are on the support page.
+                Find help, privacy policies and terms for Foxtrail, Midnight Alibi and Vulpen Design.
               </p>
               <Link to="/support" className="arrow-link mt-2">
                 Product support <ArrowRight />

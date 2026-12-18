@@ -18,6 +18,7 @@ export default {
       maxWidth: { measure: "40rem" },
       colors: {
 				project: {
+					ft: { bg: "hsl(var(--project-ft-bg))", ink: "hsl(var(--project-ft-ink))", accent: "hsl(var(--project-ft-accent))" },
 					ma: { bg: "hsl(var(--project-ma-bg))", ink: "hsl(var(--project-ma-ink))", accent: "hsl(var(--project-ma-accent))" },
 					vd: { bg: "hsl(var(--project-vd-bg))", ink: "hsl(var(--project-vd-ink))", accent: "hsl(var(--project-vd-accent))" },
 				},

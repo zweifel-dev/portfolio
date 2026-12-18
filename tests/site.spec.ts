@@ -71,6 +71,7 @@ test.describe("company pages", () => {
     for (const p of ["/services/software-architecture", "/services/ai-sdlc", "/services/ai-training", "/method"]) {
       expect(links).toContain(p);
     }
+    await expect(page.getByRole("link", { name: /Foxtrail/ })).toHaveAttribute("href", "https://foxtrail.tech");
     expect(links).toContain("/midnight-alibi/");
     expect(links).toContain("https://vulpendesign.com");
   });
@@ -88,10 +89,11 @@ test.describe("company pages", () => {
     }
   });
 
-  test("AI SDLC page links to every Method page", async ({ page }) => {
+  test("AI SDLC page links to every Method page and the Foxtrail sample report", async ({ page }) => {
     await page.goto("/services/ai-sdlc");
     const links = await hrefs(page, "main a");
     for (const m of methodPages) expect(links).toContain(methodPath(m.slug));
+    expect(links).toContain("https://foxtrail.tech/sample-report");
   });
 
   test("training page covers audience and learning path", async ({ page }) => {
@@ -104,9 +106,11 @@ test.describe("company pages", () => {
     for (const l of ["L1", "L2", "L3"]) await expect(main).toContainText(l);
   });
 
-  test("projects page shows both products with their actions", async ({ page }) => {
+  test("projects page shows all products with their actions", async ({ page }) => {
     await page.goto("/projects");
     const main = page.locator("main");
+    const foxtrail = main.getByRole("article").filter({ has: page.getByRole("heading", { name: "Foxtrail" }) });
+    await expect(foxtrail.getByRole("link", { name: "Explore Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
     await expect(main).toContainText("Midnight Alibi");
     await expect(main).toContainText("Vulpen Design");
     const links = await hrefs(page, "main a");
@@ -117,15 +121,19 @@ test.describe("company pages", () => {
   test("company page shows the mailing address and email without repeating the name", async ({ page }) => {
     await page.goto("/company");
     const main = page.locator("main");
+    await expect(main).toContainText("Foxtrail");
     await expect(main).toContainText("2501 Chatham Rd Ste 5816");
     await expect(main).toContainText("Springfield, IL 62704");
     await expect(main).toContainText("brandon@zweifeltech.com");
     expect(((await main.innerText()).match(/Zweifel Tech/g) ?? []).length).toBeLessThanOrEqual(1);
   });
 
-  test("support page covers both products", async ({ page }) => {
+  test("support page covers all products", async ({ page }) => {
     await page.goto("/support");
     const links = await hrefs(page, "main a");
+    for (const p of ["https://docs.foxtrail.tech", "https://foxtrail.tech/privacy", "https://foxtrail.tech/terms", "mailto:support@foxtrail.tech"]) {
+      expect(links).toContain(p);
+    }
     for (const p of ["/midnight-alibi/privacy/", "/midnight-alibi/terms/", "/midnight-alibi/delete-account/"]) expect(links).toContain(p);
     expect(links.some((h) => h.startsWith("https://vulpendesign.com"))).toBe(true);
   });

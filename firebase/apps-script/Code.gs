@@ -12,7 +12,7 @@ const LAST_KEY = "lastCreatedAt";
 const TOPICS = {
   engagement: "A new project or engagement",
   training: "AI adoption training",
-  support: "Help with Midnight Alibi or Vulpen Design",
+  support: "Product support",
   press: "Press or speaking",
   partnership: "Partnership",
   other: "Something else",

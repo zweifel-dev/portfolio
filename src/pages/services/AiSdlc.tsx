@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import ServiceLayout from "@/components/ServiceLayout";
 import SectionHeading from "@/components/SectionHeading";
 import MaturityList from "@/components/method/MaturityList";
@@ -66,6 +67,41 @@ const AiSdlc = () => {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="page-section border-t bg-muted">
+        <div className="page-container grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+          <div className="max-w-measure">
+            <p className="eyebrow mb-3">Foxtrail</p>
+            <h2>Did the pilot pay off?</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              We built Foxtrail to compare similar changes with and without AI. See how long each group took to reach
+              production, how often changes needed rework and what each successful delivery cost.
+            </p>
+            <a
+              className="arrow-link mt-4"
+              href="https://foxtrail.tech/sample-report"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Explore the Foxtrail sample report <ArrowUpRight />
+            </a>
+          </div>
+          <figure className="mx-auto w-full max-w-xs sm:max-w-none">
+            <figcaption className="mb-2 text-sm text-muted-foreground">Foxtrail overview with sample data</figcaption>
+            <picture>
+              <source media="(max-width: 639px)" srcSet="/brand/foxtrail-overview-mobile.webp" width={780} height={2040} />
+              <img
+                className="surface-card w-full max-sm:aspect-[8/15] max-sm:object-cover max-sm:object-bottom"
+                src="/brand/foxtrail-overview.png"
+                alt="Foxtrail compares estimated net value, delivery time and cost per success with and without AI."
+                width={1200}
+                height={630}
+                loading="lazy"
+              />
+            </picture>
+          </figure>
         </div>
       </section>
     </ServiceLayout>

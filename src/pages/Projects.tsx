@@ -8,11 +8,11 @@ const Projects = () => (
     <PageHero
       eyebrow="Projects"
       title="Our products."
-      lead="We design, build and run our own software with the same practices we use on client work. Both products are on sale today."
+      lead="We design, build and run our own software with the same practices we use on client work."
     />
     <section className="page-section">
       <div className="page-container">
-        <ul className="grid gap-6 lg:grid-cols-2">
+        <ul className="grid gap-6 lg:grid-cols-3">
           {activeProjects.map((p) => (
             <li key={p.slug}>
               <ProjectTile project={p} detailed />

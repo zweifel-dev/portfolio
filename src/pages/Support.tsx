@@ -31,17 +31,17 @@ const Support = () => (
     <PageHero
       eyebrow="Support"
       title="Help with our products."
-      lead="Help, privacy policies, terms and data deletion for Midnight Alibi and Vulpen Design."
+      lead="Find help, privacy policies, terms and data deletion information for Foxtrail, Midnight Alibi and Vulpen Design."
     />
     <section className="page-section">
-      <div className="page-container grid gap-6 lg:grid-cols-2">
+      <div className="page-container grid gap-6 lg:grid-cols-3">
         {activeProjects.map((p) => (
-          <section key={p.slug} aria-labelledby={`${p.slug}-h`} className="surface-card p-7 lg:p-8">
+          <section key={p.slug} aria-labelledby={`${p.slug}-h`} className="surface-card flex flex-col p-7 lg:p-8">
             <h2 id={`${p.slug}-h`} className="text-[1.5rem]">
               {p.name}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">{p.category}</p>
-            <ul className="mt-5 space-y-1">
+            <ul className="mt-5 flex-1 space-y-1">
               {links(p).map((l) => (
                 <li key={l.href}>
                   <SupportLink href={l.href}>{l.label}</SupportLink>
@@ -52,7 +52,7 @@ const Support = () => (
               {p.support.note}{" "}
               {p.support.email ? (
                 <>
-                  Or email{" "}
+                  For support, email{" "}
                   <a href={`mailto:${p.support.email}`} className="font-medium text-primary underline-offset-4 hover:underline">
                     {p.support.email}
                   </a>

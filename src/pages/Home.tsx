@@ -90,21 +90,21 @@ const Home = () => (
             </Link>
           }
         />
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid gap-6 lg:grid-cols-3">
           {activeProjects.map((p) => (
             <li key={p.slug}>
               <a
                 href={p.primaryAction.href}
                 target={p.primaryAction.external ? "_blank" : undefined}
                 rel={p.primaryAction.external ? "noopener noreferrer" : undefined}
-                className="surface-card group flex h-full gap-5 p-5"
+                className="surface-card grid h-full grid-cols-[auto_1fr] content-start items-center gap-x-4 gap-y-3 p-5"
               >
-                <img src={p.art.image} alt="" width={96} height={96} loading="lazy" className="h-24 w-24 shrink-0 rounded-md object-cover" style={{ objectPosition: p.art.position }} />
+                <img src={p.art.image} alt="" width={80} height={80} loading="lazy" className="h-20 w-20 rounded-md object-cover" style={{ objectPosition: p.art.position }} />
                 <span className="flex flex-col">
                   <span className="text-sm text-muted-foreground">{p.category}</span>
                   <span className="mt-1 text-lg font-semibold">{p.name}</span>
-                  <span className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.tagline}</span>
                 </span>
+                <span className="col-span-2 max-w-measure text-sm leading-relaxed text-muted-foreground">{p.tagline}</span>
               </a>
             </li>
           ))}

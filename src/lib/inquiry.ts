@@ -7,7 +7,7 @@ import { firebaseConfig } from "./firebase-config";
 export const topics = [
   { value: "engagement", label: "A new project or engagement" },
   { value: "training", label: "AI adoption training" },
-  { value: "support", label: "Help with Midnight Alibi or Vulpen Design" },
+  { value: "support", label: "Product support" },
   { value: "press", label: "Press or speaking" },
   { value: "partnership", label: "Partnership" },
   { value: "other", label: "Something else" },

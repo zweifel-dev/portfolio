@@ -30,8 +30,9 @@ const SoftwareArchitecture = () => {
             ))}
           </ol>
           <p className="mt-10 max-w-measure leading-relaxed text-muted-foreground">
-            We built our own products this way: Midnight Alibi, a puzzle game with its own case generator on iPhone,
-            iPad and Android, and Vulpen Design, a floor-plan web app with live subscriptions.
+            We used this approach to build Foxtrail, which traces software changes from ticket to production.
+            We also used it for Midnight Alibi, a mobile puzzle game with its own case generator, and Vulpen Design,
+            a floor-plan web app with paid subscriptions.
           </p>
         </div>
       </section>
