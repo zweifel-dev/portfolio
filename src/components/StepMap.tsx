@@ -8,8 +8,8 @@ export interface Step {
   details: [string, ReactNode][];
 }
 
-export default function StepMap({ label, steps }: { label: string; steps: Step[] }) {
-  const [index, select] = useState(0);
+export default function StepMap({ label, steps, startAt = 0 }: { label: string; steps: Step[]; startAt?: number }) {
+  const [index, select] = useState(startAt);
   const strip = useRef<HTMLDivElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const reduced = useReducedMotion();

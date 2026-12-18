@@ -11,19 +11,21 @@ const Company = () => (
     <PageHero
       eyebrow="Veteran-owned · Illinois"
       title="Zweifel Tech"
-      lead="We build software and help teams use AI in code reviews and testing."
+      lead="We build software and write guides for teams working with AI."
       aside={
         <div className="company-mark">
           <img src={company.logo.emblem.src320} srcSet={`${company.logo.emblem.src320} 320w, ${company.logo.emblem.src640} 640w`}
             sizes="(min-width: 768px) 240px, 90px" alt="Nine-tailed fox emblem" width={240} height={231} />
         </div>
       }
-    />
+    >
+      <Link to="/guides" className="inline-flex min-h-11 items-center gap-2 font-medium text-accent">AI guides for software teams <ArrowRight size={18} /></Link>
+    </PageHero>
 
     <section className="page-section">
       <div className="page-container grid gap-10 lg:grid-cols-[1fr_1.3fr_1fr] lg:gap-12">
         <div>
-          <p className="eyebrow mb-3">What we do</p>
+          <p className="eyebrow mb-3">Consulting and training</p>
           <ul className="company-services space-y-2">
             {services.map((s) => (
               <li key={s.slug}>

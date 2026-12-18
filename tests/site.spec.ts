@@ -4,6 +4,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { routes, redirects, canonicalUrl } from "../src/lib/routes";
+import { guides } from "../src/lib/guides";
 import { methodPages, methodPath } from "../src/lib/method";
 
 const slash = (p: string) => (p === "/" ? "/" : `${p}/`);
@@ -60,15 +61,15 @@ test("unknown paths get the branded not-found page with status 404", async ({ pa
   await expect(page).toHaveTitle("Page not found · Zweifel Tech LLC");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   const links = await hrefs(page, "main a");
-  for (const p of ["/", "/services", "/method", "/projects", "/contact"]) expect(links).toContain(p);
+  for (const p of ["/", "/services", "/guides", "/projects", "/contact"]) expect(links).toContain(p);
 });
 
 test.describe("company pages", () => {
-  test("home presents the company, its services and its projects", async ({ page }) => {
+  test("home leads with products and a working example from the approval guide", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText(/./);
     const links = await hrefs(page, "main a");
-    for (const p of ["/services/software-architecture", "/services/ai-sdlc", "/services/ai-training", "/method"]) {
+    for (const p of ["/services/software-architecture", "/services/ai-sdlc", "/services/ai-training", "/guides"]) {
       expect(links).toContain(p);
     }
     await expect(page.getByRole("link", { name: "Open Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
@@ -83,30 +84,43 @@ test.describe("company pages", () => {
     await page.getByRole("button", { name: "Pause motion" }).click();
     await expect(page.locator(".flow-pulse").first()).toHaveCSS("animation-play-state", "paused");
     await page.getByRole("button", { name: "Play motion" }).click();
+    await expect(page.locator(".service-options")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "All services" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Grant access" }).click();
+    await expect(page.locator("#guides")).toContainText("Separate approval required");
+    await page.getByRole("link", { name: "Read the approval guide" }).click();
+    await expect(page.getByRole("heading", { name: "Grant access", exact: true })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "AI guides" })).toHaveAttribute("aria-current", "page");
+  });
+
+  test("the consulting page owns the interactive plans and keeps the selected workshop", async ({ page }) => {
+    await page.goto("/services");
     const example = page.locator("#example");
     await example.getByRole("button", { name: /L4/ }).click();
     await expect(example).toContainText("Adaptive");
     await example.getByRole("button", { name: "Sample results" }).click();
     await example.getByRole("button", { name: "Cost" }).click();
     await expect(example).toContainText("27.8% lower");
-    await page.getByRole("button", { name: "See the pilot plan" }).click();
+    await page.getByRole("button", { name: "Pilot plan" }).click();
     await expect(example).toContainText("Baseline");
-    await page.getByRole("button", { name: "Build software" }).click();
+    await page.getByRole("button", { name: "Software design" }).click();
     await example.getByRole("button", { name: "Prototype" }).click();
     await example.getByRole("checkbox").check();
     await expect(example).toContainText("Ada and Clara");
     await example.getByRole("button", { name: "Game", exact: true }).click();
     await expect(example.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
-    await page.getByRole("button", { name: "Train your team" }).click();
+    await page.getByRole("button", { name: "AI code review workshops" }).click();
     await example.getByRole("button", { name: "Approve" }).click();
     await expect(example).toContainText("runs once more");
     await example.getByRole("button", { name: "Request changes" }).click();
     await expect(example).toContainText("fourth attempt");
-    await page.getByRole("link", { name: "All services" }).click();
-    await expect(page.getByRole("button", { name: "Train your team" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/service=ai-training/);
+    await expect(page.getByRole("button", { name: "AI code review workshops" })).toHaveAttribute("aria-pressed", "true");
     await page.reload();
     await expect(example).toContainText("Stop after three failures");
-    await page.getByRole("link", { name: "Service details" }).click();
+    await page.getByRole("link", { name: "Workshop outline" }).click();
+    const related = page.getByRole("navigation", { name: "Guides for reviewing AI code" });
+    await expect(related.getByRole("link", { name: "Check an agent’s work" })).toHaveAttribute("href", "/method/prove");
     await page.getByRole("link", { name: "Plan a workshop" }).click();
     await expect(page.locator("select[name=topic]")).toHaveValue("training");
   });
@@ -194,8 +208,8 @@ test.describe("company pages", () => {
     await slider.press("End");
     await expect(slider).toHaveValue("100");
     await expect(choose("Vulpen Design")).toHaveAttribute("aria-pressed", "true");
-    await page.locator("header").getByRole("link", { name: "Services" }).click();
-    await expect(page.locator("#services")).toBeInViewport();
+    await page.locator("header").getByRole("link", { name: "AI guides" }).click();
+    await expect(page.locator("#guides")).toBeInViewport();
     await expect(stage).toHaveAttribute("data-paused", "true");
   });
 
@@ -315,12 +329,30 @@ test.describe("company pages", () => {
   });
 });
 
-test.describe("Method", () => {
+test.describe("AI guides", () => {
+  test("the guide directory filters by topic and links to real sections", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Browse all 7 guides" }).click();
+    await expect(page).toHaveURL(/\/guides\/?$/);
+    const directory = page.locator(".guide-directory");
+    for (const guide of guides) {
+      const path = methodPath(guide.slug);
+      await expect(directory.getByRole("link", { name: guide.title })).toHaveAttribute("href", path);
+      await expect(directory.getByRole("link", { name: guide.shortcut })).toHaveAttribute("href", path + "#" + guide.anchor);
+      expect(methodPages.find(p => p.slug === guide.slug)?.sections.some(s => s.id === guide.anchor)).toBe(true);
+    }
+    await page.getByRole("button", { name: "Setup" }).click();
+    await expect(directory.locator("h2")).toHaveCount(2);
+    await directory.getByRole("link", { name: "Setup checklist" }).click();
+    await expect(page.locator("details#setup")).toHaveJSProperty("open", true);
+    await expect(page.locator("details#setup summary")).toBeInViewport();
+  });
+
   test("seven pages in order with previous and next links", async ({ page }) => {
     expect(methodPages).toHaveLength(7);
     for (const [i, m] of methodPages.entries()) {
       await page.goto(methodPath(m.slug));
-      const pager = page.getByRole("navigation", { name: "Method pages" });
+      const pager = page.getByRole("navigation", { name: "Previous and next guides" });
       const links = await pager.locator("a").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
       if (i > 0) expect(links).toContain(methodPath(methodPages[i - 1].slug));
       if (i < methodPages.length - 1) expect(links).toContain(methodPath(methodPages[i + 1].slug));

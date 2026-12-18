@@ -65,7 +65,7 @@ export default function Projects() {
 
   return (
     <section className="page-container py-9 lg:py-14">
-      <h1 className="display-heading mb-8">Projects</h1>
+      <h1 className="display-heading mb-8">Products</h1>
       <div className="gallery-grid">
         {activeProjects.map(project => (
           <GalleryPiece key={project.slug} project={project} open={product === project.slug}

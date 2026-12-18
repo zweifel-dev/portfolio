@@ -10,14 +10,14 @@ const labs = [
     outcome: "A repeatable check in your repository",
   },
   {
-    name: "L2 · Review", title: "Spec review",
+    name: "L2 · Review", title: "Check the requirements",
     tasks: ["Write repository instructions for an agent", "Choose a model and plan a small task", "Review the diff, tests and evidence together"],
     outcome: "A reviewed change and a reusable checklist",
   },
   {
     name: "L3 · Delegate", title: "Agent limits",
-    tasks: ["Define allowed actions and approval rules", "Set retry limits, timeouts and escalation paths", "Run the PROVE loop on a bounded task"],
-    outcome: "An approved task with explicit stop conditions",
+    tasks: ["Define allowed actions and approval rules", "Set retry limits, timeouts and escalation paths", "Test an agent’s prediction on one task"],
+    outcome: "A task with clear rules for when to stop",
   },
 ];
 
@@ -29,7 +29,7 @@ export default function AiTraining() {
       <section className="page-container page-section grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div>
           <p className="eyebrow mb-3">Learning path</p>
-          <h2>Three labs</h2>
+          <h2>Code review labs</h2>
           <p className="mt-4 text-muted-foreground">Developers · Tech leads · Managers</p>
           <details className="disclosure mt-6 border-y text-sm">
             <summary>Inside the training lab</summary>

@@ -2,6 +2,7 @@
 // the navigation, the prerender step, redirects and sitemap.xml (scripts/prerender.mjs).
 // Keep this file free of `@/` imports and JSX: scripts/prerender.mjs loads it directly with Node.
 import { lazy } from "react";
+import { guides, methodPath } from "./guides.ts";
 import type { ComponentType, LazyExoticComponent } from "react";
 
 export type Section = "company" | "services" | "method" | "projects" | "personal";
@@ -49,6 +50,7 @@ const ServicesIndex = page(() => import("../pages/services/ServicesIndex"));
 const SoftwareArchitecture = page(() => import("../pages/services/SoftwareArchitecture"));
 const AiSdlc = page(() => import("../pages/services/AiSdlc"));
 const AiTraining = page(() => import("../pages/services/AiTraining"));
+const Guides = page(() => import("../pages/Guides"));
 const MethodPage = page(() => import("../pages/method/MethodPage"));
 const Projects = page(() => import("../pages/Projects"));
 const Company = page(() => import("../pages/Company"));
@@ -66,18 +68,18 @@ export const routes: RouteEntry[] = [
   {
     path: "/",
     component: Home,
-    title: "Zweifel Tech LLC · Software architecture and AI-enabled delivery",
+    title: "Zweifel Tech LLC · Software products and AI guides",
     description:
-      "Zweifel Tech LLC designs, architects and scales software, and helps engineering teams adopt AI across the delivery lifecycle.",
+      "Explore Foxtrail, Midnight Alibi and Vulpen Design, or read our guides to using AI in software development.",
     section: "company",
   },
   {
     path: "/services",
     component: ServicesIndex,
-    title: "Services · Zweifel Tech LLC",
+    title: "Consulting and training · Zweifel Tech LLC",
     description:
-      "Three services: rapid software design, architecture and scale; AI maturity and AI-enabled SDLC adoption; and AI adoption training.",
-    nav: { area: "primary", label: "Services", order: 1 },
+      "Work with Zweifel Tech on software design, an AI pilot or a hands-on code review workshop for your team.",
+    nav: { area: "primary", label: "Consulting & training", order: 3 },
     section: "services",
   },
   {
@@ -91,83 +93,42 @@ export const routes: RouteEntry[] = [
   {
     path: "/services/ai-sdlc",
     component: AiSdlc,
-    title: "AI maturity and AI-enabled SDLC adoption · Zweifel Tech LLC",
+    title: "AI pilot for engineering teams · Zweifel Tech LLC",
     description:
-      "A maturity assessment, readiness checklist and phased rollout plan for bringing AI agents into your software delivery lifecycle safely.",
+      "Run a pilot with one team, compare its results and decide which tasks are ready for AI assistance.",
     section: "services",
   },
   {
     path: "/services/ai-training",
     component: AiTraining,
-    title: "AI adoption training for engineering teams · Zweifel Tech LLC",
+    title: "AI code review workshops · Zweifel Tech LLC",
     description:
       "Hands-on training that takes developers, tech leads and managers from first agent use to running agents under review in real repositories.",
     section: "services",
   },
   {
-    path: "/method",
-    component: MethodPage,
-    title: "The Method: overview and maturity levels · Zweifel Tech LLC",
+    path: "/guides",
+    component: Guides,
+    title: "AI guides for software teams · Zweifel Tech LLC",
     description:
-      "How Zweifel Tech brings AI into software delivery: five maturity levels from manual work to adaptive agentic delivery, and how teams graduate.",
-    nav: { area: "primary", label: "Method", order: 2 },
+      "Practical guides to setting up AI coding agents, checking their work and measuring how software delivery changes.",
+    nav: { area: "primary", label: "AI guides", order: 2 },
     section: "method",
   },
-  {
-    path: "/method/foundation",
+  ...guides.map(guide => ({
+    path: methodPath(guide.slug),
     component: MethodPage,
-    title: "The Method: organizational foundation · Zweifel Tech LLC",
-    description:
-      "The six standing capabilities an organization needs before agents can work safely: govern, instruct, ground, equip, connect and operate.",
-    section: "method",
-  },
-  {
-    path: "/method/stage-contract",
-    component: MethodPage,
-    title: "The Method: the stage contract · Zweifel Tech LLC",
-    description:
-      "Every delivery stage declares the same six parts: event, input, execution, output, validation and transition. Here is the schema and an example.",
-    section: "method",
-  },
-  {
-    path: "/method/prove",
-    component: MethodPage,
-    title: "The Method: how agents work a stage, the PROVE loop · Zweifel Tech LLC",
-    description:
-      "PROVE (Predict, Run, Observe, Validate, Evolve) is the reasoning loop an agent follows inside one stage, and why each step exists.",
-    section: "method",
-  },
-  {
-    path: "/method/lifecycle",
-    component: MethodPage,
-    title: "The Method: the twelve-stage lifecycle · Zweifel Tech LLC",
-    description:
-      "From product requirement to production learning in twelve stages, each with its own contract, decision gate and evidence.",
-    section: "method",
-  },
-  {
-    path: "/method/controls",
-    component: MethodPage,
-    title: "The Method: policy, testing and approvals · Zweifel Tech LLC",
-    description:
-      "Branch policy, the test and verification pyramid, the four action risk classes and the controls no agent can bypass.",
-    section: "method",
-  },
-  {
-    path: "/method/measurement",
-    component: MethodPage,
-    title: "The Method: measurement, readiness and traceability · Zweifel Tech LLC",
-    description:
-      "A balanced scorecard, the decisions to settle before rollout, a readiness checklist and the traceability chain every delivery should leave.",
-    section: "method",
-  },
+    title: `${guide.title} · AI guides · Zweifel Tech LLC`,
+    description: guide.description,
+    section: "method" as const,
+  })),
   {
     path: "/projects",
     component: Projects,
-    title: "Projects · Zweifel Tech LLC",
+    title: "Products · Zweifel Tech LLC",
     description:
       "Explore Foxtrail for engineering analytics, Midnight Alibi for mystery puzzles and Vulpen Design for floor plans. Built by Zweifel Tech LLC.",
-    nav: { area: "primary", label: "Projects", order: 3 },
+    nav: { area: "primary", label: "Products", order: 1 },
     section: "projects",
   },
   {

@@ -1,5 +1,5 @@
 import { Boxes, GraduationCap, Workflow, type LucideIcon } from "lucide-react";
-import type { MethodSlug } from "./method";
+import type { MethodSlug } from "./guides";
 
 export interface Service {
   slug: "software-architecture" | "ai-sdlc" | "ai-training";
@@ -15,7 +15,9 @@ export interface Service {
   deliverables: [string, string][];
   measures: string[];
   cta: { label: string; topic: "engagement" | "training" };
-  relatedMethod: MethodSlug[];
+  detailLabel: string;
+  guideHeading: string;
+  guides: MethodSlug[];
 }
 
 export const services: Service[] = [
@@ -24,11 +26,11 @@ export const services: Service[] = [
     path: "/services/software-architecture",
     icon: Boxes,
     name: "Software design and architecture",
-    shortName: "Architecture",
-    offer: "Build software",
-    summary: "Start with a working version your team can try.",
+    shortName: "Software design",
+    offer: "Software development",
+    summary: "We design and build a first release your team can test with customers.",
     audience: "Founders & product teams",
-    planLabel: "See the build plan",
+    planLabel: "Build plan",
     steps: [
       ["Scope", "Define the first release and its constraints."],
       ["Build", "Try the first version with the people who’ll use it."],
@@ -42,7 +44,9 @@ export const services: Service[] = [
     ],
     measures: ["Time to production", "Failure and recovery rates", "Load capacity", "Onboarding time"],
     cta: { label: "Contact us", topic: "engagement" },
-    relatedMethod: ["stage-contract", "lifecycle", "controls"],
+    detailLabel: "What we build",
+    guideHeading: "Guides for planning and releasing software",
+    guides: ["stage-contract", "lifecycle", "controls"],
   },
   {
     slug: "ai-sdlc",
@@ -50,10 +54,10 @@ export const services: Service[] = [
     icon: Workflow,
     name: "AI adoption in software delivery",
     shortName: "AI pilot",
-    offer: "Pilot AI",
-    summary: "See what changes when one team starts using AI.",
+    offer: "AI pilot",
+    summary: "Try AI on one task and compare time, cost and rework with similar changes.",
     audience: "Engineering leaders",
-    planLabel: "See the pilot plan",
+    planLabel: "Pilot plan",
     steps: [
       ["Baseline", "Measure how one team ships today."],
       ["Pilot", "Try one task with an agent and a human reviewer."],
@@ -67,18 +71,20 @@ export const services: Service[] = [
     ],
     measures: ["Delivery time", "Rework", "Acceptance checks", "Cost per success"],
     cta: { label: "Contact us", topic: "engagement" },
-    relatedMethod: ["", "foundation", "stage-contract", "prove", "lifecycle", "controls", "measurement"],
+    detailLabel: "How a pilot works",
+    guideHeading: "Guides for running an AI pilot",
+    guides: ["", "foundation", "measurement", "stage-contract", "prove", "controls", "lifecycle"],
   },
   {
     slug: "ai-training",
     path: "/services/ai-training",
     icon: GraduationCap,
     name: "AI training for engineering teams",
-    shortName: "AI training",
-    offer: "Train your team",
+    shortName: "AI code review workshops",
+    offer: "AI code review workshops",
     summary: "Practice reviewing code written by an AI assistant.",
     audience: "Developers, tech leads & managers",
-    planLabel: "See the training plan",
+    planLabel: "Training plan",
     steps: [
       ["Verify", "Check builds, tests and branch rules."],
       ["Review", "Compare an AI change with the requirement."],
@@ -91,7 +97,9 @@ export const services: Service[] = [
     ],
     measures: ["Reviewed changes", "First-pass acceptance", "Review time", "Escaped defects"],
     cta: { label: "Plan a workshop", topic: "training" },
-    relatedMethod: ["", "foundation", "prove"],
+    detailLabel: "Workshop outline",
+    guideHeading: "Guides for reviewing AI code",
+    guides: ["prove", "controls", "stage-contract", "foundation"],
   },
 ];
 

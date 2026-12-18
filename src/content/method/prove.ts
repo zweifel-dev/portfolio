@@ -11,7 +11,7 @@ const page: MethodPage = {
   references: "prove",
   sections: [
     {
-      heading: "Where does PROVE fit in the method?",
+      heading: "When should an agent check its work?",
       id: "placement",
       body: [
         "The stage contract fixes the boundaries of a stage: what triggers it, what it may use, what it must produce, how it is validated and where it goes next. It does not say how an agent should think while it is inside those boundaries.",

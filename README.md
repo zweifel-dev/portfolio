@@ -47,17 +47,19 @@ src/
 
 ## Interactive pages
 
-Home and Services share the illustrated selector in `src/components/ServicesExplorer.tsx`. The selected service stays in the URL when visitors follow All services. The AI pilot and product carousel share the sample comparison in `src/components/FoxtrailExample.tsx`. Its figures come from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
+Home leads with products and shows an interactive example from the approval guide. The directory at `/guides` uses `src/lib/guides.ts` for titles, topics and shortcuts into the seven guides at their existing `/method` URLs.
 
-Home, Projects, Company and Support share `src/lib/projects.ts`. The homepage carousel starts with Foxtrail. Projects has a separate gallery with a sample delivery, a two-clue mystery and a draggable comparison of the kitchen views. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
+Consulting and training at `/services` uses the illustrated selector in `src/components/ServicesExplorer.tsx`. The selected offering stays in the URL. The AI pilot and product carousel share the sample comparison in `src/components/FoxtrailExample.tsx`. Its figures come from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
 
-The Method and personal case studies use `StepMap` for interactive walkthroughs. The full chapters, timelines and case studies use native disclosures. Keep their contents in the prerendered HTML and respect reduced motion when adding transitions. The personal site remains directly available at `/brandon` and has its own navigation.
+Home, Products, Company and Support share `src/lib/projects.ts`. The homepage carousel starts with Foxtrail. Products has a separate gallery with a sample delivery, a two-clue mystery and a draggable comparison of the kitchen views. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
+
+The guides and personal case studies use `StepMap` for interactive walkthroughs. The full chapters, timelines and case studies use native disclosures. Keep their contents in the prerendered HTML and respect reduced motion when adding transitions. The personal site remains directly available at `/brandon` and has its own navigation.
 
 ## Brand and motion
 
 Company pages use navy and gold. Each product keeps its own palette in `src/index.css`, scoped to its previews in `src/showcase.css`. The colors come from Foxtrail's `web/shared/src/tokens/theme.css`, Midnight Alibi's `public/midnight-alibi/assets/site.css` and Vulpen Design's `src/ui/styles.css`. The site tests verify the rendered colors.
 
-The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. Shared transitions and the Method stage controls are in `src/motion.css`.
+The carousel advances only on user input. The pause control stops continuous motion, and the system reduced-motion setting disables it by default. Shared transitions and the guide navigation are in `src/motion.css`.
 
 ## Product imagery
 

@@ -42,7 +42,8 @@ const Navigation = ({
   }, [location.pathname]);
 
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
-  const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`));
+  const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`))
+    || (path === "/guides" && (pathname === "/method" || pathname.startsWith("/method/")));
 
   return (
     <header className="site-nav sticky top-0 z-50 border-b border-white/10 text-white">
@@ -53,7 +54,7 @@ const Navigation = ({
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 min-[900px]:flex">
           {items.map((item) => (
             <Link
               key={item.path}
@@ -76,14 +77,14 @@ const Navigation = ({
         </div>
 
         {brand.to === "/" && pathname === "/" && (
-          <a href="#services" onClick={() => setIsOpen(false)} className="ml-auto inline-flex min-h-11 items-center gap-1 px-1 text-sm font-medium text-accent md:hidden">
-            Services <span aria-hidden="true">↓</span>
+          <a href="#guides" onClick={() => setIsOpen(false)} className="ml-auto inline-flex min-h-11 items-center gap-1 px-1 text-sm font-medium text-accent min-[900px]:hidden">
+            AI guides <span aria-hidden="true">↓</span>
           </a>
         )}
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="min-[900px]:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -95,7 +96,7 @@ const Navigation = ({
 
       {/* Mobile */}
       {isOpen && (
-        <div id="mobile-menu" className="panel-in border-t bg-background text-foreground md:hidden">
+        <div id="mobile-menu" className="panel-in border-t bg-background text-foreground min-[900px]:hidden">
           <div className="page-container flex flex-col py-3">
             {[...items, cta].map((item) => (
               <Link

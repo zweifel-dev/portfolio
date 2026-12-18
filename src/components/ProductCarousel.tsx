@@ -46,7 +46,7 @@ export default function ProductCarousel() {
         <div className="product-controls">
           <div className="product-arrows flex items-center justify-center gap-2">
             <Link to="/projects" className="mr-2 hidden min-h-11 items-center gap-1 text-sm hover:underline xl:flex">
-              All projects <ArrowRight size={16} />
+              All products <ArrowRight size={16} />
             </Link>
             <button type="button" data-preview="prev" aria-label="Previous product" className="round-control" onClick={() => api?.scrollPrev(reduce)}>
               <ArrowLeft size={19} />

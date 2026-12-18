@@ -4,11 +4,11 @@ import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrbitArt from "./OrbitArt";
 import ServiceExample from "./ServiceExample";
-import { methodPages, methodPath } from "@/lib/method";
+import { guideBySlug, methodPath } from "@/lib/guides";
 import type { Service } from "@/lib/services";
 
 export default function ServiceLayout({ service, children }: { service: Service; children?: ReactNode }) {
-  const related = methodPages.filter(p => service.relatedMethod.includes(p.slug));
+  const related = service.guides.map(guideBySlug);
   return (
     <>
       <section className="hero-band service-hero">
@@ -22,7 +22,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
               <Button asChild variant="accent">
                 <Link to={`/contact?topic=${service.cta.topic}`}>{service.cta.label} <ArrowRight /></Link>
               </Button>
-              <Link className="inline-flex min-h-11 items-center text-sm font-medium hover:underline" to={`/services?service=${service.slug}`}>All services</Link>
+              <Link className="inline-flex min-h-11 items-center text-sm font-medium hover:underline" to={`/services?service=${service.slug}`}>Consulting and training</Link>
             </div>
           </div>
           <ServiceExample service={service} />
@@ -51,11 +51,11 @@ export default function ServiceLayout({ service, children }: { service: Service;
         </div>
       </section>
       <section className="page-container page-section">
-        <h2>From the Method</h2>
-        <nav aria-label="Related chapters" className="mt-5 grid gap-x-8 sm:grid-cols-2">
+        <h2>{service.guideHeading}</h2>
+        <nav aria-label={service.guideHeading} className="mt-5 grid gap-x-8 sm:grid-cols-2">
           {related.map(p => (
             <Link key={p.slug} to={methodPath(p.slug)} className="arrow-link justify-between border-t py-4">
-              {p.navTitle} <ArrowRight className="shrink-0" />
+              {p.title} <ArrowRight className="shrink-0" />
             </Link>
           ))}
         </nav>

@@ -189,7 +189,6 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .support-card:nth-child(2), .score-item:nth-child(2) { animation-delay: .09s; }
   .support-card:nth-child(3), .score-item:nth-child(3) { animation-delay: .18s; }
 }
-.method-invite .orbit-art { left: 38%; width: 27%; opacity: .65; }
 .company-mark { position: relative; flex-shrink: 0; width: clamp(4.5rem, 21vw, 15rem); transition: transform .65s cubic-bezier(.2,.85,.28,1); }
 .company-mark img { position: relative; transition: transform .5s; }
 .company-mark::before, .company-mark::after {
@@ -287,7 +286,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .service-options .service-art { width: 3.5rem; }
 }
 @media (max-width: 540px) {
-  .service-options .service-row button span { max-width: 5.5rem; text-wrap: balance; }
+  .service-options .service-row button span { max-width: 6.5rem; text-wrap: balance; }
   .service-options .service-row button span.service-line { max-width: none; }
 }
 @media (max-height: 710px) and (max-width: 767px) {
