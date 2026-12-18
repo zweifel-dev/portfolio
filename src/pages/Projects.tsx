@@ -1,34 +1,10 @@
-import PageHero from "@/components/PageHero";
-import ProjectTile from "@/components/ProjectTile";
-import { activeProjects } from "@/lib/projects";
-import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import ProductCarousel from "@/components/ProductCarousel";
 
-const Projects = () => (
-  <>
-    <PageHero
-      eyebrow="Projects"
-      title="Our products."
-      lead="We design, build and run our own software with the same practices we use on client work."
-    />
-    <section className="page-section">
-      <div className="page-container">
-        <ul className="grid gap-6 lg:grid-cols-3">
-          {activeProjects.map((p) => (
-            <li key={p.slug}>
-              <ProjectTile project={p} detailed />
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-muted-foreground">
-          Need help with one of them?{" "}
-          <Link to="/support" className="font-medium text-primary underline-offset-4 hover:underline">
-            Support, privacy and terms
-          </Link>{" "}
-          for each product are in one place.
-        </p>
-      </div>
-    </section>
-  </>
-);
+const Projects = () => {
+  const [params] = useSearchParams();
+  const product = params.get("product");
+  return <ProductCarousel key={product} detailed product={product} />;
+};
 
 export default Projects;

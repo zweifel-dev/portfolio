@@ -1,5 +1,4 @@
 import PageHero from '@/components/PageHero';
-import ScrollReveal from '@/components/ScrollReveal';
 
 const reflections = [
   {
@@ -34,39 +33,28 @@ const reflections = [
   },
 ];
 
-const Reflections = () => {
+export default function Reflections() {
   return (
     <>
-      <PageHero
-        eyebrow="Reflections"
-        title="Lessons from leading through change."
-        lead="AI adoption, engineering and data leadership, technology strategy, and the hard calls in between."
-      />
-
-      <section className="page-section">
-        <div className="page-container">
-          <ol className="mx-auto max-w-[46rem]">
-            {reflections.map((reflection, index) => (
-              <li key={reflection.title} className="border-t py-12 first:border-t-0 first:pt-0 lg:py-14">
-                <ScrollReveal>
-                  <article className="grid gap-4 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8">
-                    <p className="font-mono text-sm text-accent-ink">{String(index + 1).padStart(2, '0')}</p>
-                    <div>
-                      <h2 className="text-[1.625rem] lg:text-[2rem]">{reflection.title}</h2>
-                      <p className="mt-5 border-l-2 border-accent pl-5 text-lg font-medium leading-relaxed text-foreground">
-                        {reflection.insight}
-                      </p>
-                      <p className="mt-5 leading-relaxed text-muted-foreground">{reflection.body}</p>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <PageHero eyebrow="Reflections" title="Lessons from leading through change" />
+      <ol className="page-container page-section max-w-4xl">
+        {reflections.map((reflection, index) => (
+          <li key={reflection.title}>
+            <details className="disclosure border-b">
+              <summary>
+                <span className="flex items-baseline gap-4 py-2 sm:gap-8">
+                  <span className="font-mono text-sm text-accent-ink">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-xl font-semibold tracking-tight sm:text-2xl">{reflection.title}</span>
+                </span>
+              </summary>
+              <div className="max-w-measure pb-7 sm:ml-12">
+                <p className="border-l-2 border-accent pl-4 text-lg font-medium">{reflection.insight}</p>
+                <p className="mt-5 leading-relaxed text-muted-foreground">{reflection.body}</p>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
     </>
   );
-};
-
-export default Reflections;
+}

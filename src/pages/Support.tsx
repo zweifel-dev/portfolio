@@ -30,13 +30,13 @@ const Support = () => (
   <>
     <PageHero
       eyebrow="Support"
-      title="Help with our products."
-      lead="Find help, privacy policies, terms and data deletion information for Foxtrail, Midnight Alibi and Vulpen Design."
+      title="Product help, privacy and terms"
     />
     <section className="page-section">
       <div className="page-container grid gap-6 lg:grid-cols-3">
         {activeProjects.map((p) => (
           <section key={p.slug} aria-labelledby={`${p.slug}-h`} className="surface-card flex flex-col p-7 lg:p-8">
+            <img src={p.art.image} width="48" height="48" alt="" className="mb-4 h-12 w-12 rounded-lg object-cover" />
             <h2 id={`${p.slug}-h`} className="text-[1.5rem]">
               {p.name}
             </h2>

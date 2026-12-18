@@ -9,8 +9,8 @@ const Company = () => (
   <>
     <PageHero
       eyebrow="Company"
-      title="A small, veteran-owned software business in Illinois."
-      lead="We design, build and scale software, help engineering teams adopt AI, and make and sell our own products."
+      title="Veteran-owned software company"
+      lead="Software development and AI training from Illinois."
       aside={
         <picture className="hidden justify-self-center lg:block">
           <source type="image/webp" srcSet={`${company.logo.emblem.src320} 320w, ${company.logo.emblem.src640} 640w`} sizes="240px" />
@@ -27,7 +27,7 @@ const Company = () => (
             {services.map((s) => (
               <li key={s.slug}>
                 <Link to={s.path} className="arrow-link min-h-11">
-                  {s.name} <ArrowRight />
+                  {s.offer} <ArrowRight />
                 </Link>
               </li>
             ))}
@@ -38,8 +38,10 @@ const Company = () => (
           <ul className="space-y-4">
             {activeProjects.map((p) => (
               <li key={p.slug}>
-                <p className="font-semibold">{p.name}</p>
-                <p className="text-sm text-muted-foreground">{p.tagline}</p>
+                <Link to={`/projects?product=${p.slug}`} className="group flex items-center gap-3 hover:underline">
+                  <img src={p.art.image} width="44" height="44" alt="" className="h-11 w-11 rounded-lg object-cover" />
+                  <span><strong className="block">{p.name}</strong><span className="text-sm text-muted-foreground">{p.category}</span></span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -81,14 +83,8 @@ const Company = () => (
 
     <section className="page-section border-t bg-muted">
       <div className="page-container">
-        <p className="eyebrow mb-3">Customers and reviewers</p>
-        <p className="max-w-measure text-lg leading-relaxed">
-          Looking for a product's privacy policy, terms or how to delete your data? Everything is on the{" "}
-          <Link to="/support" className="font-medium text-primary underline-offset-4 hover:underline">
-            Support page
-          </Link>
-          .
-        </p>
+        <p className="eyebrow mb-3">Customer support</p>
+        <Link to="/support" className="arrow-link">Product help, privacy and data deletion <ArrowRight /></Link>
       </div>
     </section>
   </>

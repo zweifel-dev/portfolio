@@ -1,26 +1,23 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import Portrait from "./Portrait";
+import { ArrowUpRight } from "lucide-react";
 import { company } from "@/lib/company";
 
-// "Who you'll work with" on Home and the Services index. The figures are the ones already public on the
-// /brandon About page; no employer name (see "Content rules" in CLAUDE.md).
 const FounderBlock = () => (
-  <section className="page-section border-t" aria-labelledby="founder-h" data-founder>
-    <div className="page-container grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
-      <Portrait className="w-40 sm:w-44 lg:w-48" />
-      <div className="max-w-2xl">
-        <p className="eyebrow mb-3">Who you'll work with</p>
-        <h2 id="founder-h">{company.founder}, founder</h2>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          Every engagement is led by Brandon, a U.S. veteran and software engineering leader who grew an R&amp;D team from 15 to more
-          than 65 people and shipped seven production AI agents with a human reviewer on every change. He wrote the
-          Method published on this site.
-        </p>
-        <Link to="/brandon" className="arrow-link mt-5">
-          About Brandon <ArrowRight />
-        </Link>
-      </div>
+  <section className="border-b" data-founder aria-label="Who you'll work with">
+    <div className="page-container grid grid-cols-2 items-center gap-5 py-6 md:grid-cols-[1.45fr_1fr_1fr] lg:py-8">
+      <Link to="/brandon" className="group col-span-2 flex items-center gap-4 md:col-span-1">
+        <img src="/images/Brandon-Zweifel-headshot-480.webp" alt="" width={60} height={60} className="rounded-full" />
+        <div>
+          <span className="flex items-center gap-1 font-semibold">{company.founder}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" /></span>
+          <span className="text-sm text-muted-foreground">Founder &amp; engineering lead</span>
+        </div>
+      </Link>
+      {[["15 → 65+", "R&D team growth"], ["7", "AI agents in production"]].map(([value, label]) => (
+        <div key={label} className="md:border-l md:pl-8 lg:pl-12">
+          <div className="text-2xl font-semibold tracking-tight lg:text-3xl">{value}</div>
+          <div className="text-sm text-muted-foreground">{label}</div>
+        </div>
+      ))}
     </div>
   </section>
 );

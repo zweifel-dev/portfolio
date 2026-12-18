@@ -1,65 +1,81 @@
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-// Each project keeps its own colors (--project-* tokens) inside the company site. Plain <a> links: the targets are
-// static pages outside the React app or another site.
 const tone = {
-  ft: { bg: "bg-project-ft-bg", ink: "text-project-ft-ink", accent: "text-project-ft-accent", fill: "bg-project-ft-accent", onFill: "text-project-ft-bg" },
-  ma: { bg: "bg-project-ma-bg", ink: "text-project-ma-ink", accent: "text-project-ma-accent", fill: "bg-project-ma-accent", onFill: "text-project-ma-bg" },
-  vd: { bg: "bg-project-vd-bg", ink: "text-project-vd-ink", accent: "text-project-vd-accent", fill: "bg-project-vd-accent", onFill: "text-project-vd-bg" },
+  ft: { surface: "bg-project-ft-bg text-project-ft-ink", ink: "text-project-ft-accent", button: "bg-project-ft-accent text-project-ft-bg" },
+  ma: { surface: "bg-project-ma-bg text-project-ma-ink", ink: "text-project-ma-accent", button: "bg-project-ma-accent text-project-ma-bg" },
+  vd: { surface: "bg-project-vd-bg text-project-vd-ink", ink: "text-project-vd-accent", button: "bg-project-vd-accent text-project-vd-bg" },
 };
 
-const ProjectTile = ({ project, detailed = false }: { project: Project; detailed?: boolean }) => {
-  const t = tone[project.colors];
-  const Icon = project.primaryAction.external ? ArrowUpRight : ArrowRight;
+function Preview({ project }: { project: Project }) {
+  const [alternate, setAlternate] = useState(false);
+  if (project.slug === "foxtrail") return (
+    <figure>
+      <picture>
+        <source media="(max-width: 639px)" srcSet="/brand/foxtrail-overview-mobile.webp" />
+        <img className="w-full rounded-lg max-sm:aspect-[8/9] max-sm:object-cover max-sm:object-[50%_76%]"
+          width={1200} height={630} loading="lazy" src="/brand/foxtrail-overview.png"
+          alt="Foxtrail compares estimated net value, delivery time and cost per success with and without AI." />
+      </picture>
+      <figcaption className="mt-2 text-xs opacity-80">Foxtrail overview with sample data</figcaption>
+    </figure>
+  );
+
+  const game = project.slug === "midnight-alibi";
+  const views = game ? [
+    ["Board", "/midnight-alibi/assets/screens/board.webp", "The suspects and their whereabouts by hour"],
+    ["Evidence", "/midnight-alibi/assets/screens/evidence.webp", "Case notes pinned to the evidence board"],
+  ] : [
+    ["2D plan", "/brand/vulpen-plan.jpg", "A dimensioned kitchen and laundry floor plan"],
+    ["3D view", "/brand/vulpen-3d.jpg", "The same kitchen and laundry in 3D"],
+  ];
+  const [, src, alt] = views[Number(alternate)];
   return (
-    <article className={cn("flex h-full flex-col overflow-hidden rounded-lg", t.bg, t.ink)}>
-      <img
-        src={project.art.image}
-        srcSet={project.art.srcSet}
-        sizes="(min-width: 1024px) 33vw, 100vw"
-        alt={project.art.alt}
-        loading="lazy"
-        className={cn("aspect-[16/7] w-full", project.art.contain ? "object-contain" : "object-cover")}
-        style={{ objectPosition: project.art.position }}
-      />
-      <div className="flex flex-1 flex-col p-6 sm:p-7 2xl:p-9">
-        <p className={cn("font-mono text-xs uppercase tracking-[0.12em]", t.accent)}>
-          {project.category}
-        </p>
-        <h2 className="mt-2 text-2xl font-semibold">{project.name}</h2>
-        <p className="mt-1 text-sm opacity-80">{project.platforms.join(", ")}</p>
-        <p className="mt-3 max-w-md leading-relaxed opacity-90">{project.tagline}</p>
-        {detailed && (
-          <ul className="mt-5 max-w-md space-y-2 text-sm opacity-90">
-            {project.built.map((b) => (
-              <li key={b} className="flex gap-3">
-                <span aria-hidden="true" className={cn("mt-[0.6em] h-px w-3 shrink-0", t.fill)} />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="mt-auto pt-6">
-          <a
-            href={project.primaryAction.href}
-            target={project.primaryAction.external ? "_blank" : undefined}
-            rel={project.primaryAction.external ? "noopener noreferrer" : undefined}
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 rounded-lg px-5 py-2.5 font-semibold transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
-              t.fill,
-              t.onFill
-            )}
-          >
-            {project.primaryAction.label}
-            {!project.primaryAction.label.includes(project.name) && <span className="sr-only">, {project.name}</span>}
-            <Icon className="h-4 w-4" />
+    <div>
+      <div className="relative aspect-[1.9] overflow-hidden rounded-lg max-sm:aspect-[1.1]">
+        {game && <img className="absolute inset-0 h-full w-full object-cover opacity-75" src={project.art.image} alt={project.art.alt} loading="lazy" />}
+        <img key={src} src={src} alt={alt} loading="lazy"
+          className={cn("panel-in relative h-full w-full object-cover", game ? "mx-auto w-[65%] rounded-lg" : "")}
+          style={{ objectPosition: game ? (alternate ? "center 48%" : "center 60%") : (alternate ? "center" : "left center") }} />
+      </div>
+      <div role="group" aria-label={project.name + " preview"} className="mt-2 flex justify-center gap-3">
+        {views.map(([label], i) => (
+          <button key={label} type="button" aria-pressed={i === Number(alternate)} onClick={() => setAlternate(Boolean(i))}
+            className="min-h-11 border-b-2 border-transparent px-3 text-sm opacity-80 transition-opacity hover:opacity-100 aria-pressed:border-current aria-pressed:font-semibold aria-pressed:opacity-100">
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectTile({ project }: { project: Project }) {
+  const t = tone[project.colors];
+  const { external, href, label } = project.primaryAction;
+  const Icon = external ? ArrowUpRight : ArrowRight;
+  return (
+    <article className={cn("grid h-full content-center items-center gap-7 p-6 sm:p-9 lg:grid-cols-[2fr_3fr] lg:gap-10 lg:p-10", t.surface)}>
+      <div>
+        <p className={cn("font-mono text-xs uppercase tracking-widest", t.ink)}>{project.category}</p>
+        <h2 className="mt-3 text-3xl tracking-tight md:text-4xl">{project.name}</h2>
+        <p className="mt-2 text-sm opacity-80">{project.platforms.join(", ")}</p>
+        <p className="mt-4 max-w-md text-balance leading-relaxed">{project.tagline}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}
+            className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-opacity hover:opacity-90", t.button)}>
+            {label}
+            {!label.includes(project.name) && <span className="sr-only">, {project.name}</span>}
+            <Icon size={16} />
           </a>
+          {project.slug === "foxtrail" && <a href="https://foxtrail.tech/sample-report" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:underline">
+            Sample report <ArrowUpRight size={16} />
+          </a>}
         </div>
       </div>
+      <Preview project={project} />
     </article>
   );
-};
-
-export default ProjectTile;
+}

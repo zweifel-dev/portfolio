@@ -1,3 +1,4 @@
+import StepMap, { type Step } from "@/components/StepMap";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
@@ -9,24 +10,37 @@ interface Fact {
   value: string;
 }
 
-// Key facts under a case study's hero, with the note that company details are left out.
-export const CaseFacts = ({ facts }: { facts: Fact[] }) => (
-  <section className="border-b bg-muted">
-    <div className="page-container py-8">
-      <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {facts.map((fact) => (
+interface CaseGuideProps {
+  title: string;
+  steps: Step[];
+  facts: Fact[];
+}
+
+export const CaseGuide = ({ title, steps, facts }: CaseGuideProps) => (
+  <section className="page-container grid gap-7 py-9 lg:grid-cols-[1fr_2.5fr] lg:gap-12 lg:py-12">
+    <div className="lg:col-start-2 lg:row-start-1">
+      <h2 className="mb-5 text-2xl sm:text-3xl">{title}</h2>
+      <StepMap label={title} steps={steps} />
+    </div>
+    <div>
+      <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        {facts.map(fact => (
           <div key={fact.label}>
             <dt className="eyebrow">{fact.label}</dt>
-            <dd className="mt-1.5 font-medium leading-snug text-foreground">{fact.value}</dd>
+            <dd className="mt-1.5 font-medium leading-snug">{fact.value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-6 border-t pt-4 text-sm text-muted-foreground">
-        Drawn from my experience leading engineering and data teams in healthcare SaaS. Company-specific details are left
-        out; this covers how the work was done and what I learned.
-      </p>
+      <p className="mt-6 border-t pt-4 text-sm text-muted-foreground">From my work in healthcare SaaS. Company details omitted.</p>
     </div>
   </section>
+);
+
+export const CaseSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <details className="disclosure mx-auto border-t">
+    <summary className="page-container"><h2 className="py-2 text-xl sm:text-2xl">{title}</h2></summary>
+    {children}
+  </details>
 );
 
 // "Keep reading" cards at the bottom of a case study, looked up by route in src/lib/personal.ts.

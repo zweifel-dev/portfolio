@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { company } from "@/lib/company";
@@ -40,10 +41,8 @@ const Navigation = ({
     setIsOpen(false);
   }, [location.pathname]);
 
-  const isActive = (path: string) =>
-    exact.includes(path)
-      ? location.pathname === path
-      : location.pathname === path || location.pathname.startsWith(`${path}/`);
+  const pathname = location.pathname.replace(/\/+$/, "") || "/";
+  const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`));
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -62,11 +61,11 @@ const Navigation = ({
               aria-current={isActive(item.path) ? "page" : undefined}
               className={cn(
                 "relative flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-                isActive(item.path) &&
-                  "text-foreground after:absolute after:inset-x-3 after:-bottom-[10px] after:h-0.5 after:bg-accent"
+                isActive(item.path) && "text-foreground"
               )}
             >
               {item.label}
+              {isActive(item.path) && <motion.span layoutId="active-route" className="absolute inset-x-3 -bottom-[10px] h-0.5 bg-accent" />}
             </Link>
           ))}
           <Button asChild size="sm" className="ml-3">
@@ -92,7 +91,7 @@ const Navigation = ({
 
       {/* Mobile */}
       {isOpen && (
-        <div id="mobile-menu" className="border-t bg-background md:hidden">
+        <div id="mobile-menu" className="panel-in border-t bg-background md:hidden">
           <div className="page-container flex flex-col py-3">
             {[...items, cta].map((item) => (
               <Link

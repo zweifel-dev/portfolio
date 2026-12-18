@@ -12,8 +12,6 @@ export interface LogoSet {
 export const company = {
   legalName: "Zweifel Tech LLC" as const,
   shortName: "Zweifel Tech",
-  positioning:
-    "We design, build and scale software, and help engineering teams adopt AI: we assess AI maturity, set up AI-enabled delivery and train developers to work with agents.",
   email: "brandon@zweifeltech.com",
   mailingAddress: ["Zweifel Tech LLC", "2501 Chatham Rd Ste 5816", "Springfield, IL 62704"],
   state: "Illinois",

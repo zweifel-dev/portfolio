@@ -9,14 +9,17 @@ Company site for Zweifel Tech LLC, featuring [Foxtrail](https://foxtrail.tech), 
 - **Framework:** React 18 + TypeScript
 - **Build:** Vite 5
 - **Styling:** Tailwind CSS 3 + shadcn/ui (Radix UI)
-- **Animations:** Motion 12
-- **Routing:** react-router-dom 6 (client-side SPA)
+- **Interactions** use Motion 12, Embla Carousel 8 and native HTML disclosures.
+- **Routing** uses React Router 6 with prerendered HTML for every route.
 - **Hosting:** GitHub Pages
 
 ## Getting Started
 
+Use Node 22.18+ for the TypeScript route manifest. On Node 22.16, set `NODE_OPTIONS=--experimental-strip-types` before building.
+
 ```bash
 npm install
+npx playwright install chromium
 npm run dev       # Dev server at http://localhost:8080
 ```
 
@@ -29,6 +32,7 @@ npm run dev       # Dev server at http://localhost:8080
 | `npm run build:dev`| Development build        |
 | `npm run preview`  | Preview production build |
 | `npm run lint`     | Run ESLint               |
+| `npm run test:site`| Run Playwright and axe against the production build |
 
 ## Project Structure
 
@@ -41,11 +45,19 @@ src/
 └── index.css         # Tailwind config + CSS custom properties
 ```
 
-## Product listings
+## Interactive pages
 
-Home, Projects, Company and Support share the product details in `src/lib/projects.ts`. The AI adoption page also shows Foxtrail's dashboard and links to the [sample report](https://foxtrail.tech/sample-report).
+Home and Services share the offers in `src/lib/services.ts` and the examples in `src/components/ServiceExample.tsx`. The AI pilot uses figures from Foxtrail's public [sample report](https://foxtrail.tech/sample-report).
+
+Home, Projects, Company and Support share `src/lib/projects.ts`. The product carousel starts with Foxtrail. Visitors can swipe, use the arrows or pick a product by name. To link to a specific product, use its slug, for example `/projects?product=vulpen-design`.
+
+The Method and personal case studies use `StepMap` for interactive walkthroughs. The full chapters, timelines and case studies use native disclosures. Keep their contents in the prerendered HTML and respect reduced motion when adding transitions.
+
+## Product imagery
 
 The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data.
+
+Midnight Alibi uses the game screenshots in `public/midnight-alibi/assets/screens/`. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
 
 ## Deployment
 
