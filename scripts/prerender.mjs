@@ -32,6 +32,8 @@ async function snapshot(page, base, urlPath, expectedTitle) {
   if (errors.length) throw new Error(`${urlPath}: ${errors.join("; ")}`);
   // Without JavaScript the carousel becomes a list. Its links must all be reachable.
   await page.locator(".product-viewport [inert]").evaluateAll(slides => slides.forEach(slide => { slide.inert = false; }));
+  // Keep the static snapshot still. Only the interactive page runs entrance effects.
+  await page.locator("main").evaluate(node => node.setAttribute("data-snapshot", ""));
   return `<!DOCTYPE html>\n${await page.evaluate(() => document.documentElement.outerHTML)}\n`;
 }
 

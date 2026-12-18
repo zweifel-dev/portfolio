@@ -8,7 +8,8 @@ import lifecycle from "../content/method/lifecycle";
 import controls from "../content/method/controls";
 import measurement from "../content/method/measurement";
 
-export type MethodSlug = "" | "foundation" | "stage-contract" | "prove" | "lifecycle" | "controls" | "measurement";
+import { methodPath, type MethodSlug } from "./guides";
+export { methodPath, type MethodSlug };
 
 export type FigureName =
   | "MaturityLadder"
@@ -46,7 +47,7 @@ export interface MethodSection {
 export interface MethodPage {
   slug: MethodSlug;
   order: number;
-  /** Short name for the sub-navigation */
+  /** Original chapter name in the white paper */
   navTitle: string;
   title: string;
   summary: string;
@@ -58,7 +59,5 @@ export interface MethodPage {
 export const methodPages: MethodPage[] = [overview, foundation, stageContract, prove, lifecycle, controls, measurement].sort(
   (a, b) => a.order - b.order
 );
-
-export const methodPath = (slug: MethodSlug) => (slug ? `/method/${slug}` : "/method");
 
 export const methodPageByPath = (path: string) => methodPages.find((p) => methodPath(p.slug) === path);

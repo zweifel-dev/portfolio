@@ -4,6 +4,7 @@ import ChapterGuide from "@/components/method/ChapterGuide";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { figures } from "@/components/method/Figures";
+import { guideBySlug } from "@/lib/guides";
 import { method } from "@/content/method/data";
 import { methodPageByPath, methodPages, methodPath, type MethodSection } from "@/lib/method";
 import { cn } from "@/lib/utils";
@@ -131,7 +132,7 @@ const MethodPage = () => {
   const { pathname, hash } = useLocation();
   const page = methodPageByPath(pathname.replace(/\/+$/, "") || "/method") ?? methodPages[0];
   const index = methodPages.indexOf(page);
-  const labels = ["AI delivery", "Foundation", "Stage contract", "PROVE", "Lifecycle", "Approvals", "Measurement"];
+  const guide = guideBySlug(page.slug);
   const prev = methodPages[index - 1];
   const next = methodPages[index + 1];
   const refs =
@@ -164,7 +165,7 @@ const MethodPage = () => {
               )}
             >
               <span className="w-3 shrink-0 font-mono text-xs">{p.order}</span>
-              {labels[p.order - 1]}
+              {guideBySlug(p.slug).title}
             </Link>
           </li>
         );
@@ -175,27 +176,32 @@ const MethodPage = () => {
   return (
     <>
       <section className="hero-band">
-        <div className="page-container relative py-8 lg:py-12">
-          <p className="eyebrow mb-3">The Method · 0{page.order} / 0{methodPages.length}</p>
-          <h1 className="hero-title relative z-10">{labels[index]}</h1>
+        <div className="page-container relative pb-6 pt-2 lg:pb-9 lg:pt-5">
+          <Link to="/guides" className="relative z-10 mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline">
+            <ArrowLeft size={17} /> All AI guides
+          </Link>
+          <h1 className="hero-title relative z-10 max-w-[22ch] !text-[clamp(2rem,4.3vw,4.7rem)]">{guide.title}</h1>
           <OrbitArt key={index} phase={index} />
         </div>
       </section>
-      <div key={page.slug} className="page-container grid gap-6 py-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
-        <nav aria-label="Method" className="chapter-list lg:sticky lg:top-24 lg:self-start">
+      <div key={page.slug} className="page-container grid gap-3 py-3 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
+        <nav aria-label="AI guide topics" className="chapter-list lg:self-start">
           <details className="disclosure border-b lg:hidden">
-            <summary>All chapters</summary>
+            <summary>Choose a guide</summary>
             {chapters}
           </details>
           <div className="hidden lg:block">
-            <p className="eyebrow mb-3">Chapters</p>
+            <p className="eyebrow mb-3">AI guides</p>
             {chapters}
           </div>
         </nav>
 
         <article className="min-w-0 [overflow-wrap:anywhere]">
           <ChapterGuide slug={page.slug} />
-          <p className="eyebrow mt-10 border-b pb-4">Full chapter</p>
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 border-b pb-3">
+            <h2 className="text-2xl">Questions and examples</h2>
+            <Link className="arrow-link text-sm" to={`#${guide.anchor}`}>{guide.shortcut} <ArrowRight /></Link>
+          </div>
           <div>
             {page.sections.map((s) => (
               <Section key={s.heading} section={s} />
@@ -219,17 +225,16 @@ const MethodPage = () => {
           )}
 
           <p className="mt-6 text-sm text-muted-foreground">
-            From <cite className="not-italic font-medium text-foreground">{method.title}</cite>, version {method.version},{" "}
-            {method.date}.
+            From <cite className="not-italic font-medium text-foreground">{method.title}</cite>, “{page.navTitle}”, version {method.version}, {method.date}.
           </p>
 
-          <nav aria-label="Method pages" className="mt-8 grid gap-3 sm:grid-cols-2">
+          <nav aria-label="Previous and next guides" className="mt-8 grid gap-3 sm:grid-cols-2">
             {prev ? (
               <Link to={methodPath(prev.slug)} className="surface-card group flex flex-col p-5">
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <ArrowLeft className="h-4 w-4" /> Previous
                 </span>
-                <span className="mt-1 font-semibold">{prev.navTitle}</span>
+                <span className="mt-1 font-semibold">{guideBySlug(prev.slug).title}</span>
               </Link>
             ) : (
               <span />
@@ -239,19 +244,19 @@ const MethodPage = () => {
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground sm:justify-end">
                   Next <ArrowRight className="h-4 w-4" />
                 </span>
-                <span className="mt-1 font-semibold">{next.navTitle}</span>
+                <span className="mt-1 font-semibold">{guideBySlug(next.slug).title}</span>
               </Link>
             )}
           </nav>
 
           <aside className="mt-12 rounded-lg bg-navy p-7 text-navy-foreground">
-            <p className="eyebrow text-accent">AI pilot</p>
+            <p className="eyebrow text-accent">Consulting and training</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="accent">
-                <Link to="/services/ai-sdlc">Pilot details</Link>
+                <Link to="/services/ai-sdlc">How an AI pilot works</Link>
               </Button>
               <Button asChild variant="on-navy">
-                <Link to="/contact">Start a conversation</Link>
+                <Link to="/contact">Contact us</Link>
               </Button>
             </div>
           </aside>
