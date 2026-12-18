@@ -12,8 +12,7 @@ export default function SoftwareArchitecture() {
         <div>
           <p className="eyebrow mb-3">Built here · Vulpen Design</p>
           <h2>One kitchen, two views</h2>
-          <p className="my-4 max-w-sm text-muted-foreground">The same walls, appliances and dimensions drive both the floor plan and the 3D model.</p>
-          <Choice label="Kitchen view" items={["Floor plan", "3D model"]} current={view} onChange={select} />
+          <div className="app-view mt-5" data-product="vd"><Choice label="Kitchen view" items={["Floor plan", "3D model"]} current={view} onChange={select} /></div>
           <a href="https://vulpendesign.com" className="arrow-link mt-3">Try Vulpen Design <ArrowUpRight /></a>
         </div>
         <img key={view} className="surface-card panel-in aspect-[1.55] w-full object-contain" loading="lazy"

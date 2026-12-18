@@ -113,11 +113,11 @@ const lessons = [
 const TeamScalingLeadership = () => {
   return (
     <>
-      <PageHero eyebrow="Case study · Leadership" title="Growing an R&D team from 15 to 65+" className="[&>div]:py-9" />
+      <PageHero eyebrow="Case study · Leadership" title="R&D growth · 15 to 65+" className="[&>div]:py-9" />
       <CaseGuide
-        title="What changed for the team?"
+        title="Four transitions"
         steps={chapters.map(c => ({
-          name: c.label, details: [["Challenge", c.intro], ["Response", c.points[0]]],
+          name: c.label, details: [["Challenge", c.title], ["Response", c.points[0]]],
         }))}
         facts={[
           { label: "Team size", value: "15 → 65+ people" },

@@ -2,6 +2,8 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { findRoute } from "./lib/routes";
 import "./index.css";
+import "./showcase.css";
+import "./motion.css";
 
 const render = () => createRoot(document.getElementById("root")!).render(<App />);
 

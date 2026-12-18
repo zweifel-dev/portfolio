@@ -3,52 +3,60 @@ import { method } from "@/content/method/data";
 import type { MethodSlug } from "@/lib/method";
 import MaturityList from "./MaturityList";
 
-const guides: Record<MethodSlug, { question: string; steps?: Step[] }> = {
-  "": { question: "What can your team delegate?" },
+const proveActions = {
+  predict: "Hypothesis and success criteria",
+  run: "One bounded test",
+  observe: "Raw results and errors",
+  validate: "Evidence against the prediction",
+  evolve: "Refine, repeat or escalate",
+};
+
+const guides: Record<MethodSlug, { label: string; steps?: Step[] }> = {
+  "": { label: "Agent autonomy" },
   foundation: {
-    question: "What does an agent need before it starts?",
+    label: "Setup",
     steps: method.foundation.map(x => ({
-      name: x.name, details: [["In place", x.tagline], ["Owner", x.suggestedOwner], ["Examples", x.examples.join(" · ")]],
+      name: x.name, details: [["In place", x.tagline], ["Owner", x.suggestedOwner], ["Example", x.examples[0]]],
     })),
   },
   "stage-contract": {
-    question: "How does a task move through implementation?",
+    label: "One stage",
     steps: method.contract.map(x => ({
       name: x.name, details: [["Contract field", x.summary], ["In practice", x.implementationExample]],
     })),
   },
   prove: {
-    question: "How does an agent test an assumption?",
+    label: "Agent reasoning",
     steps: method.prove.map(x => ({
-      name: x.name, marker: x.name[0], details: [["Action", x.what], ["Watch for", x.failureMode]],
+      name: x.name, marker: x.name[0], details: [["Action", proveActions[x.key]], ["Watch for", x.failureMode.split(":")[0]]],
     })),
   },
   lifecycle: {
-    question: "What moves a requirement to production?",
+    label: "Delivery stages",
     steps: method.lifecycle.map(x => ({
       name: x.shortName, details: [["Work", x.summary], ["Output", x.output], ["Ready when", x.contract.validation]],
     })),
   },
   controls: {
-    question: "Which actions need approval?",
+    label: "Approval classes",
     steps: method.approvals.map(x => ({
       name: x.name, marker: x.id, details: [["Example", x.examples[0]], ["Permission", x.authorization]],
     })),
   },
   measurement: {
-    question: "How do you know delivery improved?",
+    label: "Scorecard",
     steps: method.scorecard.map(x => ({
-      name: x.name, details: [["Track", x.measures.join(" · ")], ["Ask", x.interpretation]],
+      name: x.name, details: [["Track", x.measures[0]], ["Ask", x.interpretation]],
     })),
   },
 };
 
 export default function ChapterGuide({ slug }: { slug: MethodSlug }) {
-  const { question, steps } = guides[slug];
+  const { label, steps } = guides[slug];
   return (
     <section>
-      <h2 className="mb-5 text-2xl sm:text-3xl">{question}</h2>
-      {steps ? <StepMap label={question} steps={steps} /> : <MaturityList />}
+      <h2 className="sr-only">{label}</h2>
+      {steps ? <StepMap label={label} steps={steps} /> : <MaturityList />}
     </section>
   );
 }

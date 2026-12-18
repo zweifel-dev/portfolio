@@ -30,13 +30,13 @@ const Support = () => (
   <>
     <PageHero
       eyebrow="Support"
-      title="Product help, privacy and terms"
+      title="Product help"
     />
     <section className="page-section">
       <div className="page-container grid gap-6 lg:grid-cols-3">
         {activeProjects.map((p) => (
-          <section key={p.slug} aria-labelledby={`${p.slug}-h`} className="surface-card flex flex-col p-7 lg:p-8">
-            <img src={p.art.image} width="48" height="48" alt="" className="mb-4 h-12 w-12 rounded-lg object-cover" />
+          <section key={p.slug} aria-labelledby={`${p.slug}-h`} className="support-card surface-card flex flex-col p-7 lg:p-8" data-product={p.colors}>
+            <img src={p.art.image} width="48" height="48" alt="" className="mb-4 h-16 w-16 rounded-lg object-cover" />
             <h2 id={`${p.slug}-h`} className="text-[1.5rem]">
               {p.name}
             </h2>
@@ -48,26 +48,12 @@ const Support = () => (
                 </li>
               ))}
             </ul>
-            <p className="mt-5 border-t pt-4 text-sm text-muted-foreground">
-              {p.support.note}{" "}
-              {p.support.email ? (
-                <>
-                  For support, email{" "}
-                  <a href={`mailto:${p.support.email}`} className="font-medium text-primary underline-offset-4 hover:underline">
-                    {p.support.email}
-                  </a>
-                  .
-                </>
-              ) : (
-                <>
-                  Email{" "}
-                  <a href={mailto(`Support: ${p.name}`)} className="font-medium text-primary underline-offset-4 hover:underline">
-                    {company.email}
-                  </a>
-                  .
-                </>
-              )}
-            </p>
+            <details className="disclosure mt-5 border-t text-sm">
+              <summary>Contact support</summary>
+              <p className="mb-2 text-muted-foreground">{p.support.note}</p>
+              <a href={p.support.email ? `mailto:${p.support.email}` : mailto(`Support: ${p.name}`)}
+                className="arrow-link break-all">{p.support.email ?? company.email}</a>
+            </details>
           </section>
         ))}
       </div>

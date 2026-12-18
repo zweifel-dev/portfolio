@@ -130,7 +130,7 @@ const AIAugmentedSDLC = () => {
     <>
       <PageHero eyebrow="Case study · Operating model" title="Seven agents in production" className="[&>div]:py-9" />
       <CaseGuide
-        title="Who owns each decision?"
+        title="Decision rights"
         steps={stages.map(s => ({
           name: s.stage, details: [["Agent drafts", s.agent], ["Person decides", s.person], ["Guardrail", s.guardrail]],
         }))}

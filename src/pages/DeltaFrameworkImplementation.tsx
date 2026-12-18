@@ -178,7 +178,7 @@ const DeltaFrameworkImplementation = () => {
     <>
       <PageHero eyebrow="Case study · Data culture" title="Shared metrics after a merger" className="[&>div]:py-9" />
       <CaseGuide
-        title="How did the data platform evolve?"
+        title="Platform evolution"
         steps={phases.map(p => ({
           name: p.name, details: [["Goal", p.goal], ["First move", p.moves[0]]],
         }))}

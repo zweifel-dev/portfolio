@@ -26,7 +26,7 @@ function Illustration({ topic }: { topic: string }) {
     <div className="flex flex-col items-center gap-3">
       <div className="flex w-full justify-center gap-1 sm:gap-3" aria-hidden="true">
         {Array.from({ length: ai ? 7 : 2 }, (_, i) => (
-          <span key={i} className="panel-in grid aspect-square w-11 place-items-center rounded-lg bg-muted" style={{ animationDelay: `${i * 50}ms` }}>
+          <span key={i} className="work-dot grid aspect-square w-11 place-items-center rounded-lg bg-muted" style={{ animationDelay: `${i * 50}ms` }}>
             <Source className="w-2/3 text-primary" />
           </span>
         ))}
@@ -47,17 +47,18 @@ export default function Work() {
       <section className="hero-band">
         <div className="page-container py-10 lg:py-14">
           <p className="eyebrow mb-4">Work</p>
-          <h1 className="hero-title">Leadership case studies</h1>
+          <h1 className="hero-title">Case studies</h1>
           <div className="mt-6 max-w-xl">
             <Choice label="Explore case studies" items={topics} current={current} onChange={select} underline />
           </div>
           <div className="mt-8 grid items-center gap-8 md:grid-cols-2 lg:gap-14" aria-live="polite">
             <div key={item.to} className="panel-in">
               <h2 className="text-balance">{item.title}</h2>
-              <p className="hero-lead mt-4">{item.summary}</p>
+              <div className="mt-4 flex flex-wrap gap-2">{item.tags.map(tag =>
+                <span key={tag} className="rounded-full border border-white/25 px-3 py-1 text-xs">{tag}</span>)}</div>
               <Button asChild variant="accent" className="mt-6"><Link to={item.to}>Read the case study <ArrowRight /></Link></Button>
             </div>
-            <div className="grid min-h-64 min-w-0 grid-cols-1 items-center rounded-xl bg-card p-6 text-foreground sm:p-9">
+            <div className="work-art grid min-h-64 min-w-0 grid-cols-1 items-center rounded-xl bg-card p-6 text-foreground sm:p-9">
               <Illustration key={current} topic={topics[current]} />
             </div>
           </div>

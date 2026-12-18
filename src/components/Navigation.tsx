@@ -45,11 +45,11 @@ const Navigation = ({
   const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`));
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background">
-      <nav className="page-container flex h-16 items-center justify-between" aria-label="Main">
+    <header className="site-nav sticky top-0 z-50 border-b border-white/10 text-white">
+      <nav className="page-container flex h-[4.5rem] items-center justify-between" aria-label="Main">
         <Link to={brand.to} className="flex min-h-11 items-center gap-3" aria-label={`${brand.name}, home`}>
           {brand.mark}
-          <span className="text-[0.9375rem] font-semibold tracking-tight">{brand.name}</span>
+          <span className="font-semibold tracking-tight lg:text-lg">{brand.name}</span>
         </Link>
 
         {/* Desktop */}
@@ -60,15 +60,15 @@ const Navigation = ({
               to={item.path}
               aria-current={isActive(item.path) ? "page" : undefined}
               className={cn(
-                "relative flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-                isActive(item.path) && "text-foreground"
+                "relative flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white",
+                isActive(item.path) && "text-white"
               )}
             >
               {item.label}
-              {isActive(item.path) && <motion.span layoutId="active-route" className="absolute inset-x-3 -bottom-[10px] h-0.5 bg-accent" />}
+              {isActive(item.path) && <motion.span layoutId="active-route" className="absolute inset-x-3 -bottom-[14px] h-0.5 bg-accent" />}
             </Link>
           ))}
-          <Button asChild size="sm" className="ml-3">
+          <Button asChild variant="accent" className="ml-3 rounded-full px-6">
             <Link to={cta.path} aria-current={isActive(cta.path) ? "page" : undefined}>
               {cta.label}
             </Link>
@@ -91,7 +91,7 @@ const Navigation = ({
 
       {/* Mobile */}
       {isOpen && (
-        <div id="mobile-menu" className="panel-in border-t bg-background md:hidden">
+        <div id="mobile-menu" className="panel-in border-t bg-background text-foreground md:hidden">
           <div className="page-container flex flex-col py-3">
             {[...items, cta].map((item) => (
               <Link

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 
 export interface Step {
   name: string;
@@ -12,43 +12,59 @@ export interface Step {
 export default function StepMap({ label, steps }: { label: string; steps: Step[] }) {
   const [index, select] = useState(0);
   const selected = steps[index];
-  const last = index === steps.length - 1;
+  const reduced = useReducedMotion();
+  const count = steps.length;
+  const last = index === count - 1;
   const Next = last ? RotateCcw : ArrowRight;
+  const move = (direction: number) => select((index + direction + count) % count);
   return (
-    <div className="surface-card overflow-hidden">
-      <div className="bg-muted px-2 py-4 sm:px-5 sm:py-6">
-        <div role="group" aria-label={label}
-          className={cn("grid gap-y-3", steps.length > 7 ? "grid-cols-6" : steps.length === 7 ? "grid-cols-4 sm:grid-cols-7" :
-            steps.length === 6 ? "grid-cols-3 sm:grid-cols-6" : steps.length === 5 ? "grid-cols-5" : "grid-cols-4")}>
-          {steps.map((step, i) => (
+    <div className="step-map">
+      <div role="group" aria-label={label} className="step-dial">
+        <svg viewBox="0 0 300 300" fill="none" aria-hidden="true">
+          <circle cx="150" cy="150" r="123" stroke="#617195" strokeWidth="1.5" />
+          <circle cx="150" cy="150" r="95" stroke="#8b9ab9" strokeDasharray="1 4" strokeWidth="5" />
+          <motion.circle cx="150" cy="150" r="123" stroke="hsl(var(--accent))" strokeWidth="3"
+            transform="rotate(-90 150 150)" initial={false} animate={{ pathLength: index / count }}
+            transition={{ duration: reduced ? 0 : .45, ease: [.2,.7,.2,1] }} />
+        </svg>
+        <div className="step-center" aria-live="polite">
+          <p className="font-mono text-xs text-accent">{index + 1} / {count}</p>
+          <h3 key={index} className="panel-in">{selected.name}</h3>
+        </div>
+        {steps.map((step, i) => {
+          const angle = 2 * Math.PI * i / count;
+          return (
             <button type="button" key={step.name} aria-label={`${step.marker ?? i + 1} ${step.name}`} aria-pressed={i === index}
-              className="group relative flex min-h-11 flex-col items-center gap-2 px-0.5" onClick={() => select(i)}>
-              <span aria-hidden="true" className={cn("absolute inset-x-0 top-[21px] h-0.5 transition-colors", i <= index ? "bg-accent" : "bg-border")} />
-              <span className={cn("relative grid h-11 w-11 max-w-full place-items-center rounded-full border font-mono text-sm transition-colors",
-                i === index ? "border-primary bg-primary text-primary-foreground" : "bg-card group-hover:border-primary")}>
-                {step.marker ?? i + 1}
-              </span>
-              <span className={cn("hidden text-balance text-xs leading-snug [overflow-wrap:anywhere] sm:block",
-                i === index ? "font-semibold" : "text-muted-foreground")}>{step.name}</span>
+              title={step.name} className="step-pin"
+              style={{ left: `${50 + 41 * Math.sin(angle)}%`, top: `${50 - 41 * Math.cos(angle)}%` }}
+              onClick={() => select(i)}
+              onKeyDown={event => {
+                if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+                event.preventDefault();
+                const next = (i + (event.key === "ArrowRight" ? 1 : -1) + count) % count;
+                event.currentTarget.parentElement.querySelectorAll("button")[next].focus();
+                select(next);
+              }}>
+              {step.marker ?? i + 1}
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
-      <div className="px-5 pb-6 pt-4 sm:px-7" aria-live="polite" aria-atomic="true">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-xl">{selected.name}</h3>
-          <button type="button" onClick={() => select(last ? 0 : index + 1)} className="arrow-link shrink-0 text-sm">
-            {last ? "Restart" : "Next"} <Next />
-          </button>
-        </div>
-        <dl key={index} className="panel-in mt-4 grid gap-4 sm:grid-cols-2 sm:gap-6">
-          {selected.details.map(([name, value]) => (
-            <div key={name} className={cn("border-l-2 border-accent pl-4", selected.details.length > 2 && "last:sm:col-span-2")}>
+      <div className="flex flex-col gap-5">
+        <dl className="grid gap-4" aria-live="polite" aria-atomic="true">
+          {selected.details.map(([name, value], i) => (
+            <div key={index + name} className="panel-in" style={{ animationDelay: `${i * 60}ms` }}>
               <dt className="eyebrow">{name}</dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{value}</dd>
+              <dd className="mt-1 text-sm leading-relaxed">{value}</dd>
             </div>
           ))}
         </dl>
+        <div className="mt-auto flex items-center gap-3">
+          <button type="button" className="round-control" aria-label="Previous step" onClick={() => move(-1)}><ArrowLeft size={17} /></button>
+          <button type="button" onClick={() => move(1)} className="spot-action inline-flex min-h-11 items-center gap-3 rounded-full bg-accent px-5 text-sm font-semibold text-[#071724]">
+            {last ? "Restart" : "Next"} <Next size={17} />
+          </button>
+        </div>
       </div>
     </div>
   );

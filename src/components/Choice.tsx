@@ -21,7 +21,7 @@ export default function Choice({ label, items, current, onChange, underline }: P
           type="button"
           aria-pressed={index === current}
           className={cn(
-            "relative min-h-11 flex-1 px-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm",
+            "relative min-h-12 flex-1 px-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm",
             underline ? "text-navy-muted hover:text-white aria-pressed:text-white" : "rounded-md text-muted-foreground hover:text-foreground aria-pressed:text-foreground"
           )}
           onClick={() => onChange(index)}

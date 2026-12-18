@@ -1,0 +1,239 @@
+/* Product stage. The background stays fixed to the section while the demos slide. */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/midnight-alibi/assets/fonts/bodoni-moda.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+[data-product="ft"] {
+  --spot: var(--project-ft-accent);
+  --field: var(--project-ft-bg);
+  --type: var(--project-ft-ink);
+  --tile: var(--ft-graphite);
+  --tab: #27272a;
+  --muted-ink: #a1a1aa;
+  --focus: var(--ft-ember);
+}
+[data-product="ma"] {
+  --spot: var(--project-ma-accent);
+  --field: var(--project-ma-bg);
+  --type: var(--project-ma-ink);
+  --tile: #1d1a21;
+  --tab: #26222b;
+  --muted-ink: #ded2b8;
+  --focus: var(--spot);
+}
+[data-product="vd"] {
+  --spot: var(--project-vd-accent);
+  --field: var(--project-vd-bg);
+  --type: var(--project-vd-ink);
+  --tile: var(--project-vd-bg);
+  --tab: #1a5fc4;
+  --muted-ink: #faf5eb;
+  --focus: var(--spot);
+}
+.showcase :is(.spot-action, .round-control:hover) { color: var(--field); }
+.showcase :is(.product-stage, .product-picker button[aria-pressed=true]) { color: var(--type); }
+.showcase .product-title { color: var(--type); }
+[data-product="ma"] .product-title { font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(3.1rem, 6vw, 7rem); }
+.showcase .product-copy p { color: var(--muted-ink); }
+.showcase[data-product] :focus-visible, .fox-panel[data-product] :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.showcase .product-picker button:not([aria-pressed=true]) { color: var(--muted-ink); }
+.showcase .product-picker button[data-product="ft"] .product-marker { border-color: var(--ft-ember); background: var(--ft-graphite); }
+.fox-panel :is(.text-slate-300, .text-white) { color: var(--muted-ink); }
+.fox-panel strong.text-white { color: var(--type); }
+.fox-panel button[aria-pressed=true] > .absolute { box-shadow: inset 0 -2px var(--ft-ember); }
+.showcase {
+  color: var(--type);
+  background-color: var(--field);
+  position: relative;
+  isolation: isolate;
+  transition: background-color .6s ease;
+}
+.product-trails {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--spot);
+  transition: color .55s;
+}
+.flow-pulse { opacity: .68; }
+.product-controls {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff26;
+  gap: 1rem;
+  padding: 1.2rem 0 1.6rem;
+}
+.product-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 49rem);
+  gap: .4rem;
+}
+.product-picker button {
+  border-radius: 1rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  padding: .8rem .25rem;
+  color: #c5ccda;
+  font-size: .94rem;
+  font-weight: 550;
+  letter-spacing: -.02em;
+  transition: background-color .25s, color .25s;
+}
+.product-picker button:is(:hover, :focus-visible, [aria-pressed=true]) { color: white; }
+.product-picker button:hover { background: #ffffff0a; }
+.product-marker {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--spot) 46%, transparent);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--spot) 8%, transparent);
+}
+.dock-icon {
+  width: 2.6rem;
+  aspect-ratio: 1;
+  position: relative;
+  transition: transform .48s cubic-bezier(.2,1.6,.3,1);
+}
+.dock-icon img { width: 100%; height: 100%; border-radius: 25%; position: relative; object-fit: cover; }
+.product-picker button:is(:hover,:focus-visible) .dock-icon { transform: translateY(-5px) rotate(-9deg) scale(1.2); }
+.round-control {
+  border-radius: 50%;
+  border: 1px solid #ffffff45;
+  height: 2.875rem;
+  width: 2.875rem;
+  display: grid;
+  place-items: center;
+  transition: background .25s, color .25s, transform .2s;
+}
+.round-control:hover { background: var(--spot); color: #081928; transform: translateY(-3px); }
+.round-control:active { transform: scale(.92); }
+.product-stage {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  align-items: center;
+  min-height: clamp(31rem, 41vw, 44rem);
+  height: 100%;
+  gap: 3%;
+  padding: 4rem 0;
+}
+.product-title {
+  margin: 1.4rem 0;
+  font-size: clamp(3.8rem, 6.9vw, 7.8rem);
+  font-weight: 590;
+  letter-spacing: -.04em;
+  line-height: .98;
+  text-wrap: balance;
+}
+[data-product="ft"] .product-title { font-size: clamp(4rem, 8vw, 9rem); }
+.product-scene { margin: 0 1.5rem; min-width: 0; }
+.fox-panel, .product-demo {
+  border-radius: 1.45rem;
+  box-shadow: 0 22px 44px -18px #0009, inset 0 1px 0 #ffffff13;
+  border: 1px solid #ffffff30;
+  color: var(--type);
+  background: var(--tile);
+  padding: clamp(.95rem, 2vw, 1.65rem);
+}
+.product-demo { padding: .9rem; background: var(--tile); }
+.game-scene {
+  aspect-ratio: 1.85;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: .8rem;
+}
+.game-screen { position: absolute; width: 37%; border-radius: .9rem; box-shadow: 0 6px 18px #000d; top: 7%; }
+.metric-body { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 5%; margin: 1.55rem 0; }
+.metric-dial { container-type: inline-size; }
+.metric-dial > div { font-size: 100cqw; line-height: 1; }
+.metric-arc { transition: stroke-dasharray .7s cubic-bezier(.16,.86,.31,1); }
+.rolling-value { overflow: hidden; }
+.fox-panel > [role="group"], .product-demo [role="group"] {
+  background: var(--field);
+  border-radius: .9rem;
+  border: 1px solid #ffffff12;
+}
+.fox-panel button, .product-demo button { color: var(--muted-ink); }
+.fox-panel button:hover, .product-demo button:hover, .fox-panel button[aria-pressed=true], .product-demo button[aria-pressed=true] { color: var(--type); }
+.fox-panel button > .absolute, .product-demo button > .absolute { background: var(--tab); border-radius: .65rem; }
+.spot-action { transition: box-shadow .25s, transform .25s; }
+.spot-action svg { transition: transform .35s; }
+.spot-action:is(:hover,:focus-visible) { transform: translateY(-3px); box-shadow: 0 8px 32px -10px var(--spot); }
+.spot-action:hover svg { transform: translate(2px,-2px); }
+@media (max-width: 1023px) {
+  .product-scene { margin: 0 .5rem; }
+  .product-stage { min-height: 27rem; grid-template-columns: 41fr 59fr; }
+  .product-picker button { font-size: .82rem; gap: .5rem; }
+  .dock-icon { width: 2.1rem; }
+  .product-copy > div:last-child { column-gap: .8rem; }
+}
+@media (max-width: 767px) {
+  .product-stage { grid-template-columns: minmax(0,1fr); align-content: center; padding: 2rem 0 1.7rem; gap: 1.6rem; }
+  .product-title, [data-product="ma"] .product-title, [data-product="ft"] .product-title { font-size: clamp(2.45rem, 11vw, 4.25rem); margin: .7rem 0; }
+  [data-product="ft"] .product-title { font-size: clamp(3.7rem, 15vw, 5rem); }
+  .product-scene { margin: auto; width: min(100%, 30rem); }
+  .product-copy > div:last-child { margin-top: 1rem; }
+  .spot-action { padding-inline: .9rem; gap: .4rem; }
+  .metric-body { margin: 1.2rem 0; }
+  .product-controls { flex-direction: column-reverse; padding: .8rem 0 1rem; gap: .8rem; }
+  .product-controls > div:first-child { width: 100%; gap: 1rem; }
+  .product-picker button { flex-direction: column; font-size: .75rem; padding: .65rem .25rem; }
+  .product-picker { gap: .15rem; }
+  .product-trails { height: 75%; top: 14%; }
+}
+@media (max-width: 359px) {
+  .product-picker button { font-size: .685rem; }
+  .product-copy > div:last-child a { font-size: .8rem; }
+  .metric-body { grid-template-columns: 42fr 58fr; }
+  .metric-body p { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes trace { to { stroke-dashoffset: -1000; } }
+  @keyframes float { 50% { box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--spot) 45%, transparent); } }
+  @keyframes dial-start { from { stroke-dasharray: 0 100; } }
+  @keyframes grow-bar { from { scale: .05 1; } }
+  @keyframes roll { from { transform: translateY(105%); } }
+  @keyframes scene-in { from { transform: translateY(20px) rotate(-2deg); } }
+  @keyframes lift { from { transform: translateY(22px); } }
+  .flow-pulse { animation: trace 8s linear infinite; }
+  .product-scene { border-radius: 1.45rem; animation: float 6s ease-in-out infinite; }
+  [data-paused=true] :is(.flow-pulse,.product-scene) { animation-play-state: paused; }
+  [data-current=true] .product-copy > *, .hero-band h1 { animation: lift .56s cubic-bezier(.16,.85,.24,1) both; }
+  [data-current=true] .product-copy > :nth-child(2) { animation-delay: .065s; }
+  [data-current=true] .product-copy > :nth-child(3) { animation-delay: .13s; }
+  [data-current=true] .product-copy > :nth-child(4) { animation-delay: .18s; }
+  [data-current=true] :is(.fox-panel,.product-demo), .scene-in { animation: scene-in .75s cubic-bezier(.16,.85,.24,1); }
+  [data-current=true] .metric-arc, .hero-band .metric-arc { animation: dial-start 1.05s .15s cubic-bezier(.2,.7,.2,1) backwards; }
+  [data-current=true] .metric-bar, .hero-band .metric-bar { animation: grow-bar .9s .2s cubic-bezier(.2,.8,.3,1) backwards; }
+  .rolling-value span { animation: roll .48s cubic-bezier(.22,.76,.3,1) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .round-control.motion-reduce\:hidden { display: none; }
+}
+@media (scripting: none) {
+  .product-controls, .product-trails { display: none; }
+  .product-stage { height: auto; }
+  .product-stage + .product-stage { border-top: 1px solid #ffffff40; }
+}
+.example-panel[data-product="ma"] { background: var(--tile); color: var(--type); }
+.example-panel[data-product="ma"] .text-muted-foreground { color: var(--muted-ink); }
+.example-panel[data-product="ma"] .border-b { border-color: #ece4d121; }
+.app-view [role="group"], .example-panel[data-product="ma"] [role="group"] { background: var(--field); }
+.app-view button, .example-panel[data-product="ma"] button { color: var(--type); }
+.app-view button[aria-pressed=true], .example-panel[data-product="ma"] button[aria-pressed=true] { color: var(--field); }
+.app-view button > .absolute, .example-panel[data-product="ma"] button > .absolute { background: var(--spot); }
+.support-card { border-top: 4px solid var(--field); }
+.support-card:is(:hover,:focus-within) { border-top-color: var(--spot); }
+@media (prefers-reduced-motion: reduce) { .product-picker button:hover .dock-icon { transform: none; } }

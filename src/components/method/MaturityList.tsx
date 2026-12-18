@@ -1,32 +1,36 @@
 import { useState } from "react";
+import { motion } from "motion/react";
 import { method } from "@/content/method/data";
-import { cn } from "@/lib/utils";
 
-// More autonomy at each level. The selected level shows the evidence needed to move on.
 export default function MaturityList() {
   const [index, select] = useState(2);
   const level = method.maturity[index];
   return (
-    <div className="surface-card p-5 sm:p-7">
-      <div role="group" aria-label="Maturity levels" className="relative flex justify-between">
-        <div className="absolute inset-x-5 top-[21px] h-0.5 bg-border">
-          <div className="h-full origin-left bg-accent transition-transform duration-300" style={{ transform: `scaleX(${index / (method.maturity.length - 1)})` }} />
-        </div>
+    <div className="maturity">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[.7rem] uppercase tracking-[.15em] text-accent">Agent autonomy</span>
+        <span className="font-mono text-xs text-slate-300">L0 — L4</span>
+      </div>
+      <div role="group" aria-label="Maturity levels" className="flex gap-2 sm:gap-3">
         {method.maturity.map((l, i) => (
-          <button type="button" key={l.id} onClick={() => select(i)} aria-label={`${l.id} ${l.shortName}`} aria-pressed={i === index}
-            className={cn("relative h-11 w-11 rounded-full border font-mono text-sm font-semibold transition-colors",
-              i === index ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary")}>
-            {l.id}
+          <button type="button" key={l.id} onClick={() => select(i)} aria-label={`${l.id} ${l.shortName}`} aria-pressed={i === index}>
+            <motion.span className="level-column" initial={false}
+              animate={{ scaleY: .18 + .17 * i + (i === index ? .12 : 0), backgroundColor: i <= index ? "hsl(42, 78%, 52%)" : "#40527b" }}
+              transition={{ type: "spring", stiffness: 190, damping: 20 }} />
+            <span>{l.id}</span>
           </button>
         ))}
       </div>
       <div aria-live="polite">
-        <div className="panel-in mt-5" key={level.id}>
-          <h3>{level.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{level.typicalBehavior}</p>
-          <p className="mt-3 text-sm font-medium"><span className="text-accent-ink">Evidence</span> · {level.exitEvidenceShort}</p>
+        <div key={level.id} className="panel-in mt-3">
+          <h3 className="text-2xl">{level.shortName}</h3>
+          <p className="mt-1 text-sm text-slate-300">{level.exitEvidenceShort}</p>
         </div>
       </div>
+      <details className="disclosure mt-4 border-t border-white/20 text-sm">
+        <summary className="!pb-0">{level.name}</summary>
+        <p className="mt-3 leading-relaxed text-slate-300">{level.typicalBehavior}</p>
+      </details>
     </div>
   );
 }

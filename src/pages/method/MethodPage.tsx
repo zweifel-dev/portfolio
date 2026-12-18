@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import OrbitArt from "@/components/OrbitArt";
 import ChapterGuide from "@/components/method/ChapterGuide";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -130,6 +131,7 @@ const MethodPage = () => {
   const { pathname, hash } = useLocation();
   const page = methodPageByPath(pathname.replace(/\/+$/, "") || "/method") ?? methodPages[0];
   const index = methodPages.indexOf(page);
+  const labels = ["AI delivery", "Foundation", "Stage contract", "PROVE", "Lifecycle", "Approvals", "Measurement"];
   const prev = methodPages[index - 1];
   const next = methodPages[index + 1];
   const refs =
@@ -162,7 +164,7 @@ const MethodPage = () => {
               )}
             >
               <span className="w-3 shrink-0 font-mono text-xs">{p.order}</span>
-              {p.navTitle}
+              {labels[p.order - 1]}
             </Link>
           </li>
         );
@@ -173,13 +175,14 @@ const MethodPage = () => {
   return (
     <>
       <section className="hero-band">
-        <div className="page-container py-8 lg:py-10">
-          <p className="eyebrow mb-3">The Method · Part {page.order} of {methodPages.length}</p>
-          <h1 className="max-w-5xl text-balance text-3xl sm:text-5xl">{page.slug === "prove" ? "The PROVE loop" : page.title}</h1>
+        <div className="page-container relative py-8 lg:py-12">
+          <p className="eyebrow mb-3">The Method · 0{page.order} / 0{methodPages.length}</p>
+          <h1 className="hero-title relative z-10">{labels[index]}</h1>
+          <OrbitArt key={index} phase={index} />
         </div>
       </section>
       <div key={page.slug} className="page-container grid gap-6 py-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
-        <nav aria-label="Method" className="lg:sticky lg:top-24 lg:self-start">
+        <nav aria-label="Method" className="chapter-list lg:sticky lg:top-24 lg:self-start">
           <details className="disclosure border-b lg:hidden">
             <summary>All chapters</summary>
             {chapters}
@@ -217,7 +220,7 @@ const MethodPage = () => {
 
           <p className="mt-6 text-sm text-muted-foreground">
             From <cite className="not-italic font-medium text-foreground">{method.title}</cite>, version {method.version},{" "}
-            {method.date}. {method.author}.
+            {method.date}.
           </p>
 
           <nav aria-label="Method pages" className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -242,13 +245,10 @@ const MethodPage = () => {
           </nav>
 
           <aside className="mt-12 rounded-lg bg-navy p-7 text-navy-foreground">
-            <p className="eyebrow text-accent">Put the method to work</p>
-            <p className="mt-2 max-w-2xl text-lg">
-              Plan a pilot for one team.
-            </p>
+            <p className="eyebrow text-accent">AI pilot</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="accent">
-                <Link to="/services/ai-sdlc">AI-enabled delivery service</Link>
+                <Link to="/services/ai-sdlc">Pilot details</Link>
               </Button>
               <Button asChild variant="on-navy">
                 <Link to="/contact">Start a conversation</Link>

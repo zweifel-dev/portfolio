@@ -8,7 +8,6 @@ export interface Service {
   name: string;
   shortName: string;
   offer: string;
-  question: string;
   summary: string;
   audience: string;
   planLabel: string;
@@ -27,8 +26,7 @@ export const services: Service[] = [
     name: "Software design and architecture",
     shortName: "Architecture",
     offer: "Build software",
-    question: "From prototype to production",
-    summary: "Architecture, working software and a release plan.",
+    summary: "Architecture · Development · Release",
     audience: "Founders & product teams",
     planLabel: "See the build plan",
     steps: [
@@ -53,8 +51,7 @@ export const services: Service[] = [
     name: "AI adoption in software delivery",
     shortName: "AI pilot",
     offer: "Pilot AI",
-    question: "Is AI helping you ship?",
-    summary: "Compare speed, cost and rework with one team.",
+    summary: "Speed · Cost · Rework",
     audience: "Engineering leaders",
     planLabel: "See the pilot plan",
     steps: [
@@ -79,8 +76,7 @@ export const services: Service[] = [
     name: "AI training for engineering teams",
     shortName: "AI training",
     offer: "Train your team",
-    question: "Would you merge this?",
-    summary: "Hands-on AI code review labs in your own repository.",
+    summary: "Hands-on AI review labs",
     audience: "Developers, tech leads & managers",
     planLabel: "See the training plan",
     steps: [

@@ -14,7 +14,7 @@ const highlights = [
 export default function About() {
   return (
     <>
-      <section className="hero-band">
+      <section className="hero-band portrait-hero">
         <div className="page-container grid items-center gap-7 py-9 sm:grid-cols-[1fr_auto] sm:py-14">
           <div>
             <p className="eyebrow mb-4">Engineering leadership</p>
@@ -34,7 +34,7 @@ export default function About() {
       <nav aria-label="Selected case studies" className="border-b">
         <div className="page-container grid divide-y py-3 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-8">
           {highlights.map(h => (
-            <Link key={h.to} to={h.to} className="group flex items-center justify-between gap-2 py-3 sm:px-5 sm:first:pl-0 sm:last:pr-0 lg:px-10">
+            <Link key={h.to} to={h.to} className="evidence-link group flex items-center justify-between gap-2 py-3 sm:px-5 sm:first:pl-0 sm:last:pr-0 lg:px-10">
               <div>
                 <span className="stat-value block max-sm:text-xl">{h.value}</span>
                 <span className="mt-1 block text-sm text-muted-foreground">{h.label}</span>
@@ -51,7 +51,7 @@ export default function About() {
           <h2>Career timeline</h2>
           <Link className="arrow-link mt-2" to="/brandon/reflections">Leadership reflections <ArrowRight /></Link>
         </div>
-        <ol className="ml-2 border-l">
+        <ol className="career-track ml-2 border-l">
           {experience.map(job => (
             <li key={job.period + job.role} className="relative pl-6 sm:pl-9">
               <details className="disclosure group border-b">

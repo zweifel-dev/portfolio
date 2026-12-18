@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     slug: "foxtrail",
     name: "Foxtrail",
-    tagline: "Compare speed, rework and cost per successful change with and without AI.",
+    tagline: "AI impact on software delivery",
     category: "Engineering analytics",
     platforms: ["Self-hosted web app"],
     built: [
@@ -45,7 +45,7 @@ export const projects: Project[] = [
   {
     slug: "midnight-alibi",
     name: "Midnight Alibi",
-    tagline: "Rebuild each suspect’s night. Find the killer.",
+    tagline: "Murder mysteries by deduction",
     category: "Puzzle game and book",
     platforms: ["iPhone", "iPad", "Android"],
     built: [
@@ -63,14 +63,14 @@ export const projects: Project[] = [
       deleteData: "/midnight-alibi/delete-account/",
       note: "Writing about your account? Include your Player ID from Settings, then About.",
     },
-    art: { image: "/midnight-alibi/assets/manor-night.webp", alt: "The manor at night" },
+    art: { image: "/midnight-alibi/assets/icon-512.png", alt: "Midnight Alibi game icon" },
     colors: "ma",
     status: "active",
   },
   {
     slug: "vulpen-design",
     name: "Vulpen Design",
-    tagline: "Draw in 2D. Check the space in 3D. Share plans and quantities.",
+    tagline: "From 2D plans to 3D spaces",
     category: "Floor-plan software",
     platforms: ["Installable web app for desktop and mobile"],
     built: [

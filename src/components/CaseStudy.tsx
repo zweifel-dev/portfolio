@@ -19,7 +19,7 @@ interface CaseGuideProps {
 export const CaseGuide = ({ title, steps, facts }: CaseGuideProps) => (
   <section className="page-container grid gap-7 py-9 lg:grid-cols-[1fr_2.5fr] lg:gap-12 lg:py-12">
     <div className="lg:col-start-2 lg:row-start-1">
-      <h2 className="mb-5 text-2xl sm:text-3xl">{title}</h2>
+      <h2 className="mb-4 text-2xl">{title}</h2>
       <StepMap label={title} steps={steps} />
     </div>
     <div>
@@ -31,7 +31,7 @@ export const CaseGuide = ({ title, steps, facts }: CaseGuideProps) => (
           </div>
         ))}
       </dl>
-      <p className="mt-6 border-t pt-4 text-sm text-muted-foreground">From my work in healthcare SaaS. Company details omitted.</p>
+      <p className="mt-6 border-t pt-4 text-sm text-muted-foreground">Healthcare SaaS · Anonymized</p>
     </div>
   </section>
 );
@@ -68,8 +68,7 @@ export const RelatedWork = ({ routes }: { routes: string[] }) => {
                   </span>
                   <p className="eyebrow">{item.kicker}</p>
                 </div>
-                <h3 className="mt-5">{item.title}</h3>
-                <p className="mt-2 flex-1 leading-relaxed text-muted-foreground">{item.short}</p>
+                <h3 className="mt-5 flex-1">{item.title}</h3>
                 <span className="arrow-link mt-5">
                   Read more <ArrowRight />
                 </span>

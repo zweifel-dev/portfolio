@@ -1,5 +1,5 @@
 // The personal site at /brandon: Brandon's bio, résumé and leadership case studies.
-// Kept apart from the company catalogs on purpose; the company site links here only from its footer.
+// Personal routes stay independent of company navigation.
 // Experity entries stay at résumé level, and the case studies stay anonymized (see "Content rules" in CLAUDE.md).
 // No phone number or home location: they are not shown anywhere on the site.
 import { Bot, FlaskConical, Microscope, Triangle, Users, type LucideIcon } from "lucide-react";

@@ -75,12 +75,18 @@ test.describe("company pages", () => {
     await expect(page.getByRole("link", { name: "Explore Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
     expect(links).toContain("/midnight-alibi/");
     expect(links).toContain("https://vulpendesign.com");
-    const example = page.locator("#example");
-    await expect(example).toContainText("Sample data");
-    await example.getByRole("button", { name: "Cost" }).click();
-    await expect(example).toContainText("27.8% lower");
+    const chart = page.locator(".fox-panel");
+    await expect(chart).toContainText("Sample data");
+    await chart.getByRole("button", { name: "Cost" }).click();
+    await expect(chart).toContainText("27.8% lower");
     await page.keyboard.press("ArrowRight");
-    await expect(example).toContainText("92.3%");
+    await expect(chart).toContainText("92.3%");
+    await page.getByRole("button", { name: "Pause motion" }).click();
+    await expect(page.locator(".flow-pulse").first()).toHaveCSS("animation-play-state", "paused");
+    await page.getByRole("button", { name: "Play motion" }).click();
+    const example = page.locator("#example");
+    await example.getByRole("button", { name: /L4/ }).click();
+    await expect(example).toContainText("Adaptive");
     await page.getByRole("button", { name: "See the pilot plan" }).click();
     await expect(example).toContainText("Baseline");
     await page.getByRole("button", { name: "Build software" }).click();
@@ -122,7 +128,7 @@ test.describe("company pages", () => {
     await expect(main).toContainText("Learning path");
     for (const l of ["L1", "L2", "L3"]) await expect(main).toContainText(l);
     await main.getByRole("button", { name: /L3/ }).click();
-    await expect(main.getByText("When should the agent stop?")).toBeVisible();
+    await expect(main.getByText("Agent limits")).toBeVisible();
   });
 
   test("projects page shows all products with their actions", async ({ page }) => {
@@ -154,6 +160,28 @@ test.describe("company pages", () => {
     await expect(main.getByText("Inside Vulpen Design")).toBeVisible();
     await product("Foxtrail").click();
     await expect(main.getByText("Inside Foxtrail")).toBeVisible();
+  });
+
+  test("product previews keep the original app palettes", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/projects/");
+    const stage = page.getByRole("region", { name: "Products" });
+    for (const [name, background, ink, accent] of [
+      ["Foxtrail", "rgb(14, 14, 16)", "rgb(250, 250, 250)", "rgb(91, 179, 196)"],
+      ["Midnight Alibi", "rgb(20, 18, 23)", "rgb(236, 228, 209)", "rgb(214, 165, 77)"],
+      ["Vulpen Design", "rgb(1, 14, 47)", "rgb(250, 245, 235)", "rgb(246, 191, 12)"],
+    ]) {
+      await stage.getByRole("button", { name, exact: true }).click();
+      await expect(stage).toHaveCSS("background-color", background);
+      const slide = stage.locator("[data-current=true]");
+      await expect(slide.getByRole("heading", { name, exact: true })).toHaveCSS("color", ink);
+      await expect(slide.locator(".spot-action")).toHaveCSS("background-color", accent);
+    }
+    const panel = stage.locator(".fox-panel");
+    await expect(panel).toHaveCSS("background-color", "rgb(24, 24, 27)");
+    await expect(panel.locator(".metric-arc").first()).toHaveCSS("stroke", "rgb(91, 179, 196)");
+    await expect(panel.locator(".metric-arc").last()).toHaveCSS("stroke", "rgb(143, 199, 166)");
+    await expect(stage.getByRole("button", { name: "Pause motion" })).toBeHidden();
   });
 
   test("keeps the selected product aligned across breakpoints with reduced motion", async ({ page }) => {
@@ -216,6 +244,8 @@ test.describe("company pages", () => {
     await expect(form.getByLabel("Email")).toBeVisible();
     await expect(form.getByLabel("What's it about?")).toHaveValue("training");
     await expect(form.getByLabel("Message")).toBeVisible();
+    await form.getByLabel("Name").fill("Example");
+    await expect(form).toContainText("1 / 3 required");
     expect(await page.locator('a[href^="tel:"]').count()).toBe(0);
   });
 
@@ -279,11 +309,9 @@ test.describe("brand", () => {
       );
       await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Zweifel Tech LLC");
 
-      // The personal site is linked only from the footer and the "Who you'll work with" block
-      const outsideFooter = await page
-        .locator("a[href^='/brandon']")
-        .evaluateAll((els) => els.filter((e) => !e.closest("footer") && !e.closest("[data-founder]")).length);
-      expect(outsideFooter, r.path).toBe(0);
+      await expect(page.locator("a[href^='/brandon'], [data-founder]")).toHaveCount(0);
+      await expect(page.locator("body")).not.toContainText("Brandon Zweifel");
+      await expect(page.locator("main")).not.toContainText("R&D team growth");
     }
   });
 
