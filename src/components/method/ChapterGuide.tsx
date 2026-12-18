@@ -1,14 +1,16 @@
+import { useSearchParams } from "react-router-dom";
+import { approvalExamples } from "@/lib/approvalExamples";
 import StepMap, { type Step } from "@/components/StepMap";
 import { method } from "@/content/method/data";
 import type { MethodSlug } from "@/lib/method";
 import MaturityList from "./MaturityList";
 
 const proveActions = {
-  predict: "Hypothesis and success criteria",
-  run: "One bounded test",
-  observe: "Raw results and errors",
-  validate: "Evidence against the prediction",
-  evolve: "Refine, repeat or escalate",
+  predict: "Describe what the test should show",
+  run: "Run one test",
+  observe: "Record what happened, including errors",
+  validate: "Compare the result with the prediction",
+  evolve: "Decide whether to retry or ask for help",
 };
 
 const guides: Record<MethodSlug, { label: string; steps?: Step[] }> = {
@@ -40,7 +42,8 @@ const guides: Record<MethodSlug, { label: string; steps?: Step[] }> = {
   controls: {
     label: "Approval classes",
     steps: method.approvals.map(x => ({
-      name: x.name, marker: x.id, details: [["Example", x.examples[0]], ["Permission", x.authorization]],
+      name: approvalExamples[x.id].action, marker: x.id,
+      details: [["Permission", approvalExamples[x.id].reason], ["Other examples", x.examples.slice(-2).join(" · ")]],
     })),
   },
   measurement: {
@@ -53,10 +56,12 @@ const guides: Record<MethodSlug, { label: string; steps?: Step[] }> = {
 
 export default function ChapterGuide({ slug }: { slug: MethodSlug }) {
   const { label, steps } = guides[slug];
+  const [params] = useSearchParams();
+  const startAt = slug === "controls" ? Math.max(0, steps.findIndex(step => step.marker === params.get("action"))) : 0;
   return (
     <section>
       <h2 className="sr-only">{label}</h2>
-      {steps ? <StepMap label={label} steps={steps} /> : <MaturityList />}
+      {steps ? <StepMap key={startAt} label={label} steps={steps} startAt={startAt} /> : <MaturityList />}
     </section>
   );
 }

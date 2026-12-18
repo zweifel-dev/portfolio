@@ -1,5 +1,6 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { restorePreview } from "@/lib/preview";
 import PageMeta from "./PageMeta";
 
 const PageLoader = () => (
@@ -12,9 +13,20 @@ const PageLoader = () => (
 const PageOutlet = () => {
   const { pathname } = useLocation();
 
-  // Start each page at the top; the router keeps the old scroll position otherwise
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  const previous = useRef(pathname);
+  useLayoutEffect(() => {
+    if (previous.current !== pathname) {
+      previous.current = pathname;
+      window.scrollTo(0, 0);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.getElementById("main")?.animate(
+          [{ opacity: .7, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+          { duration: 260, easing: "ease-out" },
+        );
+      }
+    }
+    // The home carousel calls this when its drag and button handlers are attached.
+    if (pathname !== "/") restorePreview();
   }, [pathname]);
 
   return (

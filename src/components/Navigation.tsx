@@ -24,7 +24,7 @@ interface NavigationProps {
 }
 
 const CompanyMark = () => (
-  <img src={company.logo.mark.src96} srcSet={`${company.logo.mark.src96} 1x, ${company.logo.mark.src192} 2x`} alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+  <img src={company.logo.mark.src96} srcSet={`${company.logo.mark.src96} 1x, ${company.logo.mark.src192} 2x`} alt="" width={36} height={36} className="h-7 w-7 shrink-0 min-[360px]:h-9 min-[360px]:w-9" />
 );
 
 const Navigation = ({
@@ -42,18 +42,19 @@ const Navigation = ({
   }, [location.pathname]);
 
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
-  const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`));
+  const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`))
+    || (path === "/guides" && (pathname === "/method" || pathname.startsWith("/method/")));
 
   return (
     <header className="site-nav sticky top-0 z-50 border-b border-white/10 text-white">
-      <nav className="page-container flex h-[4.5rem] items-center justify-between" aria-label="Main">
-        <Link to={brand.to} className="flex min-h-11 items-center gap-3" aria-label={`${brand.name}, home`}>
+      <nav className="page-container flex h-16 md:h-[4.5rem] items-center justify-between" aria-label="Main">
+        <Link to={brand.to} className="flex min-h-11 items-center gap-2 min-[360px]:gap-3" aria-label={`${brand.name}, home`}>
           {brand.mark}
-          <span className="font-semibold tracking-tight lg:text-lg">{brand.name}</span>
+          <span className="text-[.82rem] font-semibold tracking-tight min-[360px]:text-base lg:text-lg">{brand.name}</span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 min-[900px]:flex">
           {items.map((item) => (
             <Link
               key={item.path}
@@ -75,11 +76,15 @@ const Navigation = ({
           </Button>
         </div>
 
-        {/* Mobile menu button */}
+        {brand.to === "/" && pathname === "/" && (
+          <a href="#guides" onClick={() => setIsOpen(false)} className="ml-auto inline-flex min-h-11 items-center gap-1 px-1 text-sm font-medium text-accent min-[900px]:hidden">
+            AI guides <span aria-hidden="true">↓</span>
+          </a>
+        )}
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="min-[900px]:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -91,7 +96,7 @@ const Navigation = ({
 
       {/* Mobile */}
       {isOpen && (
-        <div id="mobile-menu" className="panel-in border-t bg-background text-foreground md:hidden">
+        <div id="mobile-menu" className="panel-in border-t bg-background text-foreground min-[900px]:hidden">
           <div className="page-container flex flex-col py-3">
             {[...items, cta].map((item) => (
               <Link

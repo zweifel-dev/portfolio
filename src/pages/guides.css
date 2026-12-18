@@ -1,0 +1,72 @@
+.approval-example {
+  background: hsl(var(--navy));
+  color: white;
+  border-radius: 1.35rem;
+  padding: clamp(1rem, 3vw, 2.25rem);
+}
+.approval-example [role=group] { background: #233455; }
+.approval-example button { color: white; }
+.approval-example button[aria-pressed=true] { color: hsl(var(--navy)); }
+.approval-example button > .absolute { background: hsl(var(--accent)); }
+.approval-example button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.approval-flow { display: flex; align-items: center; justify-content: center; margin: 1.75rem auto; }
+.approval-flow span {
+  display: grid;
+  place-items: center;
+  width: clamp(3.8rem, 6vw, 5.25rem);
+  aspect-ratio: 1;
+  border: 1px solid #7887a7;
+  border-radius: 50%;
+}
+.approval-flow span:last-child { color: hsl(var(--accent)); border-color: currentColor; }
+.approval-flow svg { width: 46%; height: auto; }
+.approval-flow i { width: 38%; position: relative; height: 2px; background: #667595; }
+.approval-flow i::after { content: ""; position: absolute; inset: 0; transform-origin: left; background: hsl(var(--accent)); }
+.approval-example strong { font-size: clamp(1.25rem,2.3vw,1.9rem); font-weight: 550; letter-spacing: -.035em; }
+.approval-example p { color: #d5dded; margin-top: .4rem; min-height: 3lh; }
+.guide-filters { display: flex; flex-wrap: wrap; gap: .35rem; margin: 1.7rem 0; }
+.guide-filters button {
+  font-size: .9rem;
+  padding: 0 1.25rem;
+  font-weight: 550;
+  border-radius: 2rem;
+  min-height: 46px;
+  background: hsl(var(--muted));
+  transition: color .2s, background .2s;
+}
+.guide-filters button:hover { background: #fff3cd; }
+.guide-filters button[aria-pressed=true] { background: hsl(var(--navy)); color: white; }
+.guide-row { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) 15rem; gap: clamp(1rem,5vw,5rem); border-top: 1px solid hsl(var(--border)); }
+.guide-row:last-child { border-bottom: 1px solid hsl(var(--border)); }
+.guide-name, .guide-shortcut { display: flex; align-items: center; min-height: 46px; }
+.guide-name { padding: 1rem 0; gap: clamp(.8rem,2vw,2rem); }
+.guide-name span { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; background: #fff3cd; border-radius: 1rem; }
+.guide-name h2 { font-size: clamp(1.17rem,2vw,2rem); font-weight: 550; letter-spacing: -.035em; text-wrap: balance; }
+.guide-shortcut { gap: .6rem; font-size: .9rem; color: hsl(var(--muted-foreground)); }
+.guide-shortcut:hover { text-decoration: underline; text-underline-offset: .25rem; }
+@media (max-width: 767px) {
+  .guide-filters { margin: 1.1rem 0; gap: .25rem; }
+  .guide-filters button { padding: 0 .62rem; font-size: .8rem; }
+  .guide-row { grid-template-columns: minmax(0,1fr); gap: 0; padding: 1rem 0 .5rem; }
+  .guide-name { padding: 0; gap: .75rem; }
+  .guide-name span { width: 2.75rem; height: 2.75rem; }
+  .guide-shortcut { margin-left: 3.5rem; }
+  .approval-example p { font-size: .9rem; }
+}
+@media (max-width: 365px) {
+  .guide-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  #guides .display-heading { font-size: 2rem; }
+  #guides .arrow-link { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes draw-approval { from { transform: scaleX(0); } }
+  @keyframes approval-arrival { from { transform: scale(.88); } }
+  .approval-flow i::after { animation: draw-approval .45s ease-out; }
+  .approval-flow span:last-child { animation: approval-arrival .35s .35s ease-out backwards; }
+  .guide-name span, .guide-name > svg { transition: transform .32s, background .32s; }
+  .guide-name:is(:hover,:focus-visible) span { transform: rotate(-6deg); background: hsl(var(--accent)); }
+  .guide-name:is(:hover,:focus-visible) > svg { transform: translateX(5px); }
+}
+@media (scripting: none) {
+  .guide-filters, .approval-example [role=group] { display: none; }
+}

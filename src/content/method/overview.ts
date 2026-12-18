@@ -12,11 +12,11 @@ const page: MethodPage = {
   references: "method",
   sections: [
     {
-      heading: "What this method covers",
+      heading: "Where can AI help with software development?",
+      id: "what-this-method-covers",
       body: [
-        "The method connects approved requirements to specifications, plans, tasks, validated code, controlled releases and recorded production outcomes. Each step leaves evidence that the next step, a reviewer or an auditor can check.",
-        "It has five parts: standing organizational controls, architecture and repository context, a six-field stage contract, objective test evidence with protected branch and release controls, and production observations that feed the next round of work.",
-        "It is a reference design: what a well-run AI-enabled delivery organization puts in place. Most organizations will have some of these integrations, permissions and safeguards and still need to add others.",
+        "An agent can draft a specification, write code or investigate a failed test. Keep the original requirement and the test results with the change so a reviewer can check the work.",
+        "Before you give an agent more responsibility, decide what it can access, what it must produce and who approves the release. Check what happens in production before expanding its role.",
       ],
       callout: {
         label: "The stage contract",
@@ -24,7 +24,7 @@ const page: MethodPage = {
       },
     },
     {
-      heading: "What does each part of the method answer?",
+      heading: "Which guide covers my question?",
       id: "contents",
       table: {
         columns: ["Part", "The question it answers"],

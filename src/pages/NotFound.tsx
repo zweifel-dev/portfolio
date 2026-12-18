@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const links = [
-  { to: "/services", label: "Services" },
-  { to: "/method", label: "Method" },
-  { to: "/projects", label: "Projects" },
+  { to: "/projects", label: "Products" },
+  { to: "/guides", label: "AI guides" },
+  { to: "/services", label: "Consulting and training" },
   { to: "/contact", label: "Contact" },
 ];
 

@@ -19,12 +19,15 @@ const isTopic = (v: string | null): v is Topic => topics.some((t) => t.value ===
 
 const Contact = () => {
   const [params] = useSearchParams();
+  const [topic, setTopic] = useState<Topic>(() => {
+    const value = params.get("topic");
+    return isTopic(value) ? value : "engagement";
+  });
   const [completed, setCompleted] = useState(0);
   function updateProgress(event: FormEvent<HTMLFormElement>) {
     const required = Array.from(event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]"));
     setCompleted(required.filter(field => field.value.trim() && field.validity.valid).length);
   }
-  const initialTopic = params.get("topic");
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -62,16 +65,25 @@ const Contact = () => {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Get in touch"
+        title={topic === "training" ? "Plan a workshop" : topic === "support" ? "Product help" : "Get in touch"}
+        aside={
+          <svg aria-hidden="true" viewBox="0 0 380 160" className="mail-route" fill="none" stroke="currentColor">
+            <path d="M6 135C96 135 183 73 151 52C119 30 81 119 178 119Q233 119 285 68" strokeDasharray="5 7" strokeWidth="2" />
+            <g>
+              <path d="m250 39 111-29-46 105-15-50zM300 65l61-55" strokeWidth="2.5" strokeLinejoin="round" />
+              <path d="m300 65 15 50 46-105z" opacity=".15" fill="currentColor" />
+            </g>
+          </svg>
+        }
       />
 
-      <section className="page-section">
+      <section className="page-section-sm">
         <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
           {status.state === "sent" ? (
             <div className="ruled-card p-8" role="status">
               <CheckCircle2 className="h-8 w-8 text-primary" aria-hidden="true" />
-              <h2 className="mt-4">Thanks{status.name ? `, ${status.name}` : ""}. Your message is in.</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">The reply will come from {company.email}.</p>
+              <h2 className="mt-4">Thanks{status.name ? `, ${status.name}` : ""}. We got your message.</h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">We’ll reply from {company.email}.</p>
               <Button className="mt-6" variant="outline" onClick={() => setStatus({ state: "idle" })}>
                 Send another message
               </Button>
@@ -104,7 +116,7 @@ const Contact = () => {
               </label>
               <label className={labelClass}>
                 What's it about?
-                <select name="topic" defaultValue={isTopic(initialTopic) ? initialTopic : "engagement"} className={field}>
+                <select name="topic" value={topic} onChange={event => setTopic(event.target.value as Topic)} className={field}>
                   {topics.map((t) => (
                     <option key={t.value} value={t.value}>
                       {t.label}
@@ -121,7 +133,7 @@ const Contact = () => {
                   maxLength={limits.body}
                   rows={4}
                   className={field}
-                  placeholder="Goals, timeline, questions…"
+                  placeholder={topic === "training" ? "What would your team like to practice?" : topic === "support" ? "Which app are you using? What happened?" : "What are you working on?"}
                 />
               </label>
               {/* Honeypot: hidden from people and screen readers, filled in only by bots */}
@@ -144,10 +156,10 @@ const Contact = () => {
             </form>
           )}
 
-          <aside className="space-y-8">
+          <aside className="space-y-6 self-start rounded-2xl border bg-muted px-6 py-7">
             <div>
               <p className="eyebrow mb-3">Help &amp; privacy</p>
-              <Link to="/support" className="arrow-link mt-2">
+              <Link to="/support" className="arrow-link">
                 Product support <ArrowRight />
               </Link>
             </div>

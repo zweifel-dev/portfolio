@@ -18,7 +18,7 @@ interface CaseGuideProps {
 
 export const CaseGuide = ({ title, steps, facts }: CaseGuideProps) => (
   <section className="page-container grid gap-7 py-9 lg:grid-cols-[1fr_2.5fr] lg:gap-12 lg:py-12">
-    <div className="lg:col-start-2 lg:row-start-1">
+    <div className="min-w-0 lg:col-start-2 lg:row-start-1">
       <h2 className="mb-4 text-2xl">{title}</h2>
       <StepMap label={title} steps={steps} />
     </div>
