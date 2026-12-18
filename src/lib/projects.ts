@@ -47,12 +47,12 @@ export const projects: Project[] = [
     name: "Midnight Alibi",
     tagline: "Use the clues to work out who was in the room.",
     category: "Puzzle game and book",
-    platforms: ["iPhone", "iPad", "Android"],
+    platforms: ["Web", "iPhone", "iPad", "Android"],
     built: [
       "Each case is graded by the deductions it takes to solve it.",
       "Play in a browser, on iOS or on Android.",
       "Save progress with Game Center or Google Play Games.",
-      "The first puzzle book is also available in hardcover.",
+      "Look up a case from the book by number in the app.",
     ],
     primaryAction: { label: "Get the game", href: "/midnight-alibi/", external: false },
     support: {

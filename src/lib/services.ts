@@ -1,5 +1,5 @@
 import { Boxes, GraduationCap, Workflow, type LucideIcon } from "lucide-react";
-import type { MethodSlug } from "./guides";
+import { guideBySlug, type MethodSlug } from "./guides";
 
 export interface Service {
   slug: "software-architecture" | "ai-sdlc" | "ai-training";
@@ -104,3 +104,6 @@ export const services: Service[] = [
 ];
 
 export const serviceBySlug = (slug: Service["slug"]) => services.find((s) => s.slug === slug);
+
+export const featuredGuide = (service: Service) =>
+  guideBySlug(service.slug === "ai-sdlc" ? "measurement" : service.guides[0]);
