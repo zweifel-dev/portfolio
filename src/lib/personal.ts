@@ -75,11 +75,11 @@ export const companyWork: WorkItem[] = [
   {
     to: "/services/ai-training",
     icon: FlaskConical,
-    kicker: "Zweifel Tech training",
-    title: "AI Adoption Training",
-    summary: "Hands-on training for engineering teams, built on a local lab with working agents and framework comparisons.",
-    short: "Hands-on training for engineering teams, built on a local lab with working agents.",
-    tags: ["Training"],
+    kicker: "Zweifel Tech",
+    title: "AI Lab",
+    summary: "Interactive experiments in workflow reliability and the cost of AI-assisted delivery.",
+    short: "Explore how retries and human effort affect delivery cost.",
+    tags: ["AI SDLC"],
   },
 ];
 

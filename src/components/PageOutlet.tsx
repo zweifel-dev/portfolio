@@ -16,9 +16,11 @@ const PageOutlet = () => {
   const previous = useRef(pathname);
   useLayoutEffect(() => {
     if (previous.current !== pathname) {
+      const guideNavigation = [pathname, previous.current].every(p => /^\/(guides|method)(\/|$)/.test(p));
       previous.current = pathname;
-      window.scrollTo(0, 0);
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // The directory restores its own scroll position before the view transition.
+      if (!/^\/guides\/?$/.test(pathname)) window.scrollTo({ top: 0, behavior: "instant" });
+      if (!guideNavigation && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.getElementById("main")?.animate(
           [{ opacity: .7, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
           { duration: 260, easing: "ease-out" },

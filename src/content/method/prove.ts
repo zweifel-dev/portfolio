@@ -24,13 +24,13 @@ const page: MethodPage = {
       heading: "Why do agents need it?",
       id: "why",
       body: [
-        "Most agent loops today descend from ReAct: reason, act, observe, repeat. ReAct was simple and beat everything before it, but in production it fails in four recognizable ways. [1]",
-        "Over three years the field added tree search, self-reflection layers and planning frameworks on top of it. [2][3][4][6] Each added back one piece of the scientific method, but none put the whole loop back together.",
+        "ReAct alternates reasoning with actions and observations. Try the following checks when a run stalls or its answer looks wrong. [1]",
+        "Related approaches add reflection, search and planning. [2][3][4][6]",
       ],
       list: [
-        "Looping. An agent with no falsifiable prediction cannot tell that its approach has been disproven, so it repeats it. Diagnostic-task evaluations have documented repetition rates around 12%, and strong models abandoning their own stated plans in over half of cases. [7]",
+        "Looping. The agent repeats a diagnostic step without new evidence. Record which explanation the last result ruled out. [7]",
         "Premature commitment. The agent acts on its first line of reasoning, so whichever interpretation the model produces first wins, chosen by token probability rather than by evidence. [11]",
-        "Error propagation. A bad tool result goes straight into the next step. Agents near 97% accuracy in controlled settings drop sharply under rate limits, schema drift and unexpected nulls. [23]",
+        "Error propagation. A failed tool call can send later steps down the wrong path. Test the same task with delays, tool errors and equivalent wording. [23]",
         "Confabulation. The agent says it is checking one thing and does another, and nothing in the loop notices, because reasoning, action and reporting all happen in one undivided step. [17][22]",
       ],
     },
@@ -100,7 +100,7 @@ const page: MethodPage = {
       id: "audit",
       body: [
         "Every cycle records what the agent believed and why (Predict), which action it chose over the alternatives (Run), the raw result (Observe), whether the result matched (Validate) and how its understanding changed (Evolve).",
-        "That record is the stage's decision and execution record. A log of tool calls shows what happened. This record also shows why, which reviewers, security teams and auditors ask for. Regulation asks for it too: the EU AI Act, the NIST AI Risk Management Framework and ISO 42001 all ask for explainable high-risk AI. [17]",
+        "Save the prediction, observed result and decision together. The next reviewer can then tell why the team accepted the change or stopped the run. [17]",
       ],
     },
     {

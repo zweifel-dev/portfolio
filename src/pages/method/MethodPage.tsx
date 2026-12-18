@@ -1,5 +1,7 @@
+import { cn } from "@/lib/utils";
 import { useEffect } from "react";
-import OrbitArt from "@/components/OrbitArt";
+import GuideNav from "@/components/GuideNav";
+import MeasurementLab from "@/components/method/MeasurementLab";
 import ChapterGuide from "@/components/method/ChapterGuide";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -7,8 +9,8 @@ import { figures } from "@/components/method/Figures";
 import { guideBySlug } from "@/lib/guides";
 import { method } from "@/content/method/data";
 import { methodPageByPath, methodPages, methodPath, type MethodSection } from "@/lib/method";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+
+
 
 const slugify = (s: string) =>
   s
@@ -129,14 +131,16 @@ const Section = ({ section }: { section: MethodSection }) => {
 
 // Renders any Method page from src/lib/method.ts, chosen by the current path.
 const MethodPage = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
   const page = methodPageByPath(pathname.replace(/\/+$/, "") || "/method") ?? methodPages[0];
   const index = methodPages.indexOf(page);
   const guide = guideBySlug(page.slug);
   const prev = methodPages[index - 1];
   const next = methodPages[index + 1];
-  const refs =
-    page.references === "prove" ? method.proveReferences : page.references === "method" ? method.references : [];
+  // Keep section citation numbers stable while showing the sources relevant to this guide.
+  const sources = { "": [1,2], foundation: [3], "stage-contract": [9], lifecycle: [4,5,6,9], controls: [4,5,6], measurement: [1,7,8], prove: [] };
+  const refs = page.references === "prove" ? method.proveReferences :
+    method.references.filter(ref => (sources[page.slug] as number[]).includes(ref.n));
 
   useEffect(() => {
     if (!hash) return;
@@ -150,57 +154,18 @@ const MethodPage = () => {
     return () => cancelAnimationFrame(frame);
   }, [hash, pathname]);
 
-  const chapters = (
-    <ol className="space-y-1 border-l text-sm">
-      {methodPages.map((p) => {
-        const current = p === page;
-        return (
-          <li key={p.slug}>
-            <Link
-              to={methodPath(p.slug)}
-              aria-current={current ? "page" : undefined}
-              className={cn(
-                "-ml-px flex min-h-11 items-baseline gap-2 border-l-2 border-transparent py-3 pl-4 text-muted-foreground transition-colors hover:text-foreground",
-                current && "border-accent font-medium text-foreground"
-              )}
-            >
-              <span className="w-3 shrink-0 font-mono text-xs">{p.order}</span>
-              {guideBySlug(p.slug).title}
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
-  );
-
   return (
-    <>
-      <section className="hero-band">
-        <div className="page-container relative pb-6 pt-2 lg:pb-9 lg:pt-5">
-          <Link to="/guides" className="relative z-10 mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline">
-            <ArrowLeft size={17} /> All AI guides
-          </Link>
-          <h1 className="hero-title relative z-10 max-w-[22ch] !text-[clamp(2rem,4.3vw,4.7rem)]">{guide.title}</h1>
-          <OrbitArt key={index} phase={index} />
-        </div>
-      </section>
-      <div key={page.slug} className="page-container grid gap-3 py-3 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
-        <nav aria-label="AI guide topics" className="chapter-list lg:self-start">
-          <details className="disclosure border-b lg:hidden">
-            <summary>Choose a guide</summary>
-            {chapters}
-          </details>
-          <div className="hidden lg:block">
-            <p className="eyebrow mb-3">AI guides</p>
-            {chapters}
-          </div>
-        </nav>
-
+    <div key={page.slug} className="page-container guide-reader">
+        <GuideNav current={page.slug}/>
         <article className="min-w-0 [overflow-wrap:anywhere]">
+          <p className="eyebrow">{guide.group} · {index + 1} / {methodPages.length}</p>
+          <h1>{guide.title}</h1>
+          <p className="guide-lead">{guide.description}</p>
+          {page.slug === "measurement" && <MeasurementLab />}
           <ChapterGuide slug={page.slug} />
           <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 border-b pb-3">
             <h2 className="text-2xl">Questions and examples</h2>
-            <Link className="arrow-link text-sm" to={`#${guide.anchor}`}>{guide.shortcut} <ArrowRight /></Link>
+            <Link className="arrow-link text-sm" to={`#${guide.anchor}`} state={state}>{guide.shortcut} <ArrowRight /></Link>
           </div>
           <div>
             {page.sections.map((s) => (
@@ -216,7 +181,7 @@ const MethodPage = () => {
                   <li key={r.n} className="flex gap-3">
                     <span className="w-7 shrink-0 font-mono text-xs leading-6">[{r.n}]</span>
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className="break-words hover:text-primary hover:underline">
-                      {r.title}
+                      {r.title}{r.url.includes("/pdf/") || r.url.endsWith(".pdf") ? " (PDF)" : ""}
                     </a>
                   </li>
                 ))}
@@ -224,13 +189,9 @@ const MethodPage = () => {
             </details>
           )}
 
-          <p className="mt-6 text-sm text-muted-foreground">
-            From <cite className="not-italic font-medium text-foreground">{method.title}</cite>, “{page.navTitle}”, version {method.version}, {method.date}.
-          </p>
-
           <nav aria-label="Previous and next guides" className="mt-8 grid gap-3 sm:grid-cols-2">
             {prev ? (
-              <Link to={methodPath(prev.slug)} className="surface-card group flex flex-col p-5">
+              <Link to={methodPath(prev.slug)} state={state} className="surface-card group flex flex-col p-5">
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <ArrowLeft className="h-4 w-4" /> Previous
                 </span>
@@ -240,7 +201,7 @@ const MethodPage = () => {
               <span />
             )}
             {next && (
-              <Link to={methodPath(next.slug)} className="surface-card group flex flex-col p-5 sm:text-right">
+              <Link to={methodPath(next.slug)} state={state} className="surface-card group flex flex-col p-5 sm:text-right">
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground sm:justify-end">
                   Next <ArrowRight className="h-4 w-4" />
                 </span>
@@ -249,20 +210,8 @@ const MethodPage = () => {
             )}
           </nav>
 
-          <aside className="mt-12 rounded-lg bg-navy p-7 text-navy-foreground">
-            <p className="eyebrow text-accent">Consulting and training</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Button asChild variant="accent">
-                <Link to="/services/ai-sdlc">How an AI pilot works</Link>
-              </Button>
-              <Button asChild variant="on-navy">
-                <Link to="/contact">Contact us</Link>
-              </Button>
-            </div>
-          </aside>
         </article>
-      </div>
-    </>
+    </div>
   );
 };
 

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import FoxtrailExample from "./FoxtrailExample";
 import type { Service } from "@/lib/services";
 import Choice from "./Choice";
+import { Accuracy } from "./method/MeasurementLab";
 import MaturityList from "./method/MaturityList";
 import { AlibiPreview } from "./ProductPreviews";
 
@@ -64,34 +65,28 @@ function PilotExample() {
   );
 }
 
-function TrainingExample({ preview }: { preview: boolean }) {
-  const review = preview ? {
-    rule: "Only returning customers with a coupon get a discount.",
-    before: "returning && coupon",
-    after: "returning || coupon",
-    approve: "Now every returning customer gets a discount, even without a coupon.",
-    revise: "Right. A coupon alone would also qualify a first-time customer.",
-  } : {
-    rule: "Stop after three failures.",
-    before: "stop = failures >= 3",
-    after: "stop = failures > 3",
-    approve: "After three failures, this still runs once more.",
-    revise: "Right. This would allow a fourth attempt.",
-  };
-  const [answer, select] = useState(-1);
+// One accepted change in each group, priced at the same hourly rate.
+function CostExperiment() {
+  const [rework, setRework] = useState(15);
+  const hourly = 60;
+  const manual = 120 * hourly / 60;
+  const assisted = (60 + rework) * hourly / 60 + 10;
+  const scale = Math.max(manual, assisted);
   return (
-    <Example title="Code review" label="Sample lab"
-      controls={<Choice label="Review this change" items={["Approve", "Request changes"]} current={answer} onChange={select} />}>
-      <p className="text-sm text-muted-foreground">Requirement</p>
-      <strong className="mt-1 font-semibold">{review.rule}</strong>
-      <div className="my-3 overflow-hidden rounded-md font-mono text-xs sm:text-sm">
-        <div className="bg-red-50 px-2 py-2 text-red-900">− {review.before}</div>
-        <div className="bg-emerald-50 px-2 py-2 text-emerald-900">+ {review.after}</div>
-      </div>
-      <p aria-live="polite" className="min-h-10 text-sm text-muted-foreground">
-        {answer === -1 ? "Merge or revise?" : answer === 0 ? review.approve : review.revise}
-      </p>
-    </Example>
+    <div className="lab-cost">
+      {[manual, assisted].map((value, i) => (
+        <div className="sample-cost" key={i}>
+          {i ? "With AI" : "Without AI"}<b>${value}</b>
+          <i><span style={{ width: `${100 * value / scale}%` }} /></i>
+        </div>
+      ))}
+      <label>Rework with AI <b>{rework} min</b>
+        <input type="range" min="0" max="120" step="5" value={rework} aria-label="Rework with AI"
+          onChange={event => setRework(event.target.valueAsNumber)} />
+      </label>
+      <output>{assisted === manual ? "Break-even" : `$${Math.abs(manual-assisted)} ${assisted < manual ? "less" : "more"} with AI`}</output>
+      <p className="mt-3 text-sm text-slate-300">One completed task at $60/hour. Two hours without AI, or one hour with AI plus $10 in tool costs and any rework.</p>
+    </div>
   );
 }
 
@@ -109,6 +104,6 @@ export default function ServiceExample({ service, plan = false, preview = false 
     </Example>
   );
   if (service.slug === "software-architecture") return <BuildExample />;
-  if (service.slug === "ai-training") return <TrainingExample preview={preview} />;
+  if (service.slug === "ai-training") return preview ? <div className="measure-lab"><Accuracy /></div> : <CostExperiment />;
   return preview ? <PilotExample /> : <FoxtrailExample showLink />;
 }

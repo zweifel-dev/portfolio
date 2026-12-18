@@ -16,17 +16,19 @@ export interface Project {
   status: "active" | "retired";
 }
 
+export const suspects = ["Ada", "Basil", "Clara"];
+
 export const projects: Project[] = [
   {
     slug: "foxtrail",
     name: "Foxtrail",
     tagline: "Compare delivery time and cost with and without AI.",
-    category: "Engineering analytics",
+    category: "AI SDLC metrics",
     platforms: ["Self-hosted web app"],
     built: [
-      "Follow a ticket through review, release and any fixes that follow.",
       "Compare similar changes from the same team and product.",
       "See what retries and failed attempts cost.",
+      "Trace an outlier back to the work behind it.",
       "Give coding assistants access to code, team terms and decisions through MCP.",
     ],
     primaryAction: { label: "Open Foxtrail", href: "https://foxtrail.tech", external: true },
@@ -63,7 +65,7 @@ export const projects: Project[] = [
       deleteData: "/midnight-alibi/delete-account/",
       note: "Writing about your account? Include your Player ID from Settings, then About.",
     },
-    art: { image: "/midnight-alibi/assets/icon-512.png", alt: "Midnight Alibi game icon" },
+    art: { image: "/brand/midnight-icon.webp", alt: "Midnight Alibi game icon" },
     colors: "ma",
     status: "active",
   },
@@ -89,7 +91,7 @@ export const projects: Project[] = [
       note: "You can delete your account and its projects yourself in Account settings.",
     },
     art: {
-      image: "/brand/vulpen-design-640.webp",
+      image: "/brand/vulpen-icon.webp",
       alt: "The Vulpen Design logo, a fox head on navy",
     },
     colors: "vd",

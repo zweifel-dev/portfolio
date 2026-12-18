@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
-import { useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { company } from "@/lib/company";
 import { navItems as manifestNav } from "@/lib/routes";
@@ -33,13 +33,17 @@ const Navigation = ({
   brand = { to: "/", name: company.legalName, mark: <CompanyMark /> },
   exact = [],
 }: NavigationProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const isCompany = brand.to === "/";
   const location = useLocation();
 
-  // Close the mobile menu after navigating
+  useEffect(() => { dialog.current?.close(); }, [location.key]);
   useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
+    const wide = matchMedia("(min-width: 900px)");
+    const close = () => dialog.current?.close();
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
 
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
   const isActive = (path: string) => pathname === path || (!exact.includes(path) && pathname.startsWith(`${path}/`))
@@ -76,44 +80,27 @@ const Navigation = ({
           </Button>
         </div>
 
-        {brand.to === "/" && pathname === "/" && (
-          <a href="#guides" onClick={() => setIsOpen(false)} className="ml-auto inline-flex min-h-11 items-center gap-1 px-1 text-sm font-medium text-accent min-[900px]:hidden">
-            AI guides <span aria-hidden="true">↓</span>
-          </a>
-        )}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="min-[900px]:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        {isCompany && <span className="section-label min-[900px]:hidden" aria-hidden="true" />}
+        <Button variant="ghost" size="icon" className="min-[900px]:hidden" aria-label="Open menu"
+          aria-haspopup="dialog" aria-controls="mobile-menu" onClick={() => dialog.current?.showModal()}>
+          <Menu />
         </Button>
       </nav>
-
-      {/* Mobile */}
-      {isOpen && (
-        <div id="mobile-menu" className="panel-in border-t bg-background text-foreground min-[900px]:hidden">
-          <div className="page-container flex flex-col py-3">
-            {[...items, cta].map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                aria-current={isActive(item.path) ? "page" : undefined}
-                className={cn(
-                  "border-l-2 border-transparent px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:text-foreground",
-                  isActive(item.path) && "border-accent text-foreground"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
+      <dialog id="mobile-menu" ref={dialog} aria-label="Site menu"
+        onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+        <div>
+          <div className="menu-top">
+            {brand.mark}<strong>{brand.name}</strong>
+            <button type="button" aria-label="Close menu" onClick={() => dialog.current.close()}><X /></button>
           </div>
+          <nav aria-label="Mobile">
+            {[...items, cta, ...(isCompany ? manifestNav("footer") : [])].map(item => (
+              <Link key={item.path} to={item.path} aria-current={isActive(item.path) ? "page" : undefined}
+                onClick={() => dialog.current.close()}>{item.label}<span aria-hidden="true">↗</span></Link>
+            ))}
+          </nav>
         </div>
-      )}
+      </dialog>
     </header>
   );
 };

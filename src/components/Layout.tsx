@@ -1,81 +1,108 @@
-import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import Navigation from "./Navigation";
 import PageOutlet from "./PageOutlet";
 import { company, copyright } from "@/lib/company";
 import { navItems } from "@/lib/routes";
+import { guides, methodPath } from "@/lib/guides";
+import { activeProjects } from "@/lib/projects";
+import "./frame.css";
 
-const linkClass = "inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground md:min-h-0";
+// Observe a narrow strip below the sticky bar. No React updates on scroll.
+function useSectionColors(path: string) {
+  const frame = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const root = frame.current;
+    const header = root.querySelector("header");
+    const label = header.querySelector(".section-label");
+    const main = root.querySelector("main");
+    const footer = root.querySelector("footer");
+    let observer: IntersectionObserver;
+    const update = () => {
+      const edge = header.offsetHeight + 2;
+      // The diagonal service chapters overlap. Prefer the chapter that just entered.
+      // A short final section might never get as far as the header.
+      const sections = Array.from(main.querySelectorAll<HTMLElement>("[data-tone]"));
+      const atEnd = scrollY > 0 && footer.getBoundingClientRect().bottom <= innerHeight + 1;
+      const current = atEnd ? sections.at(-1) : sections.reverse().find(section => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top <= edge && bottom >= edge;
+      });
+      const tone = current?.dataset.tone || root.dataset.base;
+      if (tone !== header.dataset.tone) {
+        // Cross-fading light text and dark text loses contrast midway through the fade.
+        const light = (value: string) => value === "paper" || value === "read";
+        header.toggleAttribute("data-fade", !!header.dataset.tone && light(header.dataset.tone) === light(tone));
+        header.dataset.tone = tone;
+      }
+      label.textContent = current?.dataset.label || header.querySelector("a[aria-current]")?.textContent || "";
+    };
+    const watch = () => {
+      observer?.disconnect();
+      const top = header.offsetHeight + 2;
+      observer = new IntersectionObserver(update, {
+        rootMargin: `-${top}px 0px -${Math.max(0, innerHeight - top - 1)}px 0px`,
+      });
+      main.querySelectorAll("[data-tone]").forEach(section => observer.observe(section));
+      update();
+    };
+    const end = new IntersectionObserver(update, { threshold: 1 });
+    end.observe(footer);
+    // Lazy route boundaries and the selected product can replace the observed sections.
+    const changes = new MutationObserver(records => {
+      if (records.some(r => r.type === "attributes" || r.target === main ||
+        [...r.addedNodes, ...r.removedNodes].some(n => n instanceof Element && (n.matches("[data-tone]") || n.querySelector("[data-tone]"))))) watch();
+    });
+    changes.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-tone"] });
+    watch();
+    window.addEventListener("resize", watch);
+    return () => { changes.disconnect(); observer.disconnect(); end.disconnect(); window.removeEventListener("resize", watch); };
+  }, [path]);
+  return frame;
+}
 
-// The company site's frame: header, the current page and the company footer.
-const Layout = () => {
-  const siteLinks = [...navItems("primary"), { path: "/contact", label: "Contact" }];
-  const helpLinks = navItems("footer");
+function ending(path: string) {
+  const guide = guides.findIndex(g => methodPath(g.slug) === path);
+  if (guide >= 0 && guide < guides.length - 1) return;
+  if (guide >= 0) {
+    return ["Foxtrail", "Explore the sample report", "https://foxtrail.tech/sample-report"];
+  }
+  if (path === "/projects") return ["Product help", "Documentation & support", "/support"];
+  if (path === "/guides") return ["In practice", "Explore the AI Lab", "/services/ai-training"];
+  if (path === "/company") return ["Zweifel Tech", "Get in touch", "/contact"];
+  if (path === "/") return ["Company", "About Zweifel Tech", "/company"];
+  if (path === "/services") return ["Consulting", "Get in touch", "/contact?topic=engagement"];
+  if (path === "/services/ai-training") return ["AI Lab", "Suggest an experiment", "/contact?topic=training"];
+  if (path.startsWith("/services/")) return ["Consulting", "Talk through a project", "/contact?topic=engagement"];
+}
 
+export default function Layout() {
+  const path = useLocation().pathname.replace(/\/+$/, "") || "/";
+  const frame = useSectionColors(path);
+  const guide = path.startsWith("/method") || path === "/guides";
+  const base = guide ? "read" : path === "/services" ? "paper" : path === "/projects" ? activeProjects[0].colors : "navy";
+  const tail = path === "/projects" ? activeProjects.at(-1).colors : path === "/" || path === "/company" ? "navy" : path === "/services" ? "paper" : "read";
+  const next = ending(path);
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:shadow"
-      >
-        Skip to content
-      </a>
+    <div className="company-frame flex min-h-screen flex-col bg-background" data-base={base} ref={frame}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]">Skip to content</a>
       <Navigation />
-      <main id="main" className="flex-1">
-        <PageOutlet />
-      </main>
-      <footer className="border-t">
-        <div className="page-container grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div>
-            <div className="flex items-center gap-3">
-              <img src={company.logo.mark.src96} srcSet={`${company.logo.mark.src96} 1x, ${company.logo.mark.src192} 2x`} alt="" width={40} height={40} className="h-10 w-10" loading="lazy" />
-              <p className="font-semibold">{company.legalName}</p>
-            </div>
-            <address className="mt-4 text-sm not-italic text-muted-foreground">
-              {company.mailingAddress.slice(1).map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </address>
+      <main id="main" className="flex-1"><PageOutlet /></main>
+      <footer className="site-end" data-tone={tail}>
+        <div className="page-container">
+          {next && <Link to={next[2]} className="next-page">
+            <span><small>{next[0]}</small>{next[1]}</span><ArrowUpRight />
+          </Link>}
+          <div className="end-links">
+            <p><img src={company.logo.mark.src96} alt="" width="34" height="34" loading="lazy" />{copyright()}</p>
+            <nav aria-label="Footer">
+              {[...navItems("primary"), ...navItems("footer"), { path: "/contact", label: "Contact" }].map(l =>
+                <Link key={l.path} to={l.path}>{l.label}</Link>)}
+            </nav>
           </div>
-          <nav aria-label="Footer">
-            <p className="eyebrow mb-3">Company</p>
-            <ul className="text-sm md:space-y-2">
-              {siteLinks.map((link) => (
-                <li key={link.path}>
-                  <Link to={link.path} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div>
-            <p className="eyebrow mb-3">Help</p>
-            <ul className="text-sm md:space-y-2">
-              {helpLinks.map((link) => (
-                <li key={link.path}>
-                  <Link to={link.path} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a href={`mailto:${company.email}`} className={linkClass}>
-                  {company.email}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t">
-          <p className="page-container py-6 text-xs text-muted-foreground">
-            {copyright()}
-          </p>
         </div>
       </footer>
     </div>
   );
-};
-
-export default Layout;
+}

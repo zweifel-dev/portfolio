@@ -15,7 +15,7 @@ export default function ProductTrails() {
       {[2, 11, 21, 36, 51, 60].map((i, index) => (
         <path className="flow-pulse" key={i} d={paths[i]} pathLength="1000" stroke={i === 21 ? "var(--ft-ember)" : "currentColor"}
           strokeWidth="2" strokeLinecap="round" strokeDasharray="1 6 26 967"
-          style={{ animationDelay: `${-index * 1.3}s` }} />
+          style={{ animationDelay: `${-index * .32}s` }} />
       ))}
     </svg>
   );

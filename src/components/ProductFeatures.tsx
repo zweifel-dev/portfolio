@@ -1,3 +1,4 @@
+import "./product-features.css";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, FileCode2, History, SquareTerminal } from "lucide-react";
 import type { Project } from "@/lib/projects";
@@ -59,7 +60,7 @@ function PuzzleBook() {
         <a href="/midnight-alibi/#book">Find the book <ArrowRight size={16} /></a>
       </div>
       <a className="book-art" href="/midnight-alibi/#book" aria-label="See the print editions of Midnight Alibi">
-        <img src="/midnight-alibi/assets/book-cover.webp" alt="Midnight Alibi puzzle book" loading="lazy" width="480" height="722" />
+        <img loading="lazy" src="/midnight-alibi/assets/book-cover.webp" alt="Midnight Alibi puzzle book" width="480" height="722" />
       </a>
     </div>
   );
