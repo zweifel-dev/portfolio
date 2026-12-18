@@ -16,8 +16,8 @@ const changes = [
   { label: "Deploy", icon: Rocket, title: "The fix is live", detail: "Both tests passed. The release links back to the original ticket." },
 ];
 
-function ChangeTrace() {
-  const [step, setStep] = useState(0);
+function ChangeTrace({ initialStep }: { initialStep: number }) {
+  const [step, setStep] = useState(initialStep);
   const change = changes[step];
   const next = (step + 1) % changes.length;
   return (
@@ -43,7 +43,7 @@ function ChangeTrace() {
   );
 }
 
-export default function FoxtrailExample({ startWithTrace = false, showLink = false }: { startWithTrace?: boolean; showLink?: boolean }) {
+export default function FoxtrailExample({ startWithTrace = false, showLink = false, initialStep = 0 }: { startWithTrace?: boolean; showLink?: boolean; initialStep?: number }) {
   const [trace, setTrace] = useState(startWithTrace);
   const [index, select] = useState(0);
   const metric = metrics[index];
@@ -64,7 +64,7 @@ export default function FoxtrailExample({ startWithTrace = false, showLink = fal
         </button>
       </div>
       {showLink && <span className="text-xs text-slate-300">Sample data</span>}
-      {trace ? <ChangeTrace /> : (
+      {trace ? <ChangeTrace initialStep={initialStep} /> : (
         <>
           <div className="metric-body" aria-live="polite" aria-atomic="true">
             <div className="metric-heading" key={metric.name}>

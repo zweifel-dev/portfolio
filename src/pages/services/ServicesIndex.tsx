@@ -1,23 +1,35 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowDownRight } from "lucide-react";
 import ServicesExplorer from "@/components/ServicesExplorer";
+import { serviceBySlug } from "@/lib/services";
+import "./services.css";
+
+const offerings = [serviceBySlug("ai-sdlc"), serviceBySlug("software-architecture"), serviceBySlug("ai-training")];
 
 export default function ServicesIndex() {
+  const { search, key } = useLocation();
+  useEffect(() => {
+    const slug = new URLSearchParams(search).get("service");
+    if (!offerings.some(s => s.slug === slug)) return;
+    const chapter = document.getElementById(slug);
+    chapter?.focus({ preventScroll: true });
+    chapter?.scrollIntoView({ block: "start" });
+  }, [search, key]);
+
   return (
-    <>
-      <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-6 pt-9 lg:py-12">
-        <h1 className="display-heading">Consulting and training</h1>
-        <Link to="/contact" className="arrow-link">Contact us <ArrowRight /></Link>
-      </div>
-      <ServicesExplorer />
-      <aside className="bg-navy text-navy-foreground">
-        <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-8">
-          <h2 className="text-2xl">AI guides for software teams</h2>
-          <Link to="/guides" className="inline-flex min-h-11 items-center gap-2 font-medium text-accent">
-            Browse the guides <ArrowRight size={18} />
-          </Link>
-        </div>
-      </aside>
-    </>
+    <div className="practice">
+      <header className="practice-index page-container">
+        <h1>Consulting<br /><em>&amp;</em> training</h1>
+        <nav aria-label="Consulting and training">
+          {offerings.map((service,i) => (
+            <Link key={service.slug} to={`?service=${service.slug}#${service.slug}`} preventScrollReset>
+              <span>0{i+1}</span>{service.shortName} <ArrowDownRight />
+            </Link>
+          ))}
+        </nav>
+      </header>
+      {offerings.map((service,i) => <ServicesExplorer service={service} index={i} key={service.slug} />)}
+    </div>
   );
 }
