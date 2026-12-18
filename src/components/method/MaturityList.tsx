@@ -1,21 +1,36 @@
-// The five maturity levels as a compact list, one row per level (Home and the AI-enabled delivery service page).
-// Rows rather than five tiles side by side: in a half-width column the tiles were too narrow for "Deterministic".
+import { useState } from "react";
+import { motion } from "motion/react";
 import { method } from "@/content/method/data";
-import { cn } from "@/lib/utils";
 
-const MaturityList = ({ className }: { className?: string }) => (
-  <ol aria-label="Maturity levels" className={cn("divide-y rounded-lg border bg-card", className)}>
-    {method.maturity.map((l) => (
-      <li
-        key={l.id}
-        className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 px-4 py-3 sm:grid-cols-[2.5rem_9rem_minmax(0,1fr)]"
-      >
-        <span className="font-mono text-lg font-semibold text-primary">{l.id}</span>
-        <span className="font-semibold">{l.shortName}</span>
-        <span className="col-start-2 text-sm text-muted-foreground sm:col-start-auto">{l.operatingMode}</span>
-      </li>
-    ))}
-  </ol>
-);
-
-export default MaturityList;
+export default function MaturityList() {
+  const [index, select] = useState(2);
+  const level = method.maturity[index];
+  return (
+    <div className="maturity">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[.7rem] uppercase tracking-[.15em] text-accent">Agent autonomy</span>
+        <span className="font-mono text-xs text-slate-300">L0 — L4</span>
+      </div>
+      <div role="group" aria-label="Maturity levels" className="flex gap-2 sm:gap-3">
+        {method.maturity.map((l, i) => (
+          <button type="button" key={l.id} onClick={() => select(i)} aria-label={`${l.id} ${l.shortName}`} aria-pressed={i === index}>
+            <motion.span className="level-column" initial={false}
+              animate={{ scaleY: .18 + .17 * i + (i === index ? .12 : 0), backgroundColor: i <= index ? "hsl(42, 78%, 52%)" : "#40527b" }}
+              transition={{ type: "spring", stiffness: 190, damping: 20 }} />
+            <span>{l.id}</span>
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        <div key={level.id} className="panel-in mt-3">
+          <h3 className="text-2xl">{level.shortName}</h3>
+          <p className="mt-1 text-sm text-slate-300">{level.exitEvidenceShort}</p>
+        </div>
+      </div>
+      <details className="disclosure mt-4 border-t border-white/20 text-sm">
+        <summary className="!pb-0">{level.name}</summary>
+        <p className="mt-3 leading-relaxed text-slate-300">{level.typicalBehavior}</p>
+      </details>
+    </div>
+  );
+}

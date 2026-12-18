@@ -324,9 +324,47 @@ any leftover bg-gradient-* class renders as a solid color.
   }
 
   .group:hover .arrow-link svg,
-  .arrow-link:hover svg {
+  .arrow-link:hover svg,
+  .arrow-link:focus-visible svg {
     transform: translateX(3px);
   }
+
+  .disclosure > summary {
+    @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium;
+  }
+  .disclosure > summary::-webkit-details-marker { display: none; }
+  .disclosure > summary::after {
+    content: "";
+    @apply mr-1 h-2 w-2 shrink-0 rotate-45 border-b-2 border-r-2 border-current transition-transform;
+  }
+  .disclosure[open] > summary::after { transform: rotate(225deg); }
+}
+
+/* Keep every static render readable, including captures taken mid-transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes panel-in {
+    from { opacity: .55; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  .panel-in, .disclosure[open] > :not(summary) {
+    animation: panel-in 240ms cubic-bezier(.2,.75,.23,1);
+  }
+  a.surface-card {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+  a.surface-card:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* The prerendered product list is usable without the carousel script. */
+@media (scripting: none) {
+  .product-viewport > div {
+    display: grid;
+    gap: 1rem;
+  }
+  .product-viewport * { transform: none !important; }
 }
 
 /* Reduced motion support */
@@ -341,20 +379,23 @@ any leftover bg-gradient-* class renders as a solid color.
   }
 }
 
-/* Project colors. Each product keeps its own look inside the company site (FR-022). */
+/* Mirror the public app palettes. Keep app colors scoped to product elements. */
 @layer base {
   :root {
-    /* Foxtrail: graphite, white and the teal used for results on graphite */
-    --project-ft-bg: 240 6% 10%;
-    --project-ft-ink: 0 0% 98%;
-    --project-ft-accent: 190 47% 56%;
-    /* Midnight Alibi: noir with brass */
-    --project-ma-bg: 264 12% 8%;
-    --project-ma-ink: 42 42% 87%;
-    --project-ma-accent: 39 63% 57%;
-    /* Vulpen Design: from its own stylesheet (navy #010e2f, cream #faf5eb, gold #f6bf0c) */
-    --project-vd-bg: 223 96% 9%;
-    --project-vd-ink: 40 60% 95%;
-    --project-vd-accent: 46 93% 51%;
+    /* Foxtrail, web/shared/src/tokens/theme.css (dark) */
+    --project-ft-bg: #0e0e10;
+    --project-ft-ink: #fafafa;
+    --project-ft-accent: #5bb3c4;
+    --ft-graphite: #18181b;
+    --ft-ember: #f26b1d;
+    --ft-pine: #8fc7a6;
+    /* Midnight Alibi, public/midnight-alibi/assets/site.css */
+    --project-ma-bg: #141217;
+    --project-ma-ink: #ece4d1;
+    --project-ma-accent: #d6a54d;
+    /* Vulpen Design, src/ui/styles.css */
+    --project-vd-bg: #010e2f;
+    --project-vd-ink: #faf5eb;
+    --project-vd-accent: #f6bf0c;
   }
 }

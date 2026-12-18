@@ -24,8 +24,8 @@ const PersonalLayout = () => (
     </a>
     <div className="border-b bg-navy text-navy-foreground">
       <div className="page-container flex min-h-11 items-center justify-between text-sm">
-        <span className="text-navy-foreground/80">Personal site of the founder</span>
-        <Link to="/" className="flex min-h-11 items-center font-medium underline-offset-4 hover:underline">
+        <span className="text-navy-foreground/80">Founder portfolio</span>
+        <Link to="/" className="flex min-h-11 items-center whitespace-nowrap font-medium underline-offset-4 hover:underline">
           {company.legalName} →
         </Link>
       </div>

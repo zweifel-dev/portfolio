@@ -1,171 +1,114 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PageHero from "@/components/PageHero";
 import Portrait from "@/components/Portrait";
-import SectionHeading from "@/components/SectionHeading";
-import ScrollReveal, { StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
-import { personal } from "@/lib/personal";
+import { personal, caseStudies } from "@/lib/personal";
 import { competencies, experience } from "@/lib/resume";
 
-const facts = [
-  { label: "Email", value: personal.email, href: `mailto:${personal.email}` },
-  { label: "LinkedIn", value: personal.linkedinLabel, href: personal.linkedin, external: true },
+const highlights = [
+  { label: "R&D team growth", value: "15 → 65+", to: caseStudies[1].to },
+  { label: "AI agents in production", value: "7", to: caseStudies[0].to },
+  { label: "A shared data platform", value: "DELTA Plus", to: caseStudies[2].to },
 ];
 
-const About = () => {
+export default function About() {
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title="From Army intelligence to engineering leadership."
-        lead="Twenty years of the same job at different scales: take messy information, find what matters, and help people act on it."
-      />
-
-      {/* Intro */}
-      <section className="page-section">
-        <div className="page-container grid gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
-          <ScrollReveal>
-            <Portrait className="mx-0" />
-          </ScrollReveal>
-          <ScrollReveal delay={0.05}>
-            <div className="max-w-measure space-y-5 text-lg leading-relaxed text-muted-foreground">
-              <p>
-                I started as an intelligence analyst in the U.S. Army, moved into software engineering, and then spent a
-                decade with Practice Velocity and Experity, a healthcare SaaS company, leading software development and later
-                data, analytics and AI.
-              </p>
-              <p>
-                Today I'm <span className="font-medium text-foreground">{personal.title} at HHAeXchange</span>. I also founded{" "}
-                <Link to="/" className="font-medium text-foreground underline-offset-4 hover:underline">
-                  Zweifel Tech LLC
-                </Link>
-                , which designs and scales software and helps teams adopt AI. We publish Foxtrail, a tool for comparing
-                software delivery with and without AI. I also built Midnight Alibi, Vulpen Design and the lab behind
-                the company's training.
-              </p>
-              <dl className="grid gap-x-8 gap-y-5 border-t pt-6 text-base sm:grid-cols-2">
-                {facts.map((f) => (
-                  <div key={f.label}>
-                    <dt className="eyebrow">{f.label}</dt>
-                    <dd className="mt-1 font-medium text-foreground">
-                      {f.href ? (
-                        <a
-                          href={f.href}
-                          target={f.external ? "_blank" : undefined}
-                          rel={f.external ? "noopener noreferrer" : undefined}
-                          className="hover:text-primary hover:underline"
-                        >
-                          {f.value}
-                        </a>
-                      ) : (
-                        f.value
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+      <section className="hero-band portrait-hero">
+        <div className="page-container grid items-center gap-7 py-9 sm:grid-cols-[1fr_auto] sm:py-14">
+          <div>
+            <p className="eyebrow mb-4">Engineering leadership</p>
+            <h1 className="hero-title">{personal.name}</h1>
+            <p className="hero-lead mt-4">{personal.title} at HHAeXchange</p>
+            <p className="mt-1 text-navy-muted">U.S. Army intelligence veteran · Founder of <Link className="underline underline-offset-4 hover:text-white" to="/">Zweifel Tech LLC</Link></p>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <Button asChild variant="accent"><Link to="/brandon/work">Explore my work <ArrowRight /></Link></Button>
+              <a className="inline-flex min-h-11 items-center gap-1 text-sm font-medium hover:underline" href={personal.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <ArrowUpRight size={16} />
+              </a>
             </div>
-          </ScrollReveal>
+          </div>
+          <Portrait eager className="mx-0 w-24 max-sm:row-start-1 sm:mr-3 sm:w-40 lg:w-60" />
         </div>
       </section>
-
-      {/* Experience */}
-      <section className="page-section border-t bg-muted">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading eyebrow="Experience" title="Where I've worked" />
-          </ScrollReveal>
-          <ol>
-            {experience.map((job) => (
-              <li key={`${job.org}-${job.role}`}>
-                <ScrollReveal>
-                  <article className="grid gap-3 border-t py-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
-                    <div>
-                      <p className="font-mono text-sm text-muted-foreground">{job.period}</p>
-                      <p className="mt-1 font-semibold text-foreground">{job.org}</p>
-                    </div>
-                    <div className="max-w-measure">
-                      <h3>{job.role}</h3>
-                      {job.summary && <p className="mt-2 leading-relaxed text-muted-foreground">{job.summary}</p>}
-                      {job.points.length > 0 && (
-                        <ul className="mt-4 space-y-2.5">
-                          {job.points.map((point) => (
-                            <li key={point} className="flex gap-3 leading-relaxed text-muted-foreground">
-                              <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </article>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
+      <nav aria-label="Selected case studies" className="border-b">
+        <div className="page-container grid divide-y py-3 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-8">
+          {highlights.map(h => (
+            <Link key={h.to} to={h.to} className="evidence-link group flex items-center justify-between gap-2 py-3 sm:px-5 sm:first:pl-0 sm:last:pr-0 lg:px-10">
+              <div>
+                <span className="stat-value block max-sm:text-xl">{h.value}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{h.label}</span>
+              </div>
+              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+            </Link>
+          ))}
         </div>
-      </section>
+      </nav>
 
-      {/* Competencies */}
-      <section className="page-section">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading eyebrow="Skills" title="What I bring" />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 lg:grid-cols-3">
-            {competencies.map((group) => (
-              <StaggerItem key={group.title} className="h-full">
-                <div className="surface-card h-full p-7">
-                  <h3>{group.title}</h3>
-                  <ul className="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+      <section className="page-container page-section grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-14">
+        <div>
+          <p className="eyebrow mb-3">Experience</p>
+          <h2>Career timeline</h2>
+          <Link className="arrow-link mt-2" to="/brandon/reflections">Leadership reflections <ArrowRight /></Link>
+        </div>
+        <ol className="career-track ml-2 border-l">
+          {experience.map(job => (
+            <li key={job.period + job.role} className="relative pl-6 sm:pl-9">
+              <details className="disclosure group border-b">
+                <summary>
+                  <span className="absolute -left-[7px] top-5 h-[13px] w-[13px] rounded-full border-2 border-accent bg-card transition-colors group-open:bg-accent" />
+                  <span>
+                    <span className="block font-mono text-xs text-accent-ink">{job.period}</span>
+                    <span className="mt-2 block text-lg font-semibold leading-tight">{job.role}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{job.org}</span>
+                  </span>
+                </summary>
+                <div className="max-w-measure space-y-3 pb-6 leading-relaxed text-muted-foreground">
+                  {job.summary && <p>{job.summary}</p>}
+                  {job.points.length > 0 && (
+                    <ul className="list-disc space-y-2 pl-4 marker:text-accent-ink">
+                      {job.points.map(point => <li key={point}>{point}</li>)}
+                    </ul>
+                  )}
+                  {job.org === "Zweifel Tech LLC" && <Link className="arrow-link" to="/projects">Explore the products <ArrowRight /></Link>}
                 </div>
-              </StaggerItem>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-y bg-muted">
+        <div className="page-container page-section grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
+          <h2>Skills &amp; education</h2>
+          <div>
+            {competencies.map(group => (
+              <details key={group.title} className="disclosure border-b">
+                <summary><h3 className="text-xl">{group.title}</h3></summary>
+                <ul className="space-y-2 pb-5 text-muted-foreground">
+                  {group.items.map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </details>
             ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="page-section border-t">
-        <div className="page-container">
-          <ScrollReveal>
-            <SectionHeading eyebrow="Education" title="Study" />
-          </ScrollReveal>
-          <StaggerContainer className="grid gap-6 md:grid-cols-2">
-            <StaggerItem className="h-full">
-              <div className="ruled-card h-full p-7">
+            <div className="mt-7 grid gap-6 sm:grid-cols-2">
+              <div>
                 <h3>MBA</h3>
-                <p className="mt-1 font-medium text-primary">Milwaukee School of Engineering</p>
-                <p className="mt-3 text-muted-foreground">
-                  Advanced Business Strategy Using AI and Analytics. Delta Mu Delta International Honor Society.
-                </p>
+                <p className="mt-2 font-medium">Milwaukee School of Engineering</p>
+                <p className="mt-2 text-sm text-muted-foreground">Advanced Business Strategy Using AI and Analytics. Delta Mu Delta International Honor Society.</p>
               </div>
-            </StaggerItem>
-            <StaggerItem className="h-full">
-              <div className="ruled-card h-full p-7">
+              <div>
                 <h3>B.S., Computer Science</h3>
-                <p className="mt-1 font-medium text-primary">University of Illinois Springfield</p>
-                <p className="mt-3 text-muted-foreground">Software engineering, architecture and security.</p>
+                <p className="mt-2 font-medium">University of Illinois Springfield</p>
+                <p className="mt-2 text-sm text-muted-foreground">Software engineering, architecture and security.</p>
               </div>
-            </StaggerItem>
-          </StaggerContainer>
-
-          <ScrollReveal>
-            <div className="mt-16 flex flex-col items-start gap-4 border-t pt-10 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-lg text-muted-foreground">Want to compare notes on engineering leadership or agentic AI?</p>
-              <Button asChild size="lg">
-                <Link to="/brandon/contact">Get in touch</Link>
-              </Button>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
+      <div className="page-container flex flex-wrap items-center justify-between gap-4 py-10">
+        <a href={`mailto:${personal.email}`} className="arrow-link">{personal.email}</a>
+        <Button asChild><Link to="/brandon/contact">Get in touch <ArrowRight /></Link></Button>
+      </div>
     </>
   );
-};
-
-export default About;
+}
