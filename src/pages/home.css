@@ -2,9 +2,9 @@
 .home .showcase { overflow: clip; }
 .showcase-art, .showcase-landscape { position: absolute; inset: 0; pointer-events: none; }
 .showcase-art { mask-image: linear-gradient(black 70%, transparent); }
-[data-product=ma] .showcase-landscape { background: linear-gradient(90deg,var(--field),#1412176b),url("/midnight-alibi/assets/manor-night.webp") center 46%/cover; }
+[data-product=ma] .showcase-landscape { background: linear-gradient(90deg,var(--field),#1412176b),url("/brand/manor.webp") center 46%/cover; }
 [data-product=vd] .showcase-landscape {
-  background: url("/brand/vulpen-plan.jpg") 40% 53%/155% auto;
+  background: url("/brand/plan.webp") 40% 53%/155% auto;
   transform: scale(1.3) rotate(-12deg); filter: invert(1); mix-blend-mode: screen; opacity: .2;
 }
 .report-underlay { display: none; }
@@ -20,7 +20,7 @@
   .home .product-scene { position: relative; }
   .home .product-scene > .fox-panel { position: relative; width: 84%; margin-top: 23%; margin-bottom: -8%; box-shadow: 0 2.8rem 5rem #0009; }
   .report-underlay {
-    display: block; position: absolute; width: 88%; max-width: none; top: 0; left: 7%;
+    display: block; background: url("/brand/dashboard.webp") center/cover; aspect-ratio: 1.57; position: absolute; width: 88%; max-width: none; top: 0; left: 7%;
     border-radius: 1.25rem; transform: perspective(1200px) rotateY(-15deg) rotateZ(-5deg);
     box-shadow: 0 16px 70px #02060688;
   }
@@ -63,12 +63,12 @@
 .studio h2, .home-guides h3, .home-services h2 { font-size: clamp(3.5rem,6.35vw,7.25rem); letter-spacing: -.065em; line-height: .98; font-weight: 555; }
 .home em { font-family: Georgia,serif; font-weight: 400; letter-spacing: -.06em; color: #8e6106; }
 .studio h2 em { display: block; }
-.studio-book { grid-row: 1/3; grid-column: 2; }
+.placement-0 { grid-row: 1/3; grid-column: 2; }
 .studio-art { overflow: hidden; display: grid; place-items: center; position: relative; isolation: isolate; }
-.studio-art::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+.studio-manor { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1 }
 .studio-book .studio-art { aspect-ratio: .95; background: var(--field); }
-.studio-book .studio-art::before { background: url("/midnight-alibi/assets/manor-night.webp") center/cover; transition: scale .7s; }
-.studio-book img { width: 39%; rotate: -10deg; box-shadow: -3px 2px #eee0be,-6px 5px #624a31,0 28px 38px #000c; transition: rotate .6s, scale .65s; }
+.studio-book .studio-manor { transition: scale .7s; }
+.studio-book img:last-child { width: 39%; rotate: -10deg; box-shadow: -3px 2px #eee0be,-6px 5px #624a31,0 28px 38px #000c; transition: rotate .6s, scale .65s; }
 .studio-room .studio-art { aspect-ratio: 1.24; background: var(--field); }
 .studio-room img { position: absolute; max-width: none; width: 178%; transform: translate(3%,-5%); }
 .studio-room img + img { transform: translate(12%,-6%); clip-path: polygon(0 0,54% 0,33% 100%,0 100%); transition: clip-path .8s cubic-bezier(.2,.85,.2,1); }
@@ -92,7 +92,7 @@
 .guide-shelf svg:last-child { position: absolute; top: 1.3rem; right: 1.3rem; }
 .guide-shelf .arrow-link { grid-column: 1/-1; justify-self: end; margin-top: .9rem; }
 .home-services {
-  background: radial-gradient(ellipse at 0 80%, #203e6a,transparent 65%),hsl(var(--navy)); position: relative;
+  background: radial-gradient(ellipse at 0 80%, color-mix(in srgb,var(--spot) 20%,var(--field)),transparent 65%),var(--field); position: relative;
   color: white; padding-block: clamp(4rem,9vw,11rem); overflow: clip; isolation: isolate;
 }
 .home-services::before {
@@ -100,12 +100,12 @@
   background: repeating-radial-gradient(ellipse at center,#90adc536 1px,transparent 2px 25px); rotate: -33deg;
 }
 .home-services .page-container { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 7%; }
-.home-services em { color: hsl(var(--accent)); }
+.home-services em { color: var(--spot); }
 .home-services a { display: flex; align-items: center; gap: 1rem; min-height: 46px; }
-.home-services h2 + a { color: hsl(var(--accent)); margin-top: 1.5rem; width: fit-content; }
+.home-services h2 + a { color: var(--spot); margin-top: 1.5rem; width: fit-content; }
 .home-services nav a { padding-block: 1.25rem; font-size: clamp(1.15rem,1.85vw,2rem); line-height: 1.1; letter-spacing: -.035em; border-top: 1px solid #fff4; }
 .home-services nav a:last-child { border-bottom: 1px solid #fff4; }
-.home-services nav svg:last-child { margin-left: auto; color: hsl(var(--accent)); }
+.home-services nav svg:last-child { margin-left: auto; color: var(--spot); }
 .home-services .service-art { width: 4rem; }
 .home-services .art-terminal { color: hsl(var(--navy)); }
 @media (prefers-reduced-motion: no-preference) {
@@ -114,17 +114,17 @@
   .guide-shelf a:is(:hover,:focus-visible) g { translate: -13px 9px; }
   .showcase-art { animation: scene-in .65s; }
   .studio a:is(:hover,:focus-visible) img:first-child { scale: 1.065; }
-  .studio-book:is(:hover,:focus-visible) img { rotate: 3deg; }
-  .studio-book:is(:hover,:focus-visible) .studio-art::before { scale: 1.12; }
+  .studio-book:is(:hover,:focus-visible) img:last-child { rotate: 3deg; }
+  .studio-book:is(:hover,:focus-visible) .studio-manor { scale: 1.12; }
   .studio-room:is(:hover,:focus-visible) img + img { clip-path: polygon(0 0,31% 0,15% 100%,0 100%); }
   .home-services a:hover svg:last-child, .home-guides a:hover svg, .studio a:hover svg { transform: translate(4px,-3px); }
   @supports (animation-timeline: view()) {
     @keyframes report-rise { from { translate: 0 0; } to { translate: 2% -7%; } }
     @keyframes studio-shift { from { translate: 0 4rem; } to { translate: 0 -2rem; } }
     @keyframes film-in { from { transform: scale(1.075); } to { transform: scale(1); } }
-    .report-underlay, .studio-book, .studio-book .studio-art::before { animation: report-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 95%; }
+    .report-underlay, .studio-book, .studio-book .studio-manor { animation: report-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 95%; }
     .studio-book { animation-name: studio-shift; animation-range: entry 0% cover 80%; }
-    .studio-book .studio-art::before { animation-name: film-in; animation-range: entry 0% cover 60%; }
+    .studio-book .studio-manor { animation-name: film-in; animation-range: entry 0% cover 60%; }
   }
 }
 @media (max-width: 850px) {
@@ -143,4 +143,59 @@
   .run-results button { cursor: default; }
   .run-figure circle { opacity: 1; }
   .run-figure div { display: none; }
+}
+.studio-signature {position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:3%;padding-block:clamp(2.6rem,6vw,7rem);min-height:min(65svh,55vw)}
+.studio-signature h1 {font-size:clamp(5rem,12vw,14rem);letter-spacing:-.085em;line-height:.8;font-weight:580}
+.studio-signature em {display:block;color:var(--spot);font-size:1.08em;line-height:.88}
+.studio-signature p {font-size:clamp(1.15rem,2.25vw,2.4rem);margin-top:1.7rem;letter-spacing:-.045em}
+.studio-signature a:hover {text-decoration:underline;text-underline-offset:.17em}
+.studio-emblem {position:relative;isolation:isolate;width:94%;margin:auto}
+.studio-emblem img{width:100%;height:auto;filter:drop-shadow(0 20px 30px #0004)}
+.studio-emblem::before,.studio-emblem::after {position:absolute;content:"";inset:15% -26%;border:1px solid var(--spot);border-radius:50%;rotate:-32deg;opacity:.6;z-index:-1}
+.studio-emblem::after{rotate:30deg;border-style:dashed;opacity:.45}
+.showcase-art {mask-image:linear-gradient(black,black 54%,transparent)}
+.home .product-controls {border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff26;padding-block:1.15rem}
+.home .product-stage{min-height:0}
+.product-chapter {background:var(--field);color:var(--type);padding-block:clamp(3rem,8vw,9rem) clamp(6rem,11vw,12rem);margin-bottom:-4vw}
+.product-chapter[data-product=ma] {background:linear-gradient(95deg,var(--field),#14121733),url("/brand/manor.webp") center/cover}
+.product-chapter .gallery-feature h3 {font-size:clamp(3rem,6vw,7rem);line-height:1}
+.studio-report .studio-art{aspect-ratio:1.1;background:radial-gradient(ellipse,#18424b,#0e0e10)}
+.studio-report img{width:85%;rotate:-6deg}
+.row-percent {margin-left:auto;font:500 clamp(.9rem,1.3vw,1.35rem) "JetBrains Mono Variable",monospace;letter-spacing:-.04em}
+.run-results button{width:100%}
+.run-results button:is(:hover,[aria-pressed=true])::after{display:none}
+.run-results li:has([aria-pressed=true]){border-color:var(--spot)}
+.run-results button[aria-pressed=true] .row-percent{text-decoration:underline;text-underline-offset:.25em}
+.home[data-lead=ma] {--paper:#fbf5e8}
+.home[data-lead=vd] {--paper:#eff5ff}
+@media(prefers-reduced-motion:no-preference){
+  .studio-emblem img {animation:scene-in .75s ease-out}
+  @supports(animation-timeline:view()){
+    @keyframes emblem-exit {to{translate:0 12%;rotate:9deg}}
+    .studio-emblem {animation:emblem-exit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    @keyframes room-wipe {from{clip-path:polygon(0 0,90% 0,90% 100%,0 100%)}}
+    @media(hover:none){ .studio-room img+img {animation:room-wipe linear both;animation-timeline:view();animation-range:entry 10% entry 95%} }
+  }
+}
+@media(max-width:850px){
+ .studio-signature {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:0;padding-block:2.4rem}
+ .studio-signature h1{font-size:clamp(3rem,15.5vw,7rem)}
+ .studio-signature p{font-size:clamp(.9rem,3.6vw,1.25rem);margin-top:1.15rem;text-wrap:balance;letter-spacing:-.04em}
+ .home .product-controls {padding-block:.6rem}
+ .home .product-picker {width:100%;justify-content:space-between}
+ .studio-emblem{margin-top:0}
+ .run-figure{width:min(100%,27svh);min-width:145px}
+ .run-figure span{font-size:max(13px,3.6cqw)}
+ .report-layout {gap:1rem}
+ .run-results li {padding-block:.6rem}
+ .run-results button {font-size:clamp(1.12rem,5.1vw,1.45rem)}
+ .run-results p {font-size:.86rem}
+ .run-results {margin:0}
+ .home-services{padding-block:2.2rem}
+ .home-services .service-art{width:2.65rem}
+ .home-services nav a{padding-block:1rem}
+}
+@media (max-width:360px) {
+ .home .showcase .page-container {min-width:0;width:100%}
+ .home .product-picker button{min-width:0;font-size:.69rem}
 }

@@ -24,12 +24,12 @@ export function ProductActions({ project, gallery = false }: { project: Project;
   );
 }
 
-export function ProductDemo({ project, gallery = false, initialStep }: { project: Project; gallery?: boolean; initialStep?: number }) {
-  if (project.slug === "foxtrail") return <FoxtrailExample startWithTrace={gallery} initialStep={initialStep} />;
+export function ProductDemo({ project }: { project: Project }) {
+  if (project.slug === "foxtrail") return <FoxtrailExample />;
   return project.slug === "midnight-alibi" ? <AlibiPreview /> : <RoomPreview />;
 }
 
-export default function ProjectTile({ project }: { project: Project }) {
+export default function ProjectTile({ project, active }: { project: Project; active: boolean }) {
   return (
     <article className="product-stage" data-product={project.colors}>
       <div className="product-copy">
@@ -42,9 +42,8 @@ export default function ProjectTile({ project }: { project: Project }) {
         <ProductActions project={project} />
       </div>
       <div className="product-scene">
-        {project.slug === "foxtrail" && <img className="report-underlay" src="/brand/foxtrail-dashboard.webp"
-          width={2560} height={1632} alt="" />}
-        <ProductDemo project={project} />
+        {project.slug === "foxtrail" && <div className="report-underlay" aria-hidden="true" />}
+        {active && <ProductDemo project={project} />}
       </div>
     </article>
   );

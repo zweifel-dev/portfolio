@@ -3,11 +3,11 @@ import { motion } from "motion/react";
 import { method } from "@/content/method/data";
 
 const examples = {
-  L0: "People write, test and release each change.",
-  L1: "Scripts run the same checks on every change.",
-  L2: "An agent drafts code and a person reviews it.",
-  L3: "Agents run approved tasks and flag exceptions for review.",
-  L4: "Agents spot problems after release and suggest fixes.",
+  L0: "People write, check and release the receipt fix.",
+  L1: "A developer writes the fix. CI checks the receipt count.",
+  L2: "An agent drafts the fix. A developer checks the tests and approves it.",
+  L3: "An agent fixes and tests checkout within agreed limits. A person approves release.",
+  L4: "An agent flags missing receipts after release and proposes a fix. The team owns the rollout rules.",
 };
 
 export default function MaturityList() {

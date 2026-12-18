@@ -26,9 +26,9 @@
 }
 .company-backdrop svg { width: 100%; height: 100%; opacity: .45; }
 .company-backdrop circle { fill: #142749; }
-.company-backdrop[data-topic=midnight-alibi] { background: url("/midnight-alibi/assets/manor-night.webp") center 45% / cover; opacity: .83; }
+.company-backdrop[data-topic=midnight-alibi] { background: url("/brand/manor.webp") center 45% / cover; opacity: .83; }
 .company-backdrop[data-topic=vulpen-design] {
-  background: url("/brand/vulpen-plan.jpg") 40% 65% / 160% auto;
+  background: url("/brand/plan.webp") 40% 65% / 160% auto;
   filter: invert(1); mix-blend-mode: screen; rotate: 6deg; opacity: .42; inset: -17%;
 }
 .company-layout {
@@ -53,7 +53,7 @@
 .dial-center .company-mark { width: 28cqw; margin-bottom: 3cqw; translate: calc(var(--dx,0)*.65rem) calc(var(--dy,0)*.5rem); }
 .dial-center h1 { font-size: 6cqw; letter-spacing: -.055em; }
 .dial-center p { font-size: max(10px,2.6cqw); color: #d4e6fb; }
-.company-dial button {
+.company-dial > button {
   position: absolute;
   translate: -50% -5cqw;
   display: grid;
@@ -66,7 +66,7 @@
   gap: 1.6cqw;
   padding-inline: 1.2cqw;
 }
-.company-dial button span {
+.company-dial > button span {
   display: grid;
   place-items: center;
   width: 10cqw;
@@ -78,12 +78,12 @@
   box-shadow: 0 6px 14px #0b142f88;
   transition: transform .44s, box-shadow .44s;
 }
-.company-dial button img, .company-dial button svg { width: 60%; border-radius: 28%; height: auto; }
-.company-dial button[data-product=vd] span { overflow: hidden; position: relative; }
-.company-dial button[data-product=vd] img { height: 119%; width: 119%; max-width: none; position: absolute; object-fit: cover; }
-.company-dial button[data-product=ma] img { width: 92%; border-radius: 50%; }
-.company-dial button[aria-pressed=true] { color: var(--gold); }
-.company-dial button:is(:hover,:focus-visible,[aria-pressed=true]) span {
+.company-dial > button img, .company-dial > button svg { width: 60%; border-radius: 28%; height: auto; }
+.company-dial > button[data-product=vd] span { overflow: hidden; position: relative; }
+.company-dial > button[data-product=vd] img { height: 119%; width: 119%; max-width: none; position: absolute; object-fit: cover; }
+.company-dial > button[data-product=ma] img { width: 92%; border-radius: 50%; }
+.company-dial > button[aria-pressed=true] { color: var(--gold); }
+.company-dial > button:is(:hover,:focus-visible,[aria-pressed=true]) span {
   transform: scale(1.15);
   box-shadow: 0 0 0 3px #101c37,0 0 0 4px var(--gold),0 0 28px #ffda8060;
 }
@@ -102,14 +102,14 @@
   .company-backdrop { animation: develop .95s ease-out; }
   .company-backdrop path { stroke-dasharray: 1800; animation: trace-branches 2.1s ease-in-out; }
   .company-notes section { animation: scene-in .55s cubic-bezier(.2,.8,.25,1); }
-  .company-dial button { animation: scene-in .65s backwards; }
+  .company-dial > button { animation: scene-in .65s backwards; }
 }
 @media (max-width: 850px) {
   .company-dial::before, .company-dial::after { display: none; }
   .company-backdrop { opacity: .5; }
   .company-layout { grid-template-columns: minmax(0,1fr); gap: 1.8rem; padding: 1.2rem 5vw 2rem; max-width: 35rem; align-content: start; }
   .company-sky { background: radial-gradient(circle at 50% 40vw,#264876 0,transparent 53%),hsl(var(--navy)); }
-  .company-dial button { font-size: clamp(.69rem,3.35cqw,1rem); }
+  .company-dial > button { font-size: clamp(.69rem,3.35cqw,1rem); }
   .company-notes h2 { margin-bottom: .6rem; }
   .company-category { margin-bottom: .45rem; }
 }
@@ -155,8 +155,12 @@
   .decision-art { min-height: min(61vw,20rem); }
 }
 @media (scripting: none) {
-  .company-dial button { display: none; }
+  .company-dial > button { display: none; }
   .company-notes section[data-active=false] { display: block; margin-top: 2rem; }
   #company-foxtrail .decision-art { display: none; }
   .company-layout { align-items: start; }
 }
+.dial-center h1 button {min-height:44px}
+.company-intro em {display:block;font-family:Georgia,serif;color:var(--gold);font-weight:400}
+.company-intro p {color:#e6edff;font-size:clamp(1.1rem,1.6vw,1.5rem);max-width:31ch;text-wrap:pretty;line-height:1.45}
+.company-intro .arrow-link {color:var(--gold);margin-top:1rem;min-height:46px}

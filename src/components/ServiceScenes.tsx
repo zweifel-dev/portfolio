@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { useInView } from "motion/react";
-import { ArrowUpRight, Check, RotateCcw, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/lib/services";
+import { Reliability } from "./method/MeasurementLab";
 import Choice from "./Choice";
 import { RoomPreview } from "./ProductPreviews";
 
@@ -9,7 +10,7 @@ import { RoomPreview } from "./ProductPreviews";
 const cohorts = [[679, 161, 42, 28], [259, 105, 56, 0]];
 const outcomes = ["First pass", "After review", "Failed checks", "Never shipped"];
 
-function DeliveryFlow({ run }: { run: number }) {
+function DeliveryFlow() {
   const [group, change] = useState(0);
   const counts = cohorts[group];
   const total = counts.reduce((a, b) => a + b);
@@ -22,7 +23,7 @@ function DeliveryFlow({ run }: { run: number }) {
         </a>
         <Choice label="Compare changes" items={["With AI", "Without AI"]} current={group} onChange={change} />
       </div>
-      <div className="stream-graphic" key={`${group}-${run}`}>
+      <div className="stream-graphic" key={group}>
         <div aria-live="polite" aria-atomic="true" className="panel-in">
           <strong>{success.toFixed(1)}%</strong>
           <p>success rate</p>
@@ -58,38 +59,14 @@ function DeliveryFlow({ run }: { run: number }) {
   );
 }
 
-function RetryRun({ run }: { run: number }) {
-  const [edited, edit] = useState(1);
-  return (
-    <div className="retry-run">
-      <Choice label="Test the rule" items={["Original rule", "AI edit"]} current={edited} onChange={edit} />
-      <code>stop = failures <b>{edited ? ">" : ">="}</b> 3</code>
-      <ol key={`${edited}-${run}`} aria-label="Failed attempts">
-        {[1,2,3,4].map(n => {
-          const blocked = n === 4 && !edited;
-          return (
-            <li key={n} data-blocked={blocked} style={{ animationDelay: `${(n - 1) * .3}s` }}>
-              <span>{blocked ? <Check /> : <X />}</span>{blocked ? "Blocked" : `Try ${n}`}
-            </li>
-          );
-        })}
-      </ol>
-      <p role="status" className="scene-result">{edited ? "The edit lets a fourth attempt through." : "Three failures stop the job."}</p>
-    </div>
-  );
-}
-
 export default function ServiceScene({ service }: { service: Service }) {
-  const [run, replay] = useState(0);
   const scene = useRef<HTMLDivElement>(null);
   const active = useInView(scene, { amount: .25 });
   if (service.slug === "software-architecture") return <RoomPreview />;
+  if (service.slug === "ai-training") return <div className="measure-lab lab-preview"><Reliability compact /></div>;
   return (
     <div ref={scene} className="service-scene scene-in" data-active={active}>
-      <div>
-        {service.slug === "ai-sdlc" ? <DeliveryFlow run={run} /> : <RetryRun run={run} />}
-      </div>
-      <button className="replay" type="button" onClick={() => replay(run + 1)}><RotateCcw size={15} /> {service.slug === "ai-sdlc" ? "Replay flow" : "Replay attempts"}</button>
+      <DeliveryFlow />
     </div>
   );
 }

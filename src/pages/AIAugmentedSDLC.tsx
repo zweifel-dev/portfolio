@@ -82,7 +82,7 @@ const decisions = [
   {
     title: "Pick the loop for the job",
     body: "Model-driven tool loops suit open-ended work like investigation. Graph-based workflows suit structured, auditable steps. I choose per agent, after building both in my lab.",
-    link: { to: "/services/ai-training", label: "AI adoption training" },
+    link: { to: "/services/ai-training", label: "AI Lab" },
   },
   {
     title: "Tools over a standard protocol",

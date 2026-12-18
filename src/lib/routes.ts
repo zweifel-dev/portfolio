@@ -68,18 +68,18 @@ export const routes: RouteEntry[] = [
   {
     path: "/",
     component: Home,
-    title: "Zweifel Tech LLC · Software products and AI guides",
+    title: "Zweifel Tech LLC · Software, AI SDLC guides and consulting",
     description:
-      "Explore Foxtrail, Midnight Alibi and Vulpen Design, or read our guides to using AI in software development.",
+      "Explore Foxtrail for AI SDLC metrics, Midnight Alibi and Vulpen Design. Read our guides to software delivery with AI.",
     section: "company",
   },
   {
     path: "/services",
     component: ServicesIndex,
-    title: "Consulting and training · Zweifel Tech LLC",
+    title: "Consulting and AI Lab · Zweifel Tech LLC",
     description:
-      "Work with Zweifel Tech on software design, an AI pilot or a hands-on code review workshop for your team.",
-    nav: { area: "primary", label: "Consulting & training", order: 3 },
+      "Explore software design, AI pilots and hands-on experiments with AI delivery metrics.",
+    nav: { area: "primary", label: "Consulting & AI Lab", order: 3 },
     section: "services",
   },
   {
@@ -101,15 +101,15 @@ export const routes: RouteEntry[] = [
   {
     path: "/services/ai-training",
     component: AiTraining,
-    title: "AI code review workshops · Zweifel Tech LLC",
+    title: "AI Lab · Zweifel Tech LLC",
     description:
-      "Hands-on training that takes developers, tech leads and managers from first agent use to running agents under review in real repositories.",
+      "Try an AI SDLC experiment with sample data. See how retries and human effort affect the cost of a successful delivery.",
     section: "services",
   },
   {
     path: "/guides",
     component: Guides,
-    title: "AI guides for software teams · Zweifel Tech LLC",
+    title: "AI SDLC guides · Zweifel Tech LLC",
     description:
       "Practical guides to setting up AI coding agents, checking their work and measuring how software delivery changes.",
     nav: { area: "primary", label: "AI guides", order: 2 },
@@ -127,7 +127,7 @@ export const routes: RouteEntry[] = [
     component: Projects,
     title: "Products · Zweifel Tech LLC",
     description:
-      "Explore Foxtrail for engineering analytics, Midnight Alibi for mystery puzzles and Vulpen Design for floor plans. Built by Zweifel Tech LLC.",
+      "Explore Foxtrail for AI SDLC metrics, Midnight Alibi for mystery puzzles and Vulpen Design for floor plans. Built by Zweifel Tech LLC.",
     nav: { area: "primary", label: "Products", order: 1 },
     section: "projects",
   },

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, ChevronsLeftRight, RotateCcw } from "lucide-react";
+import { suspects } from "@/lib/projects";
 
-const suspects = ["Ada", "Basil", "Clara"];
 const clues = [
   { name: "Basil", text: "Basil was out in the garden." },
   { name: "Ada", text: "Ada was reading in the study." },
@@ -35,7 +35,7 @@ export function AlibiPreview() {
             <button type="button" key={name} disabled={step < 0 || solved || cleared}
               aria-label={cleared ? `${name} ruled out` : step < 0 || solved ? name : `Rule out ${name}`}
               data-cleared={cleared} data-solved={solved && !cleared} onClick={() => eliminate(name)}>
-              <img alt="" width="84" height="84" src={`/midnight-alibi/assets/suspects/${name.toLowerCase()}.webp`} />
+              <img loading="lazy" alt="" width="84" height="84" src={`/midnight-alibi/assets/suspects/${name.toLowerCase()}.webp`} />
               <span>{cleared && <Check size={15} />}{name}</span>
             </button>
           );
@@ -59,8 +59,8 @@ export function RoomPreview() {
   return (
     <div className="room-preview" data-product="vd">
       <div className="room-frame" data-drag={drag} style={{ "--split": `${split}%` } as React.CSSProperties}>
-        <div><img src="/brand/vulpen-3d.jpg" alt="Kitchen and laundry in 3D" draggable={false} /></div>
-        <div><img src="/brand/vulpen-plan.jpg" alt="Kitchen and laundry floor plan" draggable={false} /></div>
+        <div><img loading="lazy" src="/brand/kitchen.webp" alt="Kitchen and laundry in 3D" draggable={false} /></div>
+        <div><img loading="lazy" src="/brand/plan.webp" alt="Kitchen and laundry floor plan" draggable={false} /></div>
         <span aria-hidden="true"><ChevronsLeftRight size={24} /></span>
         <input type="range" min="0" max="100" value={split}
           aria-label="Compare kitchen views" aria-valuetext={`${split}% plan, ${100 - split}% 3D`}

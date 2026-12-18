@@ -20,8 +20,8 @@ export default function ServicesIndex() {
   return (
     <div className="practice">
       <header className="practice-index page-container">
-        <h1>Consulting<br /><em>&amp;</em> training</h1>
-        <nav aria-label="Consulting and training">
+        <h1>Consulting<br /><em>&amp;</em> AI Lab</h1>
+        <nav aria-label="Consulting and AI Lab">
           {offerings.map((service,i) => (
             <Link key={service.slug} to={`?service=${service.slug}#${service.slug}`} preventScrollReset>
               <span>0{i+1}</span>{service.shortName} <ArrowDownRight />
