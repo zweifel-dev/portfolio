@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { featuredGuide, type Service } from "@/lib/services";
 import { methodPath } from "@/lib/guides";

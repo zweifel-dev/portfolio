@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" fill="none" stroke="#8bbfff">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" stroke-width=".65" opacity=".42"/>
+    </pattern>
+    <pattern id="wall" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0" stroke-width="1.5"/>
+    </pattern>
+    <g id="burner"><circle r="11"/><circle r="8"/></g>
+    <g id="washer"><rect width="69" height="70" rx="3"/><path d="M0 58H69"/><circle cx="59" cy="64" r="3"/></g>
+  </defs>
+  <rect width="840" height="560" fill="url(#grid)" stroke="none"/>
+  <g transform="translate(168 133)">
+    <!-- Twelve-foot kitchen and six-foot laundry with a shared door. -->
+    <path fill="url(#wall)" stroke-width="1.4" d="M-9-9H120V0H0V294H191V303H-9ZM203-9H513V303H276V294H332V242H340V294H504V0H340V174H332V0H203Z"/>
+    <path d="M120-9H203M120-4H203M120 0H203M191 294H276M191 303H276M332 242H408V238H340M276 294V209H272V294"/>
+    <path stroke-dasharray="3 3" d="M191 294A85 85 0 0 1 276 209M340 174A68 68 0 0 1 408 242"/>
+    <path d="M0 61H264V0M66 0V61M192 0V61M264 0H330V67H264ZM0 128H56V196H0M152 116H266V197H152Z"/>
+    <rect x="99" y="10" width="76" height="39" rx="5"/>
+    <path d="M111 12V28M0 65H264M446 294V241H504"/>
+    <rect x="451" y="246" width="48" height="41" rx="4"/>
+    <use href="#burner" x="14" y="146"/><use href="#burner" x="41" y="146"/>
+    <use href="#burner" x="14" y="178"/><use href="#burner" x="41" y="178"/>
+    <use href="#washer" x="341"/><use href="#washer" x="412"/>
+    <path opacity=".7" d="M-90 0H-15M-90 294H-15M520 0H594M520 294H594M0-93V-14M336-93V-14M504-93V-14M0 310V377M504 310V377"/>
+    <g stroke="#f7ce70" stroke-width="1.2">
+      <path d="M-66 0V294M570 0V294M0-56H504M0 350H504"/>
+      <path d="M-72 6L-60-6M-72 300L-60 288M564 6L576-6M564 300L576 288M-6-50L6-62M330-50L342-62M498-50L510-62M-6 356L6 344M498 356L510 344"/>
+    </g>
+  </g>
+</svg>

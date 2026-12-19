@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ServiceDrawing from "./ServiceDrawing";

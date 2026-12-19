@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { Button } from "@/components/ui/button";
 import { activeProjects, productPath } from "@/lib/projects";
 

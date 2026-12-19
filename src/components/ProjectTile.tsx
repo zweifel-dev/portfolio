@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { productPath, type Project } from "@/lib/projects";
 import FoxtrailArtwork from "./FoxtrailArtwork";
 import FoxtrailExample from "./FoxtrailExample";

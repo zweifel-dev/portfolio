@@ -37,8 +37,7 @@
 }
 .draft svg { width: 100%; height: 100%; mask-image: linear-gradient(transparent, black 18%,black 83%,transparent); }
 .draft[data-drawing=software-architecture] {
-  background: url("/brand/plan.webp") 43% 57%/168% auto;
-  filter: invert(1); mix-blend-mode: screen; opacity: .44; rotate: -7deg; inset: -12%;
+  background: var(--blueprint) center / max(78vw,40rem); opacity: .35; rotate: -7deg; inset: -12%;
   mask-image: radial-gradient(ellipse 50% 53% at 72% 45%,transparent 30%,#0003 65%,#000e);
 }
 .draft[data-drawing=ai-training] { opacity: .25; }
