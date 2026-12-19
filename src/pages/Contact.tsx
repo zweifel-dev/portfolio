@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { Send } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";

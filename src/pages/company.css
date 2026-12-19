@@ -15,6 +15,21 @@
   background-size: 83px 89px, 37px 41px;
   mask-image: linear-gradient(100deg,black,transparent 85%);
 }
+.company-stars {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  stroke: #aacfff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 9 0 7 0 5 0 4 0 4 3 738;
+  opacity: .72;
+  mask-image: linear-gradient(100deg,transparent 8%,black 42%,#0004 55%,black);
+}
+.company-stars path:nth-child(2) { stroke: var(--gold); }
 .company-backdrop {
   position: absolute;
   inset: -5%;
@@ -28,8 +43,7 @@
 .company-backdrop circle { fill: #142749; }
 .company-backdrop[data-topic=midnight-alibi] { background: url("/brand/manor.webp") center 45% / cover; opacity: .83; }
 .company-backdrop[data-topic=vulpen-design] {
-  background: url("/brand/plan.webp") 40% 65% / 160% auto;
-  filter: invert(1); mix-blend-mode: screen; rotate: 6deg; opacity: .42; inset: -17%;
+  background: var(--blueprint) center / max(70vw,36rem); rotate: 6deg; opacity: .32; inset: -17%;
 }
 .company-layout {
   display: grid;
@@ -48,7 +62,12 @@
   scale: 1 .38; rotate: calc(-32deg + var(--dx,0)*9deg); pointer-events: none;
 }
 .company-dial::after { inset: -45%; rotate: calc(24deg - var(--dy,0)*9deg); border-style: dashed; }
-.dial-needle { transform-origin: center; color: var(--gold); transition: transform var(--motion-reveal) var(--ease-out); }
+.dial-orbit { transform-origin: center; color: var(--gold); stroke-linecap: round; }
+.dial-inner { color: #98d2ff; stroke-width: 2; }
+.dial-needle {
+  transform-origin: center; color: var(--gold);
+  transition: transform var(--motion-reveal) var(--ease-out), opacity var(--motion-quick);
+}
 .dial-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
 .dial-center .company-mark { width: 28cqw; margin-bottom: 3cqw; translate: calc(var(--dx,0)*.65rem) calc(var(--dy,0)*.5rem); }
 .dial-center h1 { font-size: 6cqw; letter-spacing: -.055em; }
@@ -102,14 +121,26 @@
   .company-backdrop { animation: develop var(--motion-reveal) var(--ease-out); }
   .company-backdrop path { stroke-dasharray: 1800; animation: trace-branches var(--motion-story) ease-in-out; }
   .company-notes section { animation: scene-in var(--motion-reveal) var(--ease-out); }
-  .company-dial > button { animation: scene-in var(--motion-reveal) backwards; }
+  .company-dial > button span { animation: dial-in var(--motion-reveal) var(--ease-out) backwards; animation-delay: inherit; }
+  .company-intro > * { animation: lift var(--motion-reveal) var(--ease-out) backwards; }
+  .company-intro p { animation-delay: var(--motion-stagger); }
+  .company-intro button { animation-delay: calc(2 * var(--motion-stagger)); }
+  .dial-orbit { animation: turn-dial calc(8 * var(--motion-story)) linear infinite; }
+  .dial-inner { animation-duration: calc(6 * var(--motion-story)); animation-direction: reverse; }
+  .company-stars path { animation: star-flight calc(5 * var(--motion-story)) linear infinite; }
+  .company-stars path:nth-child(2) { animation-delay: calc(-2 * var(--motion-story)); }
+  .company-stars path:nth-child(3) { animation-direction: reverse; }
+  @keyframes turn-dial { to { transform: rotate(360deg); } }
+  @keyframes star-flight { to { stroke-dashoffset: -770; } }
+  @keyframes dial-in { from { opacity: .2; transform: scale(.7) translateY(1rem); } }
 }
 @media (max-width: 850px) {
   .company-dial::before, .company-dial::after { display: none; }
+  .company-stars { mask-image: linear-gradient(black, transparent 62%); }
   .company-backdrop { opacity: .5; }
   .company-layout { grid-template-columns: minmax(0,1fr); gap: 1.8rem; padding: 1.2rem 5vw 2rem; max-width: 35rem; align-content: start; }
   .company-sky { background: radial-gradient(circle at 50% 40vw,#264876 0,transparent 53%),hsl(var(--navy)); }
-  .company-dial > button { font-size: clamp(.69rem,3.35cqw,1rem); }
+  .company-dial > button { min-height: 44px; font-size: clamp(.69rem,3.35cqw,1rem); }
   .company-notes h2 { margin-bottom: .6rem; }
   .company-category { margin-bottom: .45rem; }
 }

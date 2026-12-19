@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { activeProjects, productAt, productPath, suspects, type Project } from "@/lib/projects";
+import RoomModel from "@/components/RoomModel";
+import Scene from "@/components/Scene";
 import FoxtrailArtwork from "@/components/FoxtrailArtwork";
 import { ProductActions, ProductDemo } from "@/components/ProjectTile";
 import ProductFeatures from "@/components/ProductFeatures";
@@ -20,7 +22,7 @@ function Showcase({ project }: { project: Project }) {
       id={slug} aria-labelledby={slug + "-title"}>
       {colors !== "ft" && (
         <div className="folio-background" aria-hidden="true">
-          <img alt="" src={colors === "ma" ? "/brand/manor.webp" : "/brand/plan.webp"} />
+          {colors === "ma" && <img alt="" src="/brand/manor.webp" />}
         </div>
       )}
       <div className="folio page-container">
@@ -29,7 +31,7 @@ function Showcase({ project }: { project: Project }) {
           <h1 id={slug + "-title"}>{name}</h1>
           <p>{opening}</p>
         </div>
-        <div className="folio-art">
+        <Scene className="folio-art">
           {colors === "ft" ?
             <FoxtrailArtwork /> : colors === "ma" ?
             <div className="alibi-portraits">
@@ -38,8 +40,8 @@ function Showcase({ project }: { project: Project }) {
                 <figcaption>{name}</figcaption>
               </figure>)}
             </div> :
-            <img src="/brand/kitchen.webp" alt="Vulpen Design kitchen and laundry in 3D" />}
-        </div>
+            <RoomModel />}
+        </Scene>
         <ProductActions project={project} gallery />
       </div>
       <div className="page-container">

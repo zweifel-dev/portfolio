@@ -1,5 +1,5 @@
 import { Suspense, useLayoutEffect, useRef } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { restorePreview } from "@/lib/preview";
 import PageMeta from "./PageMeta";
 
@@ -13,24 +13,24 @@ const PageLoader = () => (
 const PageOutlet = () => {
   const { pathname } = useLocation();
 
+  const navigation = useNavigationType();
   const previous = useRef(pathname);
   useLayoutEffect(() => {
     if (previous.current !== pathname) {
-      const guideNavigation = [pathname, previous.current].every(p => /^\/(guides|method)(\/|$)/.test(p));
       previous.current = pathname;
       // The directory restores its own scroll position before the view transition.
       if (!/^\/guides\/?$/.test(pathname)) window.scrollTo({ top: 0, behavior: "instant" });
-      if (!guideNavigation && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if ((navigation === "POP" || !document.startViewTransition) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const tokens = getComputedStyle(document.documentElement);
         document.getElementById("main")?.animate(
-          [{ opacity: .7, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+          [{ opacity: .58, transform: "translateY(1rem)" }, { opacity: 1, transform: "none" }],
           { duration: parseFloat(tokens.getPropertyValue("--motion-enter")), easing: tokens.getPropertyValue("--ease-out") },
         );
       }
     }
     // The home carousel calls this when its drag and button handlers are attached.
     if (pathname !== "/") restorePreview();
-  }, [pathname]);
+  }, [pathname, navigation]);
 
   return (
     <>

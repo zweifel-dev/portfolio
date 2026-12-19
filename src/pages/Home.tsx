@@ -1,6 +1,10 @@
+import { useInView } from "motion/react";
+import RoomModel from "@/components/RoomModel";
+import Scene from "@/components/Scene";
 import GuideArt from "@/components/GuideArt";
 import { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight, ArrowUpRight, ClipboardList, FileCode2, GitBranch, TestTubeDiagonal, ChartNoAxesCombined, Timer } from "lucide-react";
 import Choice from "@/components/Choice";
 import ServiceArt from "@/components/ServiceArt";
@@ -98,27 +102,49 @@ function RunReport() {
   );
 }
 
+function ProductCard({ project }: { project: Project }) {
+  const card = useRef<HTMLAnchorElement>(null);
+  const visible = useInView(card, { amount: .25 });
+  const art = { ma: "book", vd: "room", ft: "report" }[project.colors];
+  const caption = {
+    ma: "80 mysteries in print and in the app.",
+    vd: "From floor plan to furnished room.",
+    ft: "Delivery time, cost and success rates.",
+  }[project.colors];
+
+  return (
+    <Link ref={card} className={`studio-${art}`} data-product={project.colors} data-visible={visible}
+      to={productPath(project)} aria-label={`Explore ${project.name}`}>
+      <Scene className="studio-art">
+        <div className="studio-visual" aria-hidden="true">
+          {art === "book" && <>
+            <img className="studio-manor" loading="lazy" src="/brand/manor.webp" alt="" />
+            {["ada","basil"].map(name => (
+              <img key={name} className="studio-suspect" loading="lazy" src={`/midnight-alibi/assets/suspects/${name}.webp`} alt="" />
+            ))}
+            <img className="studio-cover" loading="lazy" src="/brand/book.webp" alt="" />
+          </>}
+          {art === "room" && <RoomModel lazy />}
+          {art === "report" && <img loading="lazy" src={foxDeliveryArt.small} alt="" />}
+        </div>
+        <div className="studio-caption">
+          <h3>{project.name}</h3>
+          <p>{caption}</p>
+          <ArrowUpRight aria-hidden="true" />
+        </div>
+      </Scene>
+    </Link>
+  );
+}
+
 function MoreProducts({ project }: { project: Project }) {
   return (
     <section className="studio" data-tone="paper" data-label="Products" aria-labelledby="studio-title">
-      <div className="page-container studio-layout">
+      <div className="page-container">
         <h2 id="studio-title">More from <em>Zweifel Tech</em></h2>
-        {activeProjects.filter(p => p !== project).map((other, i) => {
-          const art = other.colors === "ma" ? "book" : other.colors === "vd" ? "room" : "report";
-          return (
-            <Link key={other.slug} className={`studio-${art} placement-${i}`} data-product={other.colors}
-              to={productPath(other)}>
-              <div className="studio-art">
-                {art === "book" && <img className="studio-manor" loading="lazy" src="/brand/manor.webp" alt="" />}
-                {art === "room" && <img loading="lazy" src="/brand/kitchen.webp" alt="" />}
-                <img loading="lazy" src={art === "book" ? "/brand/book.webp" : art === "room" ? "/brand/plan.webp" : foxDeliveryArt.small}
-                  alt="" decoding="async" />
-              </div>
-              <h3>{other.name} <ArrowUpRight /></h3>
-              <p>{art === "book" ? "80 mysteries on paper and in the app." : art === "room" ? "From floor plan to furnished room." : "Delivery time and cost, with and without AI."}</p>
-            </Link>
-          );
-        })}
+        <div className="studio-layout">
+          {activeProjects.filter(p => p !== project).map(other => <ProductCard key={other.slug} project={other} />)}
+        </div>
       </div>
     </section>
   );

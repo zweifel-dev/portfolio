@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import Link from "@/components/PageLink";
 import ProductsMenu from "./ProductsMenu";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";

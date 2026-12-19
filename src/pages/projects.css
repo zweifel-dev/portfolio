@@ -12,15 +12,22 @@
 .gallery-piece[data-product=ft]::before {background:repeating-radial-gradient(ellipse 70% 95% at 24% -37%,transparent 0 13px,#5bb3c435 14px,transparent 15px 21px),radial-gradient(ellipse at 20% 30%,#18434b,transparent 56%)}
 .folio-background img {width:100%;height:100%;object-fit:cover}
 [data-product=ma] .folio-background::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#141217f0,#14121744)}
-[data-product=vd] .folio-background{filter:invert(1);mix-blend-mode:screen;opacity:.26;rotate:-6deg}
-[data-product=vd] .folio-background img{scale:1.35}
+[data-product=vd] .folio-background {
+  background: radial-gradient(ellipse at 70% 40%,#15499b,transparent 60%);
+}
+[data-product=vd] .folio-background::before {
+  content:""; position:absolute; inset:-18%;
+  background:var(--blueprint) center 55% / max(84vw,48rem);
+  rotate:-12deg; opacity:.32;
+  mask-image:linear-gradient(110deg,#0004,black 85%);
+}
+.folio-art .room-model { width:105%; margin:-5% -3% -5% -2%; }
 .folio {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end;gap:2rem 5%;padding-block:clamp(4rem,9vw,10rem)}
 .folio-name {position:relative;z-index:1}
 .folio-name h1 {font-size:clamp(4rem,8vw,10rem);line-height:.92;letter-spacing:-.075em;font-weight:545;margin-block:1.45rem}
 [data-product=ma] .folio-name h1{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(4rem,6vw,8rem);letter-spacing:-.05em}
 .folio-name p:last-child {font-size:clamp(1.25rem,2vw,2rem);letter-spacing:-.04em}
 .folio-art {grid-area:1/2/3/3;align-self:center;min-width:0}
-.folio-art>img {display:block;margin:auto;width:100%;object-fit:cover;aspect-ratio:1.55;rotate:3deg;box-shadow:0 30px 65px #0005}
 .alibi-portraits {display:flex;justify-content:center;padding:9% 0}
 .alibi-portraits figure {background:#efe0bc;color:#261a10;flex:0 0 37%;padding:1.1%;text-align:center;font:italic clamp(1rem,2vw,2rem) Georgia,serif;box-shadow:0 20px 32px #0009}
 .alibi-portraits img {width:100%;aspect-ratio:2/3;object-fit:cover;margin-bottom:.35em}
@@ -56,7 +63,7 @@
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
   @keyframes unfold-print {from{translate:0 8%}to{translate:0 0}}
-  .folio-art>:is(img,.foxtrail-art),.chapter-demo>div:last-child,.chapter-extra .gallery-feature> :last-child {animation:unfold-print linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .folio-art>:is(.room-model,.foxtrail-art),.chapter-demo>div:last-child,.chapter-extra .gallery-feature> :last-child {animation:unfold-print linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
 .folio-art .foxtrail-art {
