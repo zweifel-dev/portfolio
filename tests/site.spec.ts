@@ -86,6 +86,21 @@ test.describe("company pages", () => {
       const { channels } = await sharp(await image.body()).stats();
       expect(channels[3], src).toMatchObject({ min: 0, max: 255 });
     }
+    await artwork.scrollIntoViewIfNeeded();
+    // Sample the first half of each path to catch a jump straight to the endpoint.
+    const paths = page.locator(".foxtrail-art .trail-ahead");
+    await expect(paths).toHaveCount(3);
+    const moving = await paths.evaluateAll(elements => elements.map(path => {
+      const [flow] = path.getAnimations();
+      const { delay, duration } = flow.effect!.getTiming();
+      flow.pause();
+      const offset = (progress: number) => {
+        flow.currentTime = delay + Number(duration) * progress;
+        return parseFloat(getComputedStyle(path).strokeDashoffset);
+      };
+      return offset(.2) > offset(.4);
+    }));
+    expect(moving).toEqual([true, true, true]);
     await expect(page.locator(".guide-shelf .guide-art")).toHaveCount(3);
     const chart = page.locator(".fox-panel");
     await expect(chart).toContainText("Sample data");
@@ -389,6 +404,8 @@ test.describe("company pages", () => {
     await expect(panel).toHaveCSS("background-color", "rgb(24, 24, 27)");
     await expect(panel.locator(".metric-bar").first()).toHaveCSS("background-color", "rgb(91, 179, 196)");
     await expect(panel.locator(".metric-bar").last()).toHaveCSS("background-color", "rgb(143, 199, 166)");
+    await expect(stage.locator(".foxtrail-art img")).toBeVisible();
+    await expect(stage.locator(".foxtrail-art svg")).toBeHidden();
     await expect(stage.getByRole("button", { name: "Pause motion" })).toBeHidden();
   });
 
@@ -413,6 +430,10 @@ test.describe("company pages", () => {
     try {
       for (const slug of ["foxtrail", "midnight-alibi", "vulpen-design"]) {
         await page.goto(`/products/${slug}/`);
+        if (slug === "foxtrail") {
+          await expect(page.locator(".foxtrail-art img")).toBeVisible();
+          await expect(page.locator(".foxtrail-art svg")).toBeHidden();
+        }
         const menu = page.getByRole("navigation", { name: "Main" }).locator(".product-menu");
         await menu.locator("summary").click();
         await expect(menu.getByRole("link")).toHaveCount(3);

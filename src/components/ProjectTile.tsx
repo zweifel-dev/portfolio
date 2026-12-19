@@ -1,41 +1,9 @@
-import { useRef, useState } from "react";
-import { useInView } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { foxDeliveryArt, productPath, type Project } from "@/lib/projects";
+import { productPath, type Project } from "@/lib/projects";
+import FoxtrailArtwork from "./FoxtrailArtwork";
 import FoxtrailExample from "./FoxtrailExample";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
-
-// Follow the tail's light trails using coordinates from the original artwork.
-// Stop at the failed check, then follow the passing branch to the package.
-const retryTrail = [
-  "M202 413 Q224 446 261 457 C302 469 326 470 365 490",
-  "M374 480 Q369 421 424 392 L467 373",
-  "M391 507 Q455 562 515 556",
-  "M620 556 C676 560 745 606 792 634",
-  "M792 634 Q949 727 1060 723",
-  "M1060 723 C1185 717 1264 662 1344 634",
-];
-
-export function FoxtrailArtwork() {
-  const figure = useRef<HTMLDivElement>(null);
-  const visible = useInView(figure, { amount: .75, once: true });
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <div className="foxtrail-art" ref={figure}>
-      <img src={foxDeliveryArt.large} srcSet={`${foxDeliveryArt.small} 720w, ${foxDeliveryArt.large} 1600w`}
-        sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 850px) calc(100vw - 3rem), 65vw" width="1600" height="800" onLoad={() => setLoaded(true)}
-        alt="An orange fox made of glowing facets. A trail through its tail shows a failed check, a passing check and the release." />
-      {visible && loaded && (
-        <svg aria-hidden="true" viewBox="0 0 1774 887" fill="none" stroke="#fff9dd" strokeWidth="10" strokeLinecap="round">
-          {retryTrail.map((d, i) => (
-            <path key={d} d={d} pathLength="1" style={{ animationDelay: `calc(var(--motion-story) * ${i} / ${retryTrail.length})` }} />
-          ))}
-        </svg>
-      )}
-    </div>
-  );
-}
 
 export function ProductActions({ project, gallery = false }: { project: Project; gallery?: boolean }) {
   const { external, href, label } = project.primaryAction;

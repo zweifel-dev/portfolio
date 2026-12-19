@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { activeProjects, productAt, productPath, suspects, type Project } from "@/lib/projects";
-import { FoxtrailArtwork, ProductActions, ProductDemo } from "@/components/ProjectTile";
+import FoxtrailArtwork from "@/components/FoxtrailArtwork";
+import { ProductActions, ProductDemo } from "@/components/ProjectTile";
 import ProductFeatures from "@/components/ProductFeatures";
 import "./projects.css";
 

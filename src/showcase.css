@@ -155,14 +155,36 @@
 .foxtrail-art img { width: 100%; }
 .foxtrail-art svg { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .foxtrail-art svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .foxtrail-art path {
-    stroke-dasharray: .36 1.1;
-    animation: follow-commit var(--motion-enter) linear both;
+  main:not([data-snapshot]) .foxtrail-art svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .foxtrail-art [data-trail] {
+    --step: calc(var(--motion-story) / 900);
+    --packet: 160;
+    --travel: calc(var(--distance) + var(--packet));
+    --delay: calc(var(--start) * var(--step));
+    --arrival: calc((var(--start) + var(--distance)) * var(--step));
+    color: #74ffe2;
   }
-  @keyframes follow-commit {
-    from { stroke-dashoffset: .4; }
-    to { stroke-dashoffset: -1.05; }
+  .foxtrail-art [data-trail="ember"] { color: #ffab36; }
+  /* Dim the printed dots ahead of the leading spark. Leave the art intact behind it. */
+  .trail-ahead { stroke: #101817; opacity: .68; }
+  .foxtrail-art path {
+    animation: carry-dots calc(var(--travel) * var(--step)) linear var(--delay) both;
+  }
+  .trail-dots { --lag: calc((var(--packet) - 1) * 1px); }
+  /* Explicit lengths keep stroke-dashoffset interpolating between frames. */
+  @keyframes carry-dots {
+    from { stroke-dashoffset: var(--lag, 1px); }
+    to { stroke-dashoffset: calc(var(--lag, 1px) - var(--travel) * 1px); }
+  }
+  .foxtrail-art circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: trail-arrival var(--motion-reveal) var(--ease-out) var(--arrival) both;
+  }
+  @keyframes trail-arrival {
+    from { opacity: 0; }
+    15% { opacity: 1; }
+    to { opacity: 0; transform: scale(1.8); }
   }
 }
 .product-scene { min-width: 0; margin: 0 .8rem; }
