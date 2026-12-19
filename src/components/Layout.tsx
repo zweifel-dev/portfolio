@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
+import { useLocation } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowUpRight } from "lucide-react";
 import Navigation from "./Navigation";
 import PageOutlet from "./PageOutlet";
@@ -78,6 +79,19 @@ function ending(path: string) {
   if (path.startsWith("/services/")) return ["Consulting", "Talk through a project", "/contact?topic=engagement"];
 }
 
+// A quick tap or keyboard activation may never paint the CSS :active state.
+function releaseControl(event: MouseEvent) {
+  if (!(event.target instanceof Element)) return;
+  const control = event.target.closest("a[href], button:enabled, summary");
+  if (!control || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const tokens = getComputedStyle(document.documentElement);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  control.animate(
+    [reduced ? { opacity: .64 } : { opacity: .68, scale: ".97" }, {}],
+    { duration: parseFloat(tokens.getPropertyValue("--motion-quick")), easing: tokens.getPropertyValue("--ease-out"), id: "press" },
+  );
+}
+
 export default function Layout() {
   const path = useLocation().pathname.replace(/\/+$/, "") || "/";
   const frame = useSectionColors(path);
@@ -93,7 +107,7 @@ export default function Layout() {
     { path: "/contact", label: "Contact" },
   ];
   return (
-    <div className="company-frame flex min-h-screen flex-col bg-background" data-base={base} ref={frame}>
+    <div className="company-frame flex min-h-screen flex-col bg-background" data-base={base} ref={frame} onClickCapture={releaseControl}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]">Skip to content</a>
       <Navigation />
       <main id="main" className="flex-1"><PageOutlet /></main>

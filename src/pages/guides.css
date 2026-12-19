@@ -124,7 +124,6 @@
 @media(scripting:none){.reader-nav{position:static;max-height:none}.reader-nav #guide-list[data-open=false]{display:block}.reader-nav button{display:none}}
 @media(prefers-reduced-motion:no-preference){
  .guide-directory, .reader-nav {view-transition-name:guide-index}
- ::view-transition-group(*) {animation-duration:var(--motion-enter);animation-timing-function:var(--ease-out)}
  .guide-name:hover span {transform:rotate(-5deg)}
  .guide-name span{transition:transform var(--motion-quick)}
  .reader-nav #guide-list[data-open=true]{animation:scene-in var(--motion-quick)}

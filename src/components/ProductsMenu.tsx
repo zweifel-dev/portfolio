@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { activeProjects, productAt, productPath } from "@/lib/projects";
 

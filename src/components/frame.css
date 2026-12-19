@@ -111,3 +111,24 @@ html:has(#mobile-menu[open]) {overflow:hidden}
   .product-menu[open] .product-links { animation: menu-open var(--motion-enter) var(--ease-out); }
   .product-menu summary svg { transition: rotate var(--motion-quick); }
 }
+
+.company-frame :is(button:enabled, a[href], summary):active {
+  opacity: .65;
+  text-underline-offset: .18em;
+}
+.company-frame a[href]:active { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .company-frame :is(button:enabled, a[href], summary):active { scale: .97; }
+
+  /* Keep navigation in place as the next page moves over the previous one. */
+  .company-frame .site-nav { view-transition-name: site-nav; }
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-enter);
+    animation-timing-function: var(--ease-out);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: page-leave var(--motion-enter) var(--ease-out) both; }
+  ::view-transition-new(root) { animation: page-enter var(--motion-enter) var(--ease-out) both; }
+  @keyframes page-leave { to { transform: translateY(-1rem) scale(.985); } }
+  @keyframes page-enter { from { opacity: 0; transform: translateY(1.5rem); } }
+}

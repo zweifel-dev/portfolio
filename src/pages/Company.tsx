@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight, BookOpen, Mail } from "lucide-react";
 import Scene from "@/components/Scene";
 import FoxtrailExample from "@/components/FoxtrailExample";
@@ -40,20 +40,47 @@ const topics = [
 
 function CompanyDial({ index, select }: { index: number; select: (index: number) => void }) {
   const angle = 360 / topics.length;
+  const [preview, pointTo] = useState<number | null>(null);
+  const direction = preview ?? index;
   return (
     <div className="company-dial" role="group" aria-label="Explore the company">
       <svg className="dial-tracks" viewBox="0 0 500 500" fill="none" stroke="currentColor" aria-hidden="true">
-        <circle cx="250" cy="250" r="238" strokeDasharray="1 5" />
-        <circle cx="250" cy="250" r="226" />
-        <circle cx="250" cy="250" r="190" />
-        <circle cx="250" cy="250" r="148" strokeDasharray="1 7" />
-        {topics.map(({ id }, i) => (
-          <path key={id} d="M250 14v64M250 108v17" transform={`rotate(${angle * i} 250 250)`} />
-        ))}
-        <g opacity={index < 0 ? 0 : 1} className="dial-needle" style={{ transform: `rotate(${angle * index}deg)` }}>
-          <path d="M159 43A226 226 0 0 1 341 43" strokeWidth="2" />
-          <path d="M250 21v20" />
-          <circle cx="250" cy="24" r="4" fill="currentColor" />
+        <defs>
+          <mask id="dial-labels">
+            <rect width="500" height="500" fill="white" stroke="none" />
+            {topics.map(({ id, name }, i) => {
+              const radians = angle * i * Math.PI / 180;
+              const width = 10 * name.length + 16;
+              return <rect key={id} x={250 + 190 * Math.sin(radians) - width / 2}
+                y={280 - 190 * Math.cos(radians)} width={width} height={30} rx={12} fill="black" stroke="none" />;
+            })}
+          </mask>
+        </defs>
+        <g mask="url(#dial-labels)">
+          <circle cx="250" cy="250" r="238" strokeDasharray="1 5" />
+          <circle cx="250" cy="250" r="226" />
+          <g className="dial-orbit">
+            <path d="M137 54A226 226 0 0 1 250 24" stroke="currentColor" strokeWidth="2" strokeDasharray="1 10 1 9 1 8 1 7 1 6 1 5 1 4 1 3 1 2 48 200" />
+            <circle cx="250" cy="24" r="11" fill="currentColor" opacity=".18" />
+            <circle cx="250" cy="24" r="4" fill="currentColor" />
+            <path d="M419 400l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="currentColor" />
+          </g>
+          <circle cx="250" cy="250" r="190" />
+          <circle cx="250" cy="250" r="148" strokeDasharray="1 7" />
+          <g className="dial-orbit dial-inner">
+            <circle cx="250" cy="250" r="148" strokeDasharray="32 412 4 482" />
+            <circle cx="398" cy="250" r="3" fill="currentColor" />
+            <circle cx="102" cy="250" r="2" fill="currentColor" />
+          </g>
+          {topics.map(({ id }, i) => (
+            <path key={id} d="M250 14v64M250 108v17" transform={`rotate(${angle * i} 250 250)`} />
+          ))}
+          <g opacity={direction < 0 ? 0 : 1} className="dial-needle" style={{ transform: `rotate(${angle * direction}deg)` }}>
+            <path d="M159 43A226 226 0 0 1 341 43" strokeWidth="2" />
+            <path d="M250 21v20" />
+            <circle cx="250" cy="60" r="34" strokeDasharray="2 6" strokeWidth="2" />
+            <circle cx="250" cy="24" r="4" fill="currentColor" />
+          </g>
         </g>
       </svg>
       <div className="dial-center">
@@ -66,8 +93,10 @@ function CompanyDial({ index, select }: { index: number; select: (index: number)
       </div>
       {topics.map((topic, i) => (
         <button key={topic.id} type="button" aria-pressed={index === i} aria-controls={`company-${topic.id}`}
-          style={{ left: `calc(50% + 38% * sin(${angle * i}deg))`, top: `calc(50% - 38% * cos(${angle * i}deg))` }}
-          data-product={topic.colors} data-preview={topic.id} onClick={() => select(i)}>
+          style={{ animationDelay: `calc(var(--motion-stagger) * ${i})`, left: `calc(50% + 38% * sin(${angle * i}deg))`, top: `calc(50% - 38% * cos(${angle * i}deg))` }}
+          data-product={topic.colors} data-preview={topic.id} onClick={() => select(i)}
+          onPointerEnter={event => { if (event.pointerType === "mouse") pointTo(i); }} onPointerLeave={() => pointTo(null)}
+          onFocus={event => { if (event.currentTarget.matches(":focus-visible")) pointTo(i); }} onBlur={() => pointTo(null)}>
           <span>{topic.icon}</span>{topic.name}
         </button>
       ))}
@@ -103,6 +132,11 @@ export default function Company() {
   const selected = topics[index]?.id ?? "intro";
   return (
     <Scene className="company-sky">
+      <svg className="company-stars" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <path d="M-40 167Q557 520 1027 182T1510 2" />
+        <path d="M-60 682C418 280 1040 986 1500 420" />
+        <path d="M31 872C185 509 1052 635 1118-30" />
+      </svg>
       <div className="company-backdrop" key={selected} data-topic={selected} aria-hidden="true">
         {selected === "foxtrail" && (
           <svg viewBox="0 0 1500 840" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">

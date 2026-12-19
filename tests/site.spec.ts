@@ -67,6 +67,34 @@ test("unknown paths get the branded not-found page with status 404", async ({ pa
 });
 
 test.describe("company pages", () => {
+  test("a press responds immediately and the current page stays visible until the next one loads", async ({ page }) => {
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const companyChunk = "**/assets/Company-*.js";
+    await page.route(companyChunk, async route => {
+      await pending;
+      await route.continue();
+    });
+    await page.goto("/");
+    const company = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Company" });
+    await company.hover();
+    await page.mouse.down();
+    try {
+      await expect(company).toHaveCSS("scale", "0.97");
+      const requested = page.waitForRequest(companyChunk, { timeout: 5000 });
+      await page.mouse.up();
+      await requested;
+      await expect(page.locator(".home")).toBeVisible();
+      await expect(page.locator("main .animate-spin")).toHaveCount(0);
+    } finally {
+      release();
+    }
+    await expect(page.locator(".company-dial")).toBeVisible();
+    await expect.poll(() => page.locator(".dial-orbit").first().evaluate(el => el.getAnimations().length)).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(() => page.locator(".dial-orbit").first().evaluate(el => el.getAnimations().length)).toBe(0);
+  });
+
   test("home leads with the company, Foxtrail metrics and AI SDLC guides", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText(/./);
@@ -121,6 +149,8 @@ test.describe("company pages", () => {
     await expect(report.locator(".run-figure")).toContainText("2.25%");
     await expect(report.getByRole("link", { name: "View the original report" })).toHaveAttribute("href", "/brand/foxtrail-agents.webp");
     await expect(page.locator(".studio-book")).toHaveAttribute("href", "/products/midnight-alibi");
+    await expect(page.locator(".studio-book .studio-suspect")).toHaveCount(2);
+    await expect(page.locator(".studio-room .room-model")).toBeVisible();
     await expect(page.locator(".studio-room")).toHaveAttribute("href", "/products/vulpen-design");
     await expect(page.locator(".service-options")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "All services" })).toHaveCount(0);
@@ -286,6 +316,7 @@ test.describe("company pages", () => {
       } else if (tone === "ma") {
         await expect(main.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
       } else {
+        await expect(main.locator(".folio-art .room-model")).toBeVisible();
         await expect(main.getByRole("slider", { name: "Compare kitchen views" })).toBeVisible();
       }
     }
@@ -517,6 +548,30 @@ test.describe("company pages", () => {
       expect(links.length, p).toBeGreaterThan(0);
       for (const h of links) expect(h, p).toMatch(/^\/contact(\?topic=\w+)?$/);
     }
+  });
+});
+
+test.describe("touch feedback", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("quick taps and keyboard activation leave visible feedback even with reduced motion", async ({ page }) => {
+    await page.goto("/company");
+    const button = page.getByRole("button", { name: "Contact", exact: true });
+    // Sample in the click handler so a slow test runner cannot miss a short animation.
+    await button.evaluate(el => {
+      el.addEventListener("click", () => {
+        const press = el.getAnimations().filter(animation => animation.id === "press").at(-1);
+        const frame = (press?.effect as KeyframeEffect)?.getKeyframes()[0];
+        if (frame && Number(frame.opacity) < 1) {
+          el.setAttribute("data-feedback", frame.scale ? "press" : "fade");
+        }
+      });
+    });
+    await button.tap();
+    await expect(button).toHaveAttribute("data-feedback", "press");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await button.press("Enter");
+    await expect(button).toHaveAttribute("data-feedback", "fade");
   });
 });
 
