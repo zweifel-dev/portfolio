@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { activeProjects, productPath } from "@/lib/projects";
 
 const links = [
-  { to: "/projects", label: "Products" },
+  ...activeProjects.map(p => ({ to: productPath(p), label: p.name })),
   { to: "/guides", label: "AI guides" },
   { to: "/services", label: "Consulting and AI Lab" },
   { to: "/contact", label: "Contact" },

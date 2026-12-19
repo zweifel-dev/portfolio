@@ -1,3 +1,4 @@
+import GuideArt from "./GuideArt";
 import { useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -57,8 +58,12 @@ export default function GuideNav({ current, group = "All" }: Props) {
           const Icon = icons[slug];
           const path = methodPath(slug);
           const jump = path+"#"+anchor;
-          const name = <><span data-print={group} style={{viewTransitionName:"guide-"+(slug || "intro")}}><Icon aria-hidden="true"/></span>
-            {reading ? title : <><h2>{title}</h2><ArrowRight className="ml-auto shrink-0" size={20}/></>}</>;
+          const name = <>
+            <span data-print={group} style={{viewTransitionName: reading ? undefined : "guide-" + (slug || "intro")}}>
+              {reading ? <Icon aria-hidden="true" /> : <GuideArt slug={slug} />}
+            </span>
+            {reading ? title : <><h2>{title}</h2><ArrowRight className="ml-auto shrink-0" size={20}/></>}
+          </>;
           return (
             <div key={slug} className="guide-row">
               <Link className="guide-name" to={path} state={{ directory }} aria-current={slug===current ? "page" : undefined}

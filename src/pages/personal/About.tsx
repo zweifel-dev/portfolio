@@ -70,7 +70,7 @@ export default function About() {
                       {job.points.map(point => <li key={point}>{point}</li>)}
                     </ul>
                   )}
-                  {job.org === "Zweifel Tech LLC" && <Link className="arrow-link" to="/projects">Explore the products <ArrowRight /></Link>}
+                  {job.org === "Zweifel Tech LLC" && <Link className="arrow-link" to="/products/foxtrail">Explore Foxtrail <ArrowRight /></Link>}
                 </div>
               </details>
             </li>

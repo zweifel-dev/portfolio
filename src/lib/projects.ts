@@ -5,6 +5,7 @@ export interface Project {
   slug: "foxtrail" | "midnight-alibi" | "vulpen-design";
   name: string;
   tagline: string;
+  description: string;
   category: string;
   platforms: string[];
   built: string[];
@@ -23,6 +24,7 @@ export const projects: Project[] = [
     slug: "foxtrail",
     name: "Foxtrail",
     tagline: "Compare delivery time and cost with and without AI.",
+    description: "Measure time, cost and success rates across AI-assisted software changes in Foxtrail. Compare similar work with and without AI.",
     category: "AI SDLC metrics",
     platforms: ["Self-hosted web app"],
     built: [
@@ -48,6 +50,7 @@ export const projects: Project[] = [
     slug: "midnight-alibi",
     name: "Midnight Alibi",
     tagline: "Use the clues to work out who was in the room.",
+    description: "Solve a Midnight Alibi mystery with two clues. Find the daily game, the mobile app and 80 cases in the printed puzzle book.",
     category: "Puzzle game and book",
     platforms: ["Web", "iPhone", "iPad", "Android"],
     built: [
@@ -73,6 +76,7 @@ export const projects: Project[] = [
     slug: "vulpen-design",
     name: "Vulpen Design",
     tagline: "Draw a floor plan and see the room in 3D.",
+    description: "Explore Vulpen Design by comparing a floor plan to the furnished room in 3D, then adjust the dimensions and see the floor area change.",
     category: "Floor-plan software",
     platforms: ["Installable web app for desktop and mobile"],
     built: [
@@ -100,3 +104,6 @@ export const projects: Project[] = [
 ];
 
 export const activeProjects = projects.filter((p) => p.status === "active");
+
+export const productPath = (project: Project) => `/products/${project.slug}`;
+export const productAt = (path: string) => activeProjects.find(p => productPath(p) === path.replace(/\/+$/, ""));

@@ -29,7 +29,7 @@ export default function ServicesExplorer({ service, index }: { service: Service;
   const example = cases[service.slug];
   const guide = featuredGuide(service);
   return (
-    <section className="practice-chapter" data-tone={index === 1 ? "vd" : "paper"} data-label={service.shortName} id={service.slug} tabIndex={-1} aria-labelledby={`title-${service.slug}`}>
+    <section className="practice-chapter" data-service={service.slug} data-tone={index === 1 ? "vd" : "paper"} data-label={service.shortName} id={service.slug} tabIndex={-1} aria-labelledby={`title-${service.slug}`}>
       <Scene className="chapter-scene">
         <ServiceDrawing service={service} />
         <div className="page-container chapter-flow">

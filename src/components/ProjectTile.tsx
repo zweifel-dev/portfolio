@@ -1,8 +1,16 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Project } from "@/lib/projects";
+import { productPath, type Project } from "@/lib/projects";
 import FoxtrailExample from "./FoxtrailExample";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
+
+export function FoxLandscape() {
+  return (
+    <img className="fox-landscape" src="/brand/foxtrail-landscape-1600.webp"
+      srcSet="/brand/foxtrail-landscape-720.webp 720w, /brand/foxtrail-landscape-1600.webp 1600w"
+      sizes="(max-width: 850px) 100vw, 65vw" alt="" width="1600" height="800" />
+  );
+}
 
 export function ProductActions({ project, gallery = false }: { project: Project; gallery?: boolean }) {
   const { external, href, label } = project.primaryAction;
@@ -13,12 +21,13 @@ export function ProductActions({ project, gallery = false }: { project: Project;
         className="spot-action inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--spot)] px-5 text-sm font-semibold">
         {label}<Icon size={18} />
       </a>
-      {project.slug === "foxtrail" ? (
+      {project.slug === "foxtrail" && gallery ? (
         <a href="https://foxtrail.tech/sample-report" target="_blank" rel="noopener noreferrer">
           Sample report <ArrowUpRight size={16} />
         </a>
-      ) : !gallery && (
-        <Link to={`/projects?product=${project.slug}`}>Inside the {project.slug === "midnight-alibi" ? "game" : "app"} <ArrowRight size={16} /></Link>
+      ) : null}
+      {!gallery && (
+        <Link to={productPath(project)}>Inside {project.name} <ArrowRight size={16} /></Link>
       )}
     </div>
   );
@@ -42,7 +51,7 @@ export default function ProjectTile({ project, active }: { project: Project; act
         <ProductActions project={project} />
       </div>
       <div className="product-scene">
-        {project.slug === "foxtrail" && <div className="report-underlay" aria-hidden="true" />}
+        {active && project.slug === "foxtrail" && <FoxLandscape />}
         {active && <ProductDemo project={project} />}
       </div>
     </article>

@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import ProductsMenu from "./ProductsMenu";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
@@ -10,6 +11,7 @@ import { navItems as manifestNav } from "@/lib/routes";
 export interface NavLink {
   path: string;
   label: string;
+  section?: string;
 }
 
 interface NavigationProps {
@@ -59,7 +61,7 @@ const Navigation = ({
 
         {/* Desktop */}
         <div className="hidden items-center gap-1 min-[900px]:flex">
-          {items.map((item) => (
+          {items.map((item) => item.section === "projects" ? <ProductsMenu key="products" /> : (
             <Link
               key={item.path}
               to={item.path}
@@ -86,7 +88,8 @@ const Navigation = ({
           <Menu />
         </Button>
       </nav>
-      <dialog id="mobile-menu" ref={dialog} aria-label="Site menu"
+      <dialog id="mobile-menu" ref={dialog}
+        onClose={e => { const menu = e.currentTarget.querySelector("details"); if (menu) menu.open = false; }} aria-label="Site menu"
         onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
         <div>
           <div className="menu-top">
@@ -94,7 +97,8 @@ const Navigation = ({
             <button type="button" aria-label="Close menu" onClick={() => dialog.current.close()}><X /></button>
           </div>
           <nav aria-label="Mobile">
-            {[...items, cta, ...(isCompany ? manifestNav("footer") : [])].map(item => (
+            {[...items, cta, ...(isCompany ? manifestNav("footer") : [])].map(item => item.section === "projects" ?
+              <ProductsMenu key="products" onSelect={() => dialog.current.close()} /> : (
               <Link key={item.path} to={item.path} aria-current={isActive(item.path) ? "page" : undefined}
                 onClick={() => dialog.current.close()}>{item.label}<span aria-hidden="true">↗</span></Link>
             ))}

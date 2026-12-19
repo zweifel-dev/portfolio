@@ -37,7 +37,6 @@ export default function Choice({ label, items, current, onChange, underline }: P
           {index === current && (
             <motion.span
               layoutId={id}
-              transition={{ type: "spring", stiffness: 480, damping: 38 }}
               className={cn("absolute", underline ? "inset-x-0 -bottom-px h-[3px] bg-accent" : "inset-0 rounded-md bg-card shadow-sm")}
             />
           )}

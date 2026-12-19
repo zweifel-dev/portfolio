@@ -23,7 +23,7 @@ export const guides = [
   },
   {
     slug: "lifecycle", title: "Follow a change from ticket to release", group: "Delivery",
-    description: "Trace one change through development, review and release. See what evidence to keep at each step.",
+    description: "See what each agent needs to pass a change on to the next stage of delivery.",
     shortcut: "Checks before release", anchor: "gates",
   },
   {

@@ -50,9 +50,6 @@ export default function ProductCarousel({ current, select }: { current: number; 
         </div>
         <div className="product-controls">
           <div className="product-arrows flex items-center justify-center gap-2">
-            <Link to="/projects" className="mr-2 hidden min-h-11 items-center gap-1 text-sm hover:underline xl:flex">
-              All products <ArrowRight size={16} />
-            </Link>
             <button type="button" data-preview="prev" aria-label="Previous product" className="round-control" onClick={() => api?.scrollPrev(reduce)}>
               <ArrowLeft size={19} />
             </button>
@@ -72,8 +69,7 @@ export default function ProductCarousel({ current, select }: { current: number; 
                   api?.scrollTo(next, reduce);
                 }}
                 data-product={p.colors} aria-pressed={current === i}>
-                {current === i && <motion.span className="product-marker" layoutId="selected-product"
-                  transition={{ type: "spring", stiffness: 340, damping: 30 }} />}
+                {current === i && <motion.span className="product-marker" layoutId="selected-product" />}
                 <span className="dock-icon">
                   <img src={p.art.image} alt="" width="46" height="46" />
                 </span>

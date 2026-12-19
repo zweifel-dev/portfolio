@@ -44,7 +44,7 @@ function DeliveryFlow() {
                     <path d={d} strokeWidth={thickness / n + .2} opacity=".18" />
                     <path d={d} strokeWidth="1" opacity=".43" />
                     <path className="current" d={d} pathLength={100} strokeWidth="1.8" strokeDasharray="1 4 10 85"
-                      style={{ animationDelay: `${-.12 * (j % 13)}s` }} />
+                      style={{ animationDelay: `calc(var(--motion-stagger) * ${-2 * (j % 13)})` }} />
                   </g>;
                 })}
               </g>

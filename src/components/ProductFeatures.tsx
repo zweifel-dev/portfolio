@@ -25,7 +25,7 @@ function AssistantExample({ project }: { project: Project }) {
     <div className="gallery-feature">
       <div>
         <span className="feature-label">Coding assistants</span>
-        <h3>Code, terms and decisions</h3>
+        <h2>Code, terms and decisions</h2>
         <p>Tracing a missing receipt through checkout.</p>
         <a href={project.support.help}>Read the docs <ArrowUpRight size={16} /></a>
       </div>
@@ -55,7 +55,7 @@ function PuzzleBook() {
     <div className="gallery-feature">
       <div>
         <span className="feature-label">Paperback &amp; hardcover</span>
-        <h3>80 cases on paper</h3>
+        <h2>80 cases on paper</h2>
         <p>Twenty puzzles per level, with solutions in the back.</p>
         <a href="/midnight-alibi/#book">Find the book <ArrowRight size={16} /></a>
       </div>
@@ -74,7 +74,7 @@ function FloorArea() {
     <div className="gallery-feature">
       <div>
         <span className="feature-label">Sample floor plan</span>
-        <h3>Floor area</h3>
+        <h2>Floor area</h2>
         <p>Drag to resize the room.</p>
       </div>
       <div className="floor-area">

@@ -2,6 +2,7 @@
 // the navigation, the prerender step, redirects and sitemap.xml (scripts/prerender.mjs).
 // Keep this file free of `@/` imports and JSX: scripts/prerender.mjs loads it directly with Node.
 import { lazy } from "react";
+import { activeProjects, productPath } from "./projects.ts";
 import { guides, methodPath } from "./guides.ts";
 import type { ComponentType, LazyExoticComponent } from "react";
 
@@ -122,15 +123,15 @@ export const routes: RouteEntry[] = [
     description: guide.description,
     section: "method" as const,
   })),
-  {
-    path: "/projects",
+  ...activeProjects.map((product, index): RouteEntry => ({
+    path: productPath(product),
     component: Projects,
-    title: "Products · Zweifel Tech LLC",
-    description:
-      "Explore Foxtrail for AI SDLC metrics, Midnight Alibi for mystery puzzles and Vulpen Design for floor plans. Built by Zweifel Tech LLC.",
-    nav: { area: "primary", label: "Products", order: 1 },
+    title: `${product.name} · ${product.category} · Zweifel Tech LLC`,
+    description: product.description,
+    ogImage: { ft: "/brand/foxtrail-landscape-1600.webp", ma: "/midnight-alibi/assets/og-image.jpg", vd: "/brand/kitchen.webp" }[product.colors],
+    nav: index === 0 ? { area: "primary", label: "Products", order: 1 } : undefined,
     section: "projects",
-  },
+  })),
   {
     path: "/company",
     component: Company,
@@ -217,6 +218,9 @@ export const routes: RouteEntry[] = [
 
 // Old URLs that still have links pointing at them (LinkedIn, résumés, search results). Each lands on its new page in one hop.
 export const redirects: RedirectEntry[] = [
+  { from: "/projects", to: productPath(activeProjects[0]) },
+  { from: "/products", to: productPath(activeProjects[0]) },
+  { from: "/method/measurements", to: "/method/measurement" },
   { from: "/about", to: "/brandon" },
   { from: "/reflections", to: "/brandon/reflections" },
   { from: "/research", to: "/method" },
