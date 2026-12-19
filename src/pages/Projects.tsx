@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { activeProjects, productAt, productPath, suspects, type Project } from "@/lib/projects";
-import { FoxLandscape, ProductActions, ProductDemo } from "@/components/ProjectTile";
+import { FoxtrailArtwork, ProductActions, ProductDemo } from "@/components/ProjectTile";
 import ProductFeatures from "@/components/ProductFeatures";
 import "./projects.css";
 
@@ -30,7 +30,7 @@ function Showcase({ project }: { project: Project }) {
         </div>
         <div className="folio-art">
           {colors === "ft" ?
-            <FoxLandscape /> : colors === "ma" ?
+            <FoxtrailArtwork /> : colors === "ma" ?
             <div className="alibi-portraits">
               {suspects.map(name => <figure key={name}>
                 <img src={`/midnight-alibi/assets/suspects/${name.toLowerCase()}-full.webp`} alt="" width="320" height="480" />

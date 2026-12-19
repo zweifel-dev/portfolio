@@ -75,7 +75,7 @@ test.describe("company pages", () => {
     await expect(page.getByRole("link", { name: "Open Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
     expect(links).toContain("/midnight-alibi/");
     expect(links).toContain("https://vulpendesign.com");
-    const artwork = page.locator(".fox-landscape img");
+    const artwork = page.locator(".foxtrail-art img");
     await expect(artwork).toBeVisible();
     await expect(artwork).toHaveAttribute("alt", /failed check.*passing check.*release/);
     await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -240,14 +240,15 @@ test.describe("company pages", () => {
       await expect(page.locator(".site-nav")).toHaveAttribute("data-tone", tone);
       await expect(page.locator(".site-end")).toHaveAttribute("data-tone", tone);
       if (tone === "ft") {
-        const artwork = main.locator(".fox-landscape img");
+        const artwork = main.locator(".foxtrail-art img");
         await expect(artwork).toBeVisible();
         const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
         expect(new URL(preview!).pathname).toBe(await artwork.getAttribute("src"));
         const desktop = page.viewportSize()!;
         await page.setViewportSize({ width: 860, height: 900 });
-        // The release marker sits 6% in from the right edge of the artwork.
+        // Keep the whole fox, from the curled tail to the whiskers, inside the viewport.
         const box = await artwork.boundingBox();
+        expect(box!.x + box!.width * .08).toBeGreaterThan(0);
         expect(box!.x + box!.width * .94).toBeLessThan(860);
         await page.setViewportSize(desktop);
         await expect(main).toContainText("AI SDLC metrics");

@@ -6,26 +6,26 @@ import { foxDeliveryArt, productPath, type Project } from "@/lib/projects";
 import FoxtrailExample from "./FoxtrailExample";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
 
-// Follow the retry branch in the illustration. Break the stroke at each dot
-// so the check results stay legible throughout the animation.
+// Trace the ribbons on the fox's tail in the artwork's original coordinates.
+// Stop at the failed check, then follow the passing branch to the package.
 const retryTrail = [
-  "M304 516 Q399 480 441 497",
-  "M475 534 Q477 613 592 612",
-  "M677 613 Q764 600 819 611",
-  "M890 615 Q980 626 1026 620",
-  "M1112 618 Q1207 618 1225 539",
-  "M1269 507 C1342 511 1370 488 1468 511",
+  "M246 411 Q258 446 297 455 C335 470 368 466 403 491",
+  "M414 482 Q403 434 462 402 L505 383",
+  "M427 508 Q477 561 552 549",
+  "M639 551 C697 555 730 576 799 623",
+  "M799 623 Q927 704 1057 712",
+  "M1057 712 C1175 715 1243 653 1338 620",
 ];
 
-export function FoxLandscape() {
+export function FoxtrailArtwork() {
   const figure = useRef<HTMLDivElement>(null);
   const visible = useInView(figure, { amount: .75, once: true });
   const [loaded, setLoaded] = useState(false);
   return (
-    <div className="fox-landscape" ref={figure}>
+    <div className="foxtrail-art" ref={figure}>
       <img src={foxDeliveryArt.large} srcSet={`${foxDeliveryArt.small} 720w, ${foxDeliveryArt.large} 1600w`}
         sizes="(max-width: 850px) 100vw, 65vw" width="1600" height="800" onLoad={() => setLoaded(true)}
-        alt="A fox leaps over a code branch. A failed check leads to a fix, a passing check and a merge into the release." />
+        alt="An orange fox faces forward. A code path woven into its tail branches at a failed check, then follows a passing check to release." />
       {visible && loaded && (
         <svg aria-hidden="true" viewBox="0 0 1774 887" fill="none" stroke="#ffe8bc" strokeWidth="12" strokeLinecap="round">
           {retryTrail.map((d, i) => (
@@ -76,7 +76,7 @@ export default function ProjectTile({ project, active }: { project: Project; act
         <ProductActions project={project} />
       </div>
       <div className="product-scene">
-        {active && project.slug === "foxtrail" && <FoxLandscape />}
+        {active && project.slug === "foxtrail" && <FoxtrailArtwork />}
         {active && <ProductDemo project={project} />}
       </div>
     </article>

@@ -56,17 +56,17 @@
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
   @keyframes unfold-print {from{translate:0 8%}to{translate:0 0}}
-  .folio-art>:is(img,.fox-landscape),.chapter-demo>div:last-child,.chapter-extra .gallery-feature> :last-child {animation:unfold-print linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .folio-art>:is(img,.foxtrail-art),.chapter-demo>div:last-child,.chapter-extra .gallery-feature> :last-child {animation:unfold-print linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
-.folio-art .fox-landscape {
+.folio-art .foxtrail-art {
   width: 119%;
   margin: -8% -8% -8% -11%;
 }
 @media(min-width:1280px) {
-  .folio-art .fox-landscape { width: 124%; margin-right: -13%; }
+  .folio-art .foxtrail-art { width: 124%; margin-right: -13%; }
 }
 .gallery-piece[data-product=ft] .folio-name p:last-child {max-width: 16em; text-wrap: balance}
 @media(max-width:850px) {
-  .folio-art .fox-landscape { width: 108%; margin: -3% -4%; }
+  .folio-art .foxtrail-art { width: 108%; margin: -3% -4%; }
 }
