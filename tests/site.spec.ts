@@ -75,7 +75,10 @@ test.describe("company pages", () => {
     await expect(page.getByRole("link", { name: "Open Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
     expect(links).toContain("/midnight-alibi/");
     expect(links).toContain("https://vulpendesign.com");
-    await expect(page.locator(".fox-landscape")).toBeVisible();
+    const artwork = page.locator(".fox-landscape img");
+    await expect(artwork).toBeVisible();
+    await expect(artwork).toHaveAttribute("alt", /failed check.*passing check.*release/);
+    await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator(".guide-shelf .guide-art")).toHaveCount(3);
     const chart = page.locator(".fox-panel");
     await expect(chart).toContainText("Sample data");
@@ -237,6 +240,16 @@ test.describe("company pages", () => {
       await expect(page.locator(".site-nav")).toHaveAttribute("data-tone", tone);
       await expect(page.locator(".site-end")).toHaveAttribute("data-tone", tone);
       if (tone === "ft") {
+        const artwork = main.locator(".fox-landscape img");
+        await expect(artwork).toBeVisible();
+        const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
+        expect(new URL(preview!).pathname).toBe(await artwork.getAttribute("src"));
+        const desktop = page.viewportSize()!;
+        await page.setViewportSize({ width: 860, height: 900 });
+        // The release marker sits 6% in from the right edge of the artwork.
+        const box = await artwork.boundingBox();
+        expect(box!.x + box!.width * .94).toBeLessThan(860);
+        await page.setViewportSize(desktop);
         await expect(main).toContainText("AI SDLC metrics");
         await expect(main.getByText("Median time to production")).toBeVisible();
         await main.getByRole("button", { name: "Trace a change" }).click();

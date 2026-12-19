@@ -20,7 +20,7 @@
 [data-product=ma] .folio-name h1{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(4rem,6vw,8rem);letter-spacing:-.05em}
 .folio-name p:last-child {font-size:clamp(1.25rem,2vw,2rem);letter-spacing:-.04em}
 .folio-art {grid-area:1/2/3/3;align-self:center;min-width:0}
-.folio-art>img:not(.fox-landscape) {display:block;margin:auto;width:100%;object-fit:cover;aspect-ratio:1.55;rotate:3deg;box-shadow:0 30px 65px #0005}
+.folio-art>img {display:block;margin:auto;width:100%;object-fit:cover;aspect-ratio:1.55;rotate:3deg;box-shadow:0 30px 65px #0005}
 .alibi-portraits {display:flex;justify-content:center;padding:9% 0}
 .alibi-portraits figure {background:#efe0bc;color:#261a10;flex:0 0 37%;padding:1.1%;text-align:center;font:italic clamp(1rem,2vw,2rem) Georgia,serif;box-shadow:0 20px 32px #0009}
 .alibi-portraits img {width:100%;aspect-ratio:2/3;object-fit:cover;margin-bottom:.35em}
@@ -56,16 +56,17 @@
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
   @keyframes unfold-print {from{translate:0 8%}to{translate:0 0}}
-  .folio-art>img,.chapter-demo>div:last-child,.chapter-extra .gallery-feature> :last-child {animation:unfold-print linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .folio-art>:is(img,.fox-landscape),.chapter-demo>div:last-child,.chapter-extra .gallery-feature> :last-child {animation:unfold-print linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
 .folio-art .fox-landscape {
-  width: 135%;
-  max-width: none;
-  margin: -10% -18%;
-  mask-image: radial-gradient(ellipse 56% 57% at 50% 50%,black 65%,transparent 99%);
+  width: 119%;
+  margin: -8% -8% -8% -11%;
+}
+@media(min-width:1280px) {
+  .folio-art .fox-landscape { width: 124%; margin-right: -13%; }
 }
 .gallery-piece[data-product=ft] .folio-name p:last-child {max-width: 16em; text-wrap: balance}
 @media(max-width:850px) {
-  .folio-art .fox-landscape { width: 115%; margin: -3% -7.5%; }
+  .folio-art .fox-landscape { width: 108%; margin: -3% -4%; }
 }

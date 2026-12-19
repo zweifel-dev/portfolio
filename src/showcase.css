@@ -137,6 +137,26 @@
 .product-actions { display: flex; gap: .25rem 1.1rem; flex-wrap: wrap; margin-top: 1.75rem; align-items: center; }
 .product-actions a:not(.spot-action) { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .9rem; font-weight: 500; }
 .product-actions a:not(.spot-action):hover { text-decoration: underline; text-underline-offset: .25em; }
+.fox-landscape {
+  position: relative;
+  mask-image: radial-gradient(ellipse 55% 58% at 50% 53%,black 64%,rgb(0 0 0 / .95) 76%,transparent),
+              linear-gradient(90deg,transparent,black 8% 92%,transparent),
+              linear-gradient(transparent,black 10% 79%,transparent);
+  mask-composite: intersect;
+}
+.fox-landscape img { width: 100%; }
+.fox-landscape svg { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fox-landscape svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .fox-landscape path {
+    stroke-dasharray: .36 1.1;
+    animation: follow-commit var(--motion-enter) linear both;
+  }
+  @keyframes follow-commit {
+    from { stroke-dashoffset: .4; }
+    to { stroke-dashoffset: -1.05; }
+  }
+}
 .product-scene { min-width: 0; margin: 0 .8rem; }
 .fox-panel, .case-preview, .room-preview {
   border-radius: 1.35rem;

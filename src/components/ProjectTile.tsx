@@ -1,14 +1,39 @@
+import { useRef, useState } from "react";
+import { useInView } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { productPath, type Project } from "@/lib/projects";
+import { foxDeliveryArt, productPath, type Project } from "@/lib/projects";
 import FoxtrailExample from "./FoxtrailExample";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
 
+// Follow the retry branch in the illustration. Break the stroke at each dot
+// so the check results stay legible throughout the animation.
+const retryTrail = [
+  "M304 516 Q399 480 441 497",
+  "M475 534 Q477 613 592 612",
+  "M677 613 Q764 600 819 611",
+  "M890 615 Q980 626 1026 620",
+  "M1112 618 Q1207 618 1225 539",
+  "M1269 507 C1342 511 1370 488 1468 511",
+];
+
 export function FoxLandscape() {
+  const figure = useRef<HTMLDivElement>(null);
+  const visible = useInView(figure, { amount: .75, once: true });
+  const [loaded, setLoaded] = useState(false);
   return (
-    <img className="fox-landscape" src="/brand/foxtrail-landscape-1600.webp"
-      srcSet="/brand/foxtrail-landscape-720.webp 720w, /brand/foxtrail-landscape-1600.webp 1600w"
-      sizes="(max-width: 850px) 100vw, 65vw" alt="" width="1600" height="800" />
+    <div className="fox-landscape" ref={figure}>
+      <img src={foxDeliveryArt.large} srcSet={`${foxDeliveryArt.small} 720w, ${foxDeliveryArt.large} 1600w`}
+        sizes="(max-width: 850px) 100vw, 65vw" width="1600" height="800" onLoad={() => setLoaded(true)}
+        alt="A fox leaps over a code branch. A failed check leads to a fix, a passing check and a merge into the release." />
+      {visible && loaded && (
+        <svg aria-hidden="true" viewBox="0 0 1774 887" fill="none" stroke="#ffe8bc" strokeWidth="12" strokeLinecap="round">
+          {retryTrail.map((d, i) => (
+            <path key={d} d={d} pathLength="1" style={{ animationDelay: `calc(var(--motion-story) * ${i} / ${retryTrail.length})` }} />
+          ))}
+        </svg>
+      )}
+    </div>
   );
 }
 

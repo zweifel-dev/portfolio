@@ -6,7 +6,7 @@ import Choice from "@/components/Choice";
 import ServiceArt from "@/components/ServiceArt";
 import ProductCarousel from "@/components/ProductCarousel";
 import ProductFeatures from "@/components/ProductFeatures";
-import { activeProjects, productPath, type Project } from "@/lib/projects";
+import { activeProjects, foxDeliveryArt, productPath, type Project } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { guideBySlug, guides, methodPath } from "@/lib/guides";
 import "./guides.css";
@@ -111,7 +111,7 @@ function MoreProducts({ project }: { project: Project }) {
               <div className="studio-art">
                 {art === "book" && <img className="studio-manor" loading="lazy" src="/brand/manor.webp" alt="" />}
                 {art === "room" && <img loading="lazy" src="/brand/kitchen.webp" alt="" />}
-                <img loading="lazy" src={art === "book" ? "/brand/book.webp" : art === "room" ? "/brand/plan.webp" : "/brand/foxtrail-landscape-720.webp"}
+                <img loading="lazy" src={art === "book" ? "/brand/book.webp" : art === "room" ? "/brand/plan.webp" : foxDeliveryArt.small}
                   alt="" decoding="async" />
               </div>
               <h3>{other.name} <ArrowUpRight /></h3>

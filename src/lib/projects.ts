@@ -17,6 +17,11 @@ export interface Project {
   status: "active" | "retired";
 }
 
+export const foxDeliveryArt = {
+  small: "/brand/foxtrail-delivery-720.webp",
+  large: "/brand/foxtrail-delivery-1600.webp",
+};
+
 export const suspects = ["Ada", "Basil", "Clara"];
 
 export const projects: Project[] = [

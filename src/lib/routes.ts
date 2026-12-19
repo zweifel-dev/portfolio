@@ -2,7 +2,7 @@
 // the navigation, the prerender step, redirects and sitemap.xml (scripts/prerender.mjs).
 // Keep this file free of `@/` imports and JSX: scripts/prerender.mjs loads it directly with Node.
 import { lazy } from "react";
-import { activeProjects, productPath } from "./projects.ts";
+import { activeProjects, foxDeliveryArt, productPath } from "./projects.ts";
 import { guides, methodPath } from "./guides.ts";
 import type { ComponentType, LazyExoticComponent } from "react";
 
@@ -128,7 +128,7 @@ export const routes: RouteEntry[] = [
     component: Projects,
     title: `${product.name} · ${product.category} · Zweifel Tech LLC`,
     description: product.description,
-    ogImage: { ft: "/brand/foxtrail-landscape-1600.webp", ma: "/midnight-alibi/assets/og-image.jpg", vd: "/brand/kitchen.webp" }[product.colors],
+    ogImage: { ft: foxDeliveryArt.large, ma: "/midnight-alibi/assets/og-image.jpg", vd: "/brand/kitchen.webp" }[product.colors],
     nav: index === 0 ? { area: "primary", label: "Products", order: 1 } : undefined,
     section: "projects",
   })),
