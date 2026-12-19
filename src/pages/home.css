@@ -8,8 +8,9 @@
   transform: scale(1.3) rotate(-12deg); filter: invert(1); mix-blend-mode: screen; opacity: .2;
 }
 .home .foxtrail-art {
-  width: 108%; margin: -2% -4% 0;
+  margin-bottom: clamp(.85rem, 1.6vw, 1.65rem);
 }
+.home .foxtrail-art::before { inset-inline: 0; }
 .home .product-scene > .fox-panel {position:relative;}
 @media (min-width: 1024px) {
   .home .showcase .page-container { max-width: 104rem; width: 93%; }
@@ -165,8 +166,11 @@
 .product-chapter {background:var(--field);color:var(--type);padding-block:clamp(3rem,8vw,9rem) clamp(6rem,11vw,12rem);margin-bottom:-4vw}
 .product-chapter[data-product=ma] {background:linear-gradient(var(--field),transparent 35%),linear-gradient(95deg,var(--field),#14121733),url("/brand/manor.webp") center/cover}
 .product-chapter .gallery-feature h2 {font-size:clamp(3rem,6vw,7rem);line-height:1}
-.studio-report .studio-art {aspect-ratio:2; background:var(--field)}
-.studio-report img {width:100%; transition:scale var(--motion-reveal)}
+.studio-report .studio-art {
+  aspect-ratio: 2;
+  background: radial-gradient(ellipse, #5bb3c43d, transparent 70%);
+}
+.studio-report img {width: 92%; transition: scale var(--motion-reveal)}
 .row-percent {margin-left:auto;font:500 clamp(.9rem,1.3vw,1.35rem) "JetBrains Mono Variable",monospace;letter-spacing:-.04em}
 .run-results button{width:100%}
 .run-results button:is(:hover,[aria-pressed=true])::after{display:none}

@@ -139,8 +139,18 @@
 .product-actions a:not(.spot-action):hover { text-decoration: underline; text-underline-offset: .25em; }
 .foxtrail-art {
   position: relative;
-  mask-image: url("./components/foxtrail-mask.svg");
-  mask-size: 100% 100%;
+  isolation: isolate;
+}
+.foxtrail-art::before {
+  content: "";
+  position: absolute;
+  inset: -24% -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #8fc7a65e 1px, transparent 1.3px) center / 16px 16px,
+    radial-gradient(ellipse at 62% 45%, #19656d99, transparent 68%);
+  mask-image: radial-gradient(ellipse closest-side, black 45%, transparent);
 }
 .foxtrail-art img { width: 100%; }
 .foxtrail-art svg { display: none; }

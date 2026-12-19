@@ -6,15 +6,15 @@ import { foxDeliveryArt, productPath, type Project } from "@/lib/projects";
 import FoxtrailExample from "./FoxtrailExample";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
 
-// Trace the ribbons on the fox's tail in the artwork's original coordinates.
+// Follow the tail's light trails using coordinates from the original artwork.
 // Stop at the failed check, then follow the passing branch to the package.
 const retryTrail = [
-  "M246 411 Q258 446 297 455 C335 470 368 466 403 491",
-  "M414 482 Q403 434 462 402 L505 383",
-  "M427 508 Q477 561 552 549",
-  "M639 551 C697 555 730 576 799 623",
-  "M799 623 Q927 704 1057 712",
-  "M1057 712 C1175 715 1243 653 1338 620",
+  "M202 413 Q224 446 261 457 C302 469 326 470 365 490",
+  "M374 480 Q369 421 424 392 L467 373",
+  "M391 507 Q455 562 515 556",
+  "M620 556 C676 560 745 606 792 634",
+  "M792 634 Q949 727 1060 723",
+  "M1060 723 C1185 717 1264 662 1344 634",
 ];
 
 export function FoxtrailArtwork() {
@@ -24,10 +24,10 @@ export function FoxtrailArtwork() {
   return (
     <div className="foxtrail-art" ref={figure}>
       <img src={foxDeliveryArt.large} srcSet={`${foxDeliveryArt.small} 720w, ${foxDeliveryArt.large} 1600w`}
-        sizes="(max-width: 850px) 100vw, 65vw" width="1600" height="800" onLoad={() => setLoaded(true)}
-        alt="An orange fox faces forward. A code path woven into its tail branches at a failed check, then follows a passing check to release." />
+        sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 850px) calc(100vw - 3rem), 65vw" width="1600" height="800" onLoad={() => setLoaded(true)}
+        alt="An orange fox made of glowing facets. A trail through its tail shows a failed check, a passing check and the release." />
       {visible && loaded && (
-        <svg aria-hidden="true" viewBox="0 0 1774 887" fill="none" stroke="#ffe8bc" strokeWidth="12" strokeLinecap="round">
+        <svg aria-hidden="true" viewBox="0 0 1774 887" fill="none" stroke="#fff9dd" strokeWidth="10" strokeLinecap="round">
           {retryTrail.map((d, i) => (
             <path key={d} d={d} pathLength="1" style={{ animationDelay: `calc(var(--motion-story) * ${i} / ${retryTrail.length})` }} />
           ))}

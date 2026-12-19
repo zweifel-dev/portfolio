@@ -60,13 +60,13 @@
  }
 }
 .folio-art .foxtrail-art {
-  width: 119%;
-  margin: -8% -8% -8% -11%;
+  width: 106%;
+  margin: -4% -2% -4% -4%;
 }
 @media(min-width:1280px) {
-  .folio-art .foxtrail-art { width: 124%; margin-right: -13%; }
+  .folio-art .foxtrail-art { width: 112%; margin-right: -8%; }
 }
 .gallery-piece[data-product=ft] .folio-name p:last-child {max-width: 16em; text-wrap: balance}
 @media(max-width:850px) {
-  .folio-art .foxtrail-art { width: 108%; margin: -3% -4%; }
+  .folio-art .foxtrail-art { width: 100%; margin: 0; }
 }

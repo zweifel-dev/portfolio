@@ -3,6 +3,8 @@
 // and unknown paths get 404.html with status 404.
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import sharp from "sharp";
+import { foxDeliveryArt } from "../src/lib/projects";
 import { routes, redirects, canonicalUrl } from "../src/lib/routes";
 import { guides } from "../src/lib/guides";
 import { methodPages, methodPath } from "../src/lib/method";
@@ -79,6 +81,11 @@ test.describe("company pages", () => {
     await expect(artwork).toBeVisible();
     await expect(artwork).toHaveAttribute("alt", /failed check.*passing check.*release/);
     await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    for (const src of Object.values(foxDeliveryArt)) {
+      const image = await page.request.get(src);
+      const { channels } = await sharp(await image.body()).stats();
+      expect(channels[3], src).toMatchObject({ min: 0, max: 255 });
+    }
     await expect(page.locator(".guide-shelf .guide-art")).toHaveCount(3);
     const chart = page.locator(".fox-panel");
     await expect(chart).toContainText("Sample data");
@@ -248,8 +255,8 @@ test.describe("company pages", () => {
         await page.setViewportSize({ width: 860, height: 900 });
         // Keep the whole fox, from the curled tail to the whiskers, inside the viewport.
         const box = await artwork.boundingBox();
-        expect(box!.x + box!.width * .08).toBeGreaterThan(0);
-        expect(box!.x + box!.width * .94).toBeLessThan(860);
+        expect(box!.x).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(860);
         await page.setViewportSize(desktop);
         await expect(main).toContainText("AI SDLC metrics");
         await expect(main.getByText("Median time to production")).toBeVisible();
