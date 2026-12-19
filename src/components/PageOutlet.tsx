@@ -21,9 +21,10 @@ const PageOutlet = () => {
       // The directory restores its own scroll position before the view transition.
       if (!/^\/guides\/?$/.test(pathname)) window.scrollTo({ top: 0, behavior: "instant" });
       if (!guideNavigation && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const tokens = getComputedStyle(document.documentElement);
         document.getElementById("main")?.animate(
           [{ opacity: .7, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
-          { duration: 260, easing: "ease-out" },
+          { duration: parseFloat(tokens.getPropertyValue("--motion-enter")), easing: tokens.getPropertyValue("--ease-out") },
         );
       }
     }

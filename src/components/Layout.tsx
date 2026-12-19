@@ -6,7 +6,7 @@ import PageOutlet from "./PageOutlet";
 import { company, copyright } from "@/lib/company";
 import { navItems } from "@/lib/routes";
 import { guides, methodPath } from "@/lib/guides";
-import { activeProjects } from "@/lib/projects";
+import { activeProjects, productAt, productPath } from "@/lib/projects";
 import "./frame.css";
 
 // Observe a narrow strip below the sticky bar. No React updates on scroll.
@@ -68,7 +68,8 @@ function ending(path: string) {
   if (guide >= 0) {
     return ["Foxtrail", "Explore the sample report", "https://foxtrail.tech/sample-report"];
   }
-  if (path === "/projects") return ["Product help", "Documentation & support", "/support"];
+  const product = productAt(path);
+  if (product) return [product.name, "Help & privacy", "/support#" + product.slug];
   if (path === "/guides") return ["In practice", "Explore the AI Lab", "/services/ai-training"];
   if (path === "/company") return ["Zweifel Tech", "Get in touch", "/contact"];
   if (path === "/") return ["Company", "About Zweifel Tech", "/company"];
@@ -81,9 +82,16 @@ export default function Layout() {
   const path = useLocation().pathname.replace(/\/+$/, "") || "/";
   const frame = useSectionColors(path);
   const guide = path.startsWith("/method") || path === "/guides";
-  const base = guide ? "read" : path === "/services" ? "paper" : path === "/projects" ? activeProjects[0].colors : "navy";
-  const tail = path === "/projects" ? activeProjects.at(-1).colors : path === "/" || path === "/company" ? "navy" : path === "/services" ? "paper" : "read";
+  const product = productAt(path);
+  const base = guide ? "read" : path === "/services" ? "paper" : product?.colors ?? "navy";
+  const tail = product?.colors ?? (path === "/" || path === "/company" ? "navy" : path === "/services" ? "paper" : "read");
   const next = ending(path);
+  const footerLinks = [
+    ...activeProjects.map(p => ({ path: productPath(p), label: p.name })),
+    ...navItems("primary").filter(item => item.section !== "projects"),
+    ...navItems("footer"),
+    { path: "/contact", label: "Contact" },
+  ];
   return (
     <div className="company-frame flex min-h-screen flex-col bg-background" data-base={base} ref={frame}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]">Skip to content</a>
@@ -97,7 +105,7 @@ export default function Layout() {
           <div className="end-links">
             <p><img src={company.logo.mark.src96} alt="" width="34" height="34" loading="lazy" />{copyright()}</p>
             <nav aria-label="Footer">
-              {[...navItems("primary"), ...navItems("footer"), { path: "/contact", label: "Contact" }].map(l =>
+              {footerLinks.map(l =>
                 <Link key={l.path} to={l.path}>{l.label}</Link>)}
             </nav>
           </div>

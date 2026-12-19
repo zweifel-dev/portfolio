@@ -23,8 +23,7 @@ export default function MaturityList() {
         {method.maturity.map((l, i) => (
           <button type="button" key={l.id} data-preview={l.id} onClick={() => select(i)} aria-label={`${l.id} ${l.shortName}`} aria-pressed={i === index}>
             <motion.span className="level-column" initial={false}
-              animate={{ scaleY: .18 + .17 * i + (i === index ? .12 : 0), backgroundColor: i <= index ? "hsl(42, 78%, 52%)" : "#40527b" }}
-              transition={{ type: "spring", stiffness: 190, damping: 20 }} />
+              animate={{ scaleY: .18 + .17 * i + (i === index ? .12 : 0), backgroundColor: i <= index ? "hsl(42, 78%, 52%)" : "#40527b" }} />
             <span>{l.id}</span>
           </button>
         ))}

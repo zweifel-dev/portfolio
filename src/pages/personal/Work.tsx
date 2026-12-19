@@ -14,7 +14,7 @@ function Illustration({ topic }: { topic: string }) {
       <div className="mx-auto grid max-w-sm gap-1.5 [grid-template-columns:repeat(13,1fr)]" aria-hidden="true">
         {Array.from({ length: 65 }, (_, i) => (
           <span className={`panel-in aspect-square rounded-full ${i < 15 ? "bg-accent" : "bg-primary"}`}
-            key={i} style={{ animationDelay: `${i * 5}ms` }} />
+            key={i} style={{ animationDelay: `calc(var(--motion-stagger) * ${i} / 12)` }} />
         ))}
       </div>
     </div>
@@ -26,7 +26,7 @@ function Illustration({ topic }: { topic: string }) {
     <div className="flex flex-col items-center gap-3">
       <div className="flex w-full justify-center gap-1 sm:gap-3" aria-hidden="true">
         {Array.from({ length: ai ? 7 : 2 }, (_, i) => (
-          <span key={i} className="work-dot grid aspect-square w-11 place-items-center rounded-lg bg-muted" style={{ animationDelay: `${i * 50}ms` }}>
+          <span key={i} className="work-dot grid aspect-square w-11 place-items-center rounded-lg bg-muted" style={{ animationDelay: `calc(var(--motion-stagger) * ${i})` }}>
             <Source className="w-2/3 text-primary" />
           </span>
         ))}

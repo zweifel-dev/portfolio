@@ -15,7 +15,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
     "ai-training": "What to count",
   }[service.slug];
   return (
-    <>
+    <div data-service={service.slug}>
       <section className="hero-band service-hero" data-tone="navy" data-label={service.shortName}>
         <ServiceDrawing service={service} />
         <div className="page-container relative grid items-center gap-8 py-10 md:grid-cols-2 lg:gap-16 lg:py-14">
@@ -67,6 +67,6 @@ export default function ServiceLayout({ service, children }: { service: Service;
           </nav>
         </section>
       </div>
-    </>
+    </div>
   );
 }

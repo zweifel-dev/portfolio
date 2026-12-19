@@ -93,8 +93,7 @@ const Contact = () => {
               <div className="flex items-center gap-5">
                 <div className="relative mx-3 h-px flex-1 border-t border-dashed border-slate-400" aria-hidden="true">
                   <motion.span initial={false} className="absolute -top-3 -ml-3 grid h-6 w-6 place-items-center bg-white text-primary"
-                    animate={{ left: `${100 * completed / 3}%`, rotate: completed === 3 ? -10 : 30 }}
-                    transition={{ type: "spring", stiffness: 160, damping: 22 }}>
+                    animate={{ left: `${100 * completed / 3}%`, rotate: completed === 3 ? -10 : 30 }}>
                     <Send size={20} />
                   </motion.span>
                 </div>

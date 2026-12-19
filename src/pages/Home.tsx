@@ -1,3 +1,4 @@
+import GuideArt from "@/components/GuideArt";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ClipboardList, FileCode2, GitBranch, TestTubeDiagonal, ChartNoAxesCombined, Timer } from "lucide-react";
@@ -5,7 +6,7 @@ import Choice from "@/components/Choice";
 import ServiceArt from "@/components/ServiceArt";
 import ProductCarousel from "@/components/ProductCarousel";
 import ProductFeatures from "@/components/ProductFeatures";
-import { activeProjects, type Project } from "@/lib/projects";
+import { activeProjects, foxDeliveryArt, productPath, type Project } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { guideBySlug, guides, methodPath } from "@/lib/guides";
 import "./guides.css";
@@ -106,11 +107,11 @@ function MoreProducts({ project }: { project: Project }) {
           const art = other.colors === "ma" ? "book" : other.colors === "vd" ? "room" : "report";
           return (
             <Link key={other.slug} className={`studio-${art} placement-${i}`} data-product={other.colors}
-              to={`/projects?product=${other.slug}${art === "book" ? "&view=feature" : ""}`}>
+              to={productPath(other)}>
               <div className="studio-art">
                 {art === "book" && <img className="studio-manor" loading="lazy" src="/brand/manor.webp" alt="" />}
                 {art === "room" && <img loading="lazy" src="/brand/kitchen.webp" alt="" />}
-                <img loading="lazy" src={art === "book" ? "/brand/book.webp" : art === "room" ? "/brand/plan.webp" : "/brand/foxtrail-tour.webp"}
+                <img loading="lazy" src={art === "book" ? "/brand/book.webp" : art === "room" ? "/brand/plan.webp" : foxDeliveryArt.small}
                   alt="" decoding="async" />
               </div>
               <h3>{other.name} <ArrowUpRight /></h3>
@@ -141,20 +142,6 @@ const examples = {
   vd: ["Define how a room resize should affect the floor plan.", "Change one wall. Check that the plan and 3D view still agree.", "Track rework after release alongside time saved during development."],
 };
 
-function GuidePrint({ index }: { index: number }) {
-  return (
-    <svg viewBox="0 0 156 118" fill="none" stroke="currentColor" aria-hidden="true">
-      {Array.from({ length: 10 }, (_, i) => (
-        <g key={i} style={{ transitionDelay: `${i * 20}ms` }}>
-          {index === 0 && <rect x={16+i*6} y={9+i*3} width={59} height={75} rx="3" />}
-          {index === 1 && <path d={`M${5+i*4} 54l35 35 71-71`} />}
-          {index === 2 && <path d={`M10 ${96-i*3} l33 -25 29 11L144 ${26-i*2}`} />}
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 function GuidePreview({ project }: { project: Project }) {
   const [selected, select] = useState({ ft: 2, ma: 1, vd: 0 }[project.colors]);
   const { icon: Action, result: Result, guide, link, title } = stages[selected];
@@ -179,9 +166,9 @@ function GuidePreview({ project }: { project: Project }) {
           </div>
         </div>
         <nav aria-label="Featured AI guides" className="guide-shelf">
-          {featuredGuides[project.colors].map((slug, i) => (
+          {featuredGuides[project.colors].map((slug) => (
             <Link key={slug} to={methodPath(slug)}>
-              <GuidePrint index={i} />
+              <GuideArt slug={slug} />
               <span>{guideBySlug(slug).group}</span>
               <strong>{guideBySlug(slug).title}</strong><ArrowUpRight size={21} />
             </Link>

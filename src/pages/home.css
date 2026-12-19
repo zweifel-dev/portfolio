@@ -1,13 +1,17 @@
 .home { --paper: #f7f5ef; color: hsl(var(--navy)); background: var(--paper); }
 .home .showcase { overflow: clip; }
+.home .product-viewport { z-index: 1; }
 .showcase-art, .showcase-landscape { position: absolute; inset: 0; pointer-events: none; }
-.showcase-art { mask-image: linear-gradient(black 70%, transparent); }
 [data-product=ma] .showcase-landscape { background: linear-gradient(90deg,var(--field),#1412176b),url("/brand/manor.webp") center 46%/cover; }
 [data-product=vd] .showcase-landscape {
   background: url("/brand/plan.webp") 40% 53%/155% auto;
   transform: scale(1.3) rotate(-12deg); filter: invert(1); mix-blend-mode: screen; opacity: .2;
 }
-.report-underlay { display: none; }
+.home .foxtrail-art {
+  margin-bottom: clamp(.85rem, 1.6vw, 1.65rem);
+}
+.home .foxtrail-art::before { inset-inline: 0; }
+.home .product-scene > .fox-panel {position:relative;}
 @media (min-width: 1024px) {
   .home .showcase .page-container { max-width: 104rem; width: 93%; }
   .home .product-stage { min-height: clamp(37rem,50vw,55rem); grid-template-columns: 43% 53%; }
@@ -18,18 +22,13 @@
   .home .product-copy p { font-size: clamp(1.25rem,1.72vw,1.95rem); line-height: 1.35; max-width: 19em; }
   .home .product-actions { margin-top: 2rem; }
   .home .product-scene { position: relative; }
-  .home .product-scene > .fox-panel { position: relative; width: 84%; margin-top: 23%; margin-bottom: -8%; box-shadow: 0 2.8rem 5rem #0009; }
-  .report-underlay {
-    display: block; background: url("/brand/dashboard.webp") center/cover; aspect-ratio: 1.57; position: absolute; width: 88%; max-width: none; top: 0; left: 7%;
-    border-radius: 1.25rem; transform: perspective(1200px) rotateY(-15deg) rotateZ(-5deg);
-    box-shadow: 0 16px 70px #02060688;
-  }
+  .home .product-scene > .fox-panel { width: 90%; margin-inline: auto; box-shadow: 0 2.8rem 5rem #0009; }
   .home .product-controls { border-top: none; padding-bottom: 2.4rem; }
   .home .product-picker { max-width: 45rem; }
 }
 .home-caption { font: 500 .8rem "JetBrains Mono Variable",monospace; text-transform: uppercase; letter-spacing: .12em; }
 .run-report {
-  background: radial-gradient(ellipse at 22% 48%, #18424b88, transparent 47%), var(--field);
+  background: radial-gradient(ellipse at 22% 48%, #18424b88, transparent 54%), var(--field);
   color: var(--type); padding: clamp(4rem,9vw,10rem) 0 clamp(6.5rem,12vw,15rem);
   margin-bottom: -4vw;
 }
@@ -46,7 +45,7 @@
   display: grid; place-items: center; container-type: inline-size;
 }
 .run-figure svg { width: 100%; position: absolute; inset: 0; }
-.run-figure circle { transition: opacity .55s; }
+.run-figure circle { transition: opacity var(--motion-reveal); }
 .run-figure strong { display: block; line-height: 1.05; font-size: 10cqw; letter-spacing: -.065em; }
 .run-figure span { display: block; margin-top: .5rem; font-size: 3.6cqw; text-align: center; }
 .run-results { margin: 2rem 0 .5rem; }
@@ -67,29 +66,29 @@
 .studio-art { overflow: hidden; display: grid; place-items: center; position: relative; isolation: isolate; }
 .studio-manor { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1 }
 .studio-book .studio-art { aspect-ratio: .95; background: var(--field); }
-.studio-book .studio-manor { transition: scale .7s; }
-.studio-book img:last-child { width: 39%; rotate: -10deg; box-shadow: -3px 2px #eee0be,-6px 5px #624a31,0 28px 38px #000c; transition: rotate .6s, scale .65s; }
+.studio-book .studio-manor { transition: scale var(--motion-reveal); }
+.studio-book img:last-child { width: 39%; rotate: -10deg; box-shadow: -3px 2px #eee0be,-6px 5px #624a31,0 28px 38px #000c; transition: rotate var(--motion-reveal), scale var(--motion-reveal); }
 .studio-room .studio-art { aspect-ratio: 1.24; background: var(--field); }
 .studio-room img { position: absolute; max-width: none; width: 178%; transform: translate(3%,-5%); }
-.studio-room img + img { transform: translate(12%,-6%); clip-path: polygon(0 0,54% 0,33% 100%,0 100%); transition: clip-path .8s cubic-bezier(.2,.85,.2,1); }
+.studio-room img + img { transform: translate(12%,-6%); clip-path: polygon(0 0,54% 0,33% 100%,0 100%); transition: clip-path var(--motion-reveal) var(--ease-out); }
 .studio h3 { display: flex; align-items: center; justify-content: space-between; margin: 1.25rem 0 .45rem; font-size: clamp(1.6rem,2.55vw,3rem); letter-spacing: -.05em; }
 .studio p { color: #485166; }
-.studio h3 svg, .home-guides a svg, .home-services a svg:last-child { transition: transform .35s; flex-shrink: 0; }
+.studio h3 svg, .home-guides a svg:last-child, .home-services a svg:last-child { transition: transform var(--motion-enter); flex-shrink: 0; }
 .home-guides { padding-block: clamp(5rem,11vw,12rem); }
 .home-guides .page-container { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); gap: 2.5rem 7%; align-items: center; }
 .home-guides h3 { margin: 1.25rem 0; }
 .guide-shelf { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.45rem; grid-column: 1/-1; margin-top: 2rem; }
 .guide-shelf a:not(.arrow-link) {
-  display: grid; align-content: space-between; position: relative; overflow: clip; isolation: isolate;
-  background: #1b3556; color: white; padding: clamp(1.15rem,2vw,2.15rem);
+  display: grid; grid-template-rows:auto auto 1fr; position: relative; overflow: clip;
+  --inset:clamp(1.15rem,2vw,2.15rem);
+  background: #1b3556; color: white; padding-bottom: var(--inset);
   min-height: clamp(13rem,19vw,21rem); box-shadow: 0 5px #ffffff,0 6px #d4cfc4,0 10px white,0 11px #c4beae,0 18px 28px -15px #0a203766;
 }
 .guide-shelf a:nth-child(2) { background: #f3b434; color: #10203c; }
 .guide-shelf a:nth-child(3) { background: #175463; }
-.guide-shelf span { font: 500 .76rem "JetBrains Mono Variable",monospace; text-transform: uppercase; letter-spacing: .1em; }
-.guide-shelf strong { display: block; font-size: clamp(1.5rem,2.25vw,2.7rem); font-weight: 520; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
-.guide-shelf svg:first-child { position: absolute; width: 58%; right: -7%; top: -9%; opacity: .57; z-index: -1; }
-.guide-shelf svg:last-child { position: absolute; top: 1.3rem; right: 1.3rem; }
+.guide-shelf span { margin: var(--inset) var(--inset) .65rem; font: 500 .76rem "JetBrains Mono Variable",monospace; text-transform: uppercase; letter-spacing: .1em; }
+.guide-shelf strong { margin-inline:var(--inset); display: block; font-size: clamp(1.5rem,2.25vw,2.7rem); font-weight: 520; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+.guide-shelf a:not(.arrow-link) > svg:last-child { position: absolute; top: 1rem; right: 1rem; background:white; color:#11213a; border-radius:50%; width:2rem; height:2rem; padding:.35rem; }
 .guide-shelf .arrow-link { grid-column: 1/-1; justify-self: end; margin-top: .9rem; }
 .home-services {
   background: radial-gradient(ellipse at 0 80%, color-mix(in srgb,var(--spot) 20%,var(--field)),transparent 65%),var(--field); position: relative;
@@ -109,20 +108,19 @@
 .home-services .service-art { width: 4rem; }
 .home-services .art-terminal { color: hsl(var(--navy)); }
 @media (prefers-reduced-motion: no-preference) {
-  .guide-shelf g, .guide-shelf a { transition: translate .42s cubic-bezier(.27,.78,.24,1); }
+  .guide-shelf a { transition: translate var(--motion-enter) var(--ease-out); }
   .guide-shelf a:not(.arrow-link):is(:hover,:focus-visible) { translate: 0 -.55rem; }
-  .guide-shelf a:is(:hover,:focus-visible) g { translate: -13px 9px; }
-  .showcase-art { animation: scene-in .65s; }
+  .showcase-art { animation: scene-in var(--motion-reveal); }
   .studio a:is(:hover,:focus-visible) img:first-child { scale: 1.065; }
   .studio-book:is(:hover,:focus-visible) img:last-child { rotate: 3deg; }
   .studio-book:is(:hover,:focus-visible) .studio-manor { scale: 1.12; }
   .studio-room:is(:hover,:focus-visible) img + img { clip-path: polygon(0 0,31% 0,15% 100%,0 100%); }
-  .home-services a:hover svg:last-child, .home-guides a:hover svg, .studio a:hover svg { transform: translate(4px,-3px); }
+  .home-services a:hover svg:last-child, .home-guides a:hover svg:last-child, .studio a:hover svg { transform: translate(4px,-3px); }
   @supports (animation-timeline: view()) {
     @keyframes report-rise { from { translate: 0 0; } to { translate: 2% -7%; } }
     @keyframes studio-shift { from { translate: 0 4rem; } to { translate: 0 -2rem; } }
     @keyframes film-in { from { transform: scale(1.075); } to { transform: scale(1); } }
-    .report-underlay, .studio-book, .studio-book .studio-manor { animation: report-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 95%; }
+    .home .foxtrail-art, .studio-book, .studio-book .studio-manor { animation: report-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 95%; }
     .studio-book { animation-name: studio-shift; animation-range: entry 0% cover 80%; }
     .studio-book .studio-manor { animation-name: film-in; animation-range: entry 0% cover 60%; }
   }
@@ -136,7 +134,6 @@
   .studio-layout { gap: 2.8rem; }
   .guide-shelf { gap: 1.7rem; }
   .guide-shelf a:not(.arrow-link) { min-height: 10rem; }
-  .guide-shelf svg:first-child { width: 10rem; right: 1.5rem; }
   .home-services h2, .studio h2, .home-guides h3 { font-size: clamp(2.75rem,11.5vw,5rem); }
 }
 @media (scripting: none) {
@@ -153,14 +150,27 @@
 .studio-emblem img{width:100%;height:auto;filter:drop-shadow(0 20px 30px #0004)}
 .studio-emblem::before,.studio-emblem::after {position:absolute;content:"";inset:15% -26%;border:1px solid var(--spot);border-radius:50%;rotate:-32deg;opacity:.6;z-index:-1}
 .studio-emblem::after{rotate:30deg;border-style:dashed;opacity:.45}
-.showcase-art {mask-image:linear-gradient(black,black 54%,transparent)}
+.showcase-art {mask-image:linear-gradient(black 54%,transparent)}
+/* Carry the selected landscape through the seam, behind the interactive sample. */
+.home :is(.run-report,.product-chapter) {position:relative; isolation:isolate}
+.home :is(.run-report,.product-chapter)::before {
+  content:""; position:absolute; inset:-3.5rem 0 auto; height:16rem; pointer-events:none; z-index:-1;
+  background:repeating-radial-gradient(ellipse 90% 110% at 18% 130%,transparent 0 17px,#71bfc52b 18px,transparent 19px 25px),
+    radial-gradient(ellipse at 18% 50%,#18424b88,transparent 70%);
+  mask-image:linear-gradient(transparent,black 45%,transparent);
+}
+.home .product-chapter[data-product=ma]::before {background:linear-gradient(95deg,var(--field),#14121777),url("/brand/manor.webp") center 20%/cover}
+.home .product-chapter[data-product=vd]::before {background:url("/brand/plan.webp") center/110%;filter:invert(1);mix-blend-mode:screen;opacity:.15}
 .home .product-controls {border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff26;padding-block:1.15rem}
 .home .product-stage{min-height:0}
 .product-chapter {background:var(--field);color:var(--type);padding-block:clamp(3rem,8vw,9rem) clamp(6rem,11vw,12rem);margin-bottom:-4vw}
-.product-chapter[data-product=ma] {background:linear-gradient(95deg,var(--field),#14121733),url("/brand/manor.webp") center/cover}
-.product-chapter .gallery-feature h3 {font-size:clamp(3rem,6vw,7rem);line-height:1}
-.studio-report .studio-art{aspect-ratio:1.1;background:radial-gradient(ellipse,#18424b,#0e0e10)}
-.studio-report img{width:85%;rotate:-6deg}
+.product-chapter[data-product=ma] {background:linear-gradient(var(--field),transparent 35%),linear-gradient(95deg,var(--field),#14121733),url("/brand/manor.webp") center/cover}
+.product-chapter .gallery-feature h2 {font-size:clamp(3rem,6vw,7rem);line-height:1}
+.studio-report .studio-art {
+  aspect-ratio: 2;
+  background: radial-gradient(ellipse, #5bb3c43d, transparent 70%);
+}
+.studio-report img {width: 92%; transition: scale var(--motion-reveal)}
 .row-percent {margin-left:auto;font:500 clamp(.9rem,1.3vw,1.35rem) "JetBrains Mono Variable",monospace;letter-spacing:-.04em}
 .run-results button{width:100%}
 .run-results button:is(:hover,[aria-pressed=true])::after{display:none}
@@ -169,7 +179,7 @@
 .home[data-lead=ma] {--paper:#fbf5e8}
 .home[data-lead=vd] {--paper:#eff5ff}
 @media(prefers-reduced-motion:no-preference){
-  .studio-emblem img {animation:scene-in .75s ease-out}
+  .studio-emblem img {animation:scene-in var(--motion-reveal) var(--ease-out)}
   @supports(animation-timeline:view()){
     @keyframes emblem-exit {to{translate:0 12%;rotate:9deg}}
     .studio-emblem {animation:emblem-exit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}

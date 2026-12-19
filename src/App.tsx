@@ -10,7 +10,7 @@ const companyRoutes = routes.filter((r) => r.section !== "personal");
 const personalRoutes = routes.filter((r) => r.section === "personal");
 
 const App = () => (
-  <MotionConfig reducedMotion="user">
+  <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 340, damping: 32 }}>
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>

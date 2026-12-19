@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Project } from "@/lib/projects";
+import { productPath, type Project } from "@/lib/projects";
+import FoxtrailArtwork from "./FoxtrailArtwork";
 import FoxtrailExample from "./FoxtrailExample";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
 
@@ -13,12 +14,13 @@ export function ProductActions({ project, gallery = false }: { project: Project;
         className="spot-action inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--spot)] px-5 text-sm font-semibold">
         {label}<Icon size={18} />
       </a>
-      {project.slug === "foxtrail" ? (
+      {project.slug === "foxtrail" && gallery ? (
         <a href="https://foxtrail.tech/sample-report" target="_blank" rel="noopener noreferrer">
           Sample report <ArrowUpRight size={16} />
         </a>
-      ) : !gallery && (
-        <Link to={`/projects?product=${project.slug}`}>Inside the {project.slug === "midnight-alibi" ? "game" : "app"} <ArrowRight size={16} /></Link>
+      ) : null}
+      {!gallery && (
+        <Link to={productPath(project)}>Inside {project.name} <ArrowRight size={16} /></Link>
       )}
     </div>
   );
@@ -42,7 +44,7 @@ export default function ProjectTile({ project, active }: { project: Project; act
         <ProductActions project={project} />
       </div>
       <div className="product-scene">
-        {project.slug === "foxtrail" && <div className="report-underlay" aria-hidden="true" />}
+        {active && project.slug === "foxtrail" && <FoxtrailArtwork />}
         {active && <ProductDemo project={project} />}
       </div>
     </article>

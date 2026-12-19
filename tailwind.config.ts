@@ -14,6 +14,11 @@ export default {
       },
     },
     extend: {
+      transitionDuration: {
+        DEFAULT: "var(--motion-quick)",
+        enter: "var(--motion-enter)",
+        reveal: "var(--motion-reveal)",
+      },
       // Comfortable line length for running text (about 75 to 80 characters of body copy)
       maxWidth: { measure: "40rem" },
       colors: {
@@ -120,8 +125,8 @@ export default {
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "accordion-down": "accordion-down var(--motion-quick) var(--ease-out)",
+        "accordion-up": "accordion-up var(--motion-quick) var(--ease-out)",
       },
     },
   },
