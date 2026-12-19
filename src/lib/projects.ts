@@ -18,8 +18,10 @@ export interface Project {
 }
 
 export const foxDeliveryArt = {
-  small: "/brand/foxtrail-flow-720.webp",
-  large: "/brand/foxtrail-flow-1600.webp",
+  small: "/brand/foxtrail-particles-720.webp",
+  large: "/brand/foxtrail-particles-1600.webp",
+  smallAvif: "/brand/foxtrail-particles-720.avif",
+  largeAvif: "/brand/foxtrail-particles-1600.avif",
 };
 
 export const suspects = ["Ada", "Basil", "Clara"];

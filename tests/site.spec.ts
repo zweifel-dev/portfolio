@@ -88,8 +88,8 @@ test.describe("company pages", () => {
     }
     await artwork.scrollIntoViewIfNeeded();
     // Sample the first half of each path to catch a jump straight to the endpoint.
-    const paths = page.locator(".foxtrail-art .trail-ahead");
-    await expect(paths).toHaveCount(3);
+    const paths = page.locator(".foxtrail-art .trail-spark");
+    await expect(paths.first()).toBeVisible();
     const moving = await paths.evaluateAll(elements => elements.map(path => {
       const [flow] = path.getAnimations();
       const { delay, duration } = flow.effect!.getTiming();
@@ -100,7 +100,12 @@ test.describe("company pages", () => {
       };
       return offset(.2) > offset(.4);
     }));
-    expect(moving).toEqual([true, true, true]);
+    expect(moving.length).toBeGreaterThan(4); // Body and legs as well as the four milestones.
+    expect(moving.every(Boolean)).toBe(true);
+    const marks = page.locator(".foxtrail-art .trail-mark");
+    await expect(marks).toHaveCount(4);
+    await marks.evaluateAll(elements => elements.forEach(mark => mark.getAnimations().forEach(a => a.finish())));
+    await expect(marks.first()).toHaveCSS("opacity", "0");
     await expect(page.locator(".guide-shelf .guide-art")).toHaveCount(3);
     const chart = page.locator(".fox-panel");
     await expect(chart).toContainText("Sample data");
@@ -405,7 +410,8 @@ test.describe("company pages", () => {
     await expect(panel.locator(".metric-bar").first()).toHaveCSS("background-color", "rgb(91, 179, 196)");
     await expect(panel.locator(".metric-bar").last()).toHaveCSS("background-color", "rgb(143, 199, 166)");
     await expect(stage.locator(".foxtrail-art img")).toBeVisible();
-    await expect(stage.locator(".foxtrail-art svg")).toBeHidden();
+    await expect(stage.locator(".foxtrail-art .fox-motion")).toBeHidden();
+    await expect(stage.locator(".foxtrail-art .trail-mark").first()).toHaveCSS("opacity", "1");
     await expect(stage.getByRole("button", { name: "Pause motion" })).toBeHidden();
   });
 
@@ -432,7 +438,7 @@ test.describe("company pages", () => {
         await page.goto(`/products/${slug}/`);
         if (slug === "foxtrail") {
           await expect(page.locator(".foxtrail-art img")).toBeVisible();
-          await expect(page.locator(".foxtrail-art svg")).toBeHidden();
+          await expect(page.locator(".foxtrail-art .fox-motion")).toBeHidden();
         }
         const menu = page.getByRole("navigation", { name: "Main" }).locator(".product-menu");
         await menu.locator("summary").click();
