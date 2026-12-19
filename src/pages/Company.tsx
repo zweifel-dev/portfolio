@@ -6,7 +6,7 @@ import FoxtrailExample from "@/components/FoxtrailExample";
 import ServiceArt from "@/components/ServiceArt";
 import { company } from "@/lib/company";
 import { methodPath } from "@/lib/guides";
-import { activeProjects, type Project } from "@/lib/projects";
+import { activeProjects, productPath, type Project } from "@/lib/projects";
 import { featuredGuide, services } from "@/lib/services";
 import "./company.css";
 
@@ -132,7 +132,7 @@ export default function Company() {
               <h2>{project.name}</h2>
               <p>{decisions[project.slug]}</p>
               <div className="decision-art"><DecisionArt project={project} /></div>
-              <Link to={`/projects?product=${project.slug}${project.slug === "foxtrail" ? "&view=cover" : ""}`} className="arrow-link">Explore {project.name} <ArrowRight /></Link>
+              <Link to={productPath(project)} className="arrow-link">Explore {project.name} <ArrowRight /></Link>
             </section>
           ))}
           <section id="company-teams" data-active={selected === "teams"}><TeamLinks /></section>

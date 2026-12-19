@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AgentReturns from "./AgentReturns";
 import "@/pages/guides.css";
 
 // Worked checkout examples. Retain the raw minutes and probabilities until display.
@@ -99,8 +100,10 @@ export default function MeasurementLab() {
     <div className="measure-lab">
       <p className="eyebrow">Worked examples · Illustrative data</p>
       <h2>From one attempt to a release</h2>
+      <a className="arrow-link mt-4" href="#rework">When an agent sends work back ↓</a>
       <Accuracy />
       <Reliability />
+      <AgentReturns />
       <DeliveryCost />
       <a className="arrow-link" href="https://foxtrail.tech/sample-report">View a Foxtrail sample report ↗</a>
     </div>

@@ -48,7 +48,7 @@
   scale: 1 .38; rotate: calc(-32deg + var(--dx,0)*9deg); pointer-events: none;
 }
 .company-dial::after { inset: -45%; rotate: calc(24deg - var(--dy,0)*9deg); border-style: dashed; }
-.dial-needle { transform-origin: center; color: var(--gold); transition: transform .85s cubic-bezier(.22,.79,.2,1); }
+.dial-needle { transform-origin: center; color: var(--gold); transition: transform var(--motion-reveal) var(--ease-out); }
 .dial-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
 .dial-center .company-mark { width: 28cqw; margin-bottom: 3cqw; translate: calc(var(--dx,0)*.65rem) calc(var(--dy,0)*.5rem); }
 .dial-center h1 { font-size: 6cqw; letter-spacing: -.055em; }
@@ -76,7 +76,7 @@
   border: 1px solid #b2c8e88c;
   border-radius: 50%;
   box-shadow: 0 6px 14px #0b142f88;
-  transition: transform .44s, box-shadow .44s;
+  transition: transform var(--motion-reveal), box-shadow var(--motion-reveal);
 }
 .company-dial > button img, .company-dial > button svg { width: 60%; border-radius: 28%; height: auto; }
 .company-dial > button[data-product=vd] span { overflow: hidden; position: relative; }
@@ -99,10 +99,10 @@
 @media (prefers-reduced-motion: no-preference) {
   @keyframes develop { from { opacity: 0; transform: scale(1.08); } }
   @keyframes trace-branches { from { stroke-dashoffset: 1800; } }
-  .company-backdrop { animation: develop .95s ease-out; }
-  .company-backdrop path { stroke-dasharray: 1800; animation: trace-branches 2.1s ease-in-out; }
-  .company-notes section { animation: scene-in .55s cubic-bezier(.2,.8,.25,1); }
-  .company-dial > button { animation: scene-in .65s backwards; }
+  .company-backdrop { animation: develop var(--motion-reveal) var(--ease-out); }
+  .company-backdrop path { stroke-dasharray: 1800; animation: trace-branches var(--motion-story) ease-in-out; }
+  .company-notes section { animation: scene-in var(--motion-reveal) var(--ease-out); }
+  .company-dial > button { animation: scene-in var(--motion-reveal) backwards; }
 }
 @media (max-width: 850px) {
   .company-dial::before, .company-dial::after { display: none; }
@@ -140,7 +140,7 @@
   top: 4%;
   rotate: -7deg;
   filter: drop-shadow(0 .8rem 1rem #0008);
-  transition: rotate .45s;
+  transition: rotate var(--motion-reveal);
 }
 .case-pair img + img { left: 52%; top: 10%; width: 34%; rotate: 9deg; border-radius: 5%; }
 .case-pair:hover img { rotate: -12deg; }
@@ -148,8 +148,8 @@
 .kitchen-pair img { position: absolute; height: 100%; max-width: none; width: 100%; object-fit: cover; scale: 1.8; object-position: 38% center; }
 .kitchen-pair img + img { clip-path: polygon(58% 0,100% 0,100% 100%,40% 100%); object-position: center; }
 @media (prefers-reduced-motion: no-preference) {
-  .case-pair img, .kitchen-pair img + img { animation: scene-in .42s backwards; }
-  .case-pair img + img { animation-delay: .09s; }
+  .case-pair img, .kitchen-pair img + img { animation: scene-in var(--motion-enter) backwards; }
+  .case-pair img + img { animation-delay: var(--motion-stagger); }
 }
 @media (max-width: 850px) {
   .decision-art { min-height: min(61vw,20rem); }

@@ -7,7 +7,7 @@ export default function ServiceArt({ slug }: { slug: Service["slug"] }) {
       {slug === "software-architecture" ? (
         [2, 1, 0].map(i => (
           <g key={i} transform={`translate(0,${i * 17})`}>
-            <g className="art-layer" style={{ animationDelay: `${i * .15}s` }}>
+            <g className="art-layer" style={{ animationDelay: `calc(var(--motion-stagger) * ${i * 2})` }}>
               <path d="M60 6 107 30 60 54 13 30Z" fill={["#fff5da", "hsl(var(--accent))", "hsl(var(--navy))"][i]} />
               <path d="M13 30v6l47 24 47-24v-6L60 54Z" fill="#fff" />
               <path d="M60 54v6m-25-41 47 24m-47 0 47-24" opacity=".45" />

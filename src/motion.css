@@ -24,11 +24,11 @@
 .maturity button:is(:hover,:focus-visible) .level-column { filter: brightness(1.3); }
 .maturity button[aria-pressed=true] { color: hsl(var(--accent)); }
 .maturity .disclosure summary { color: #d1dee9; }
-.disclosure > summary { transition: color .2s, padding-left .25s; }
+.disclosure > summary { transition: color var(--motion-quick), padding-left var(--motion-quick); }
 .disclosure > summary:is(:hover,:focus-visible) { padding-left: .45rem; }
-.disclosure > summary::after { transition: transform .38s cubic-bezier(.3,1.7,.6,1); }
+.disclosure > summary::after { transition: transform var(--motion-enter) var(--ease-pop); }
 main a[class*="inline-flex"][class*="bg-"], main button[type="submit"] { border-radius: 999px; }
-main a[class*="inline-flex"] svg, main button[type="submit"] svg { transition: transform .25s; }
+main a[class*="inline-flex"] svg, main button[type="submit"] svg { transition: transform var(--motion-quick); }
 main a[class*="inline-flex"]:hover svg, main button[type="submit"]:hover svg { transform: translateX(3px); }
 footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -38,18 +38,18 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @keyframes settle { from { transform: translateY(28px); } }
   .art-orbit { transform-origin: 60px 50px; }
   :is(.home-services nav a, .team-guide):is(:hover, :focus-within) .art-orbit {
-    animation: orbit 2.5s cubic-bezier(.17,.75,.15,1);
+    animation: orbit var(--motion-story) var(--ease-out);
   }
   :is(.home-services nav a, .team-guide):is(:hover, :focus-within) .art-layer {
-    animation: explode .8s ease-in-out 2;
+    animation: explode var(--motion-reveal) ease-in-out 2;
   }
   :is(.home-services nav a, .team-guide):is(:hover, :focus-within) .art-cursor {
-    animation: type-cursor .48s ease 5;
+    animation: type-cursor var(--motion-reveal) var(--ease-out) 5;
   }
-  .art-terminal { transform-origin: center; transition: transform .5s cubic-bezier(.3,1.55,.4,1); }
+  .art-terminal { transform-origin: center; transition: transform var(--motion-reveal) var(--ease-pop); }
   :is(.home-services nav a, .team-guide):is(:hover,:focus-within) .art-terminal { transform: rotate(-8deg); }
-  main > section:not(.hero-band,.showcase):first-child, .hero-band h1 + *, .hero-band h1 + * + * { animation: lift .5s ease-out; }
-  main > section:not(.hero-band,.showcase) { animation: settle .55s cubic-bezier(.2,.72,.17,1); }
+  main > section:not(.hero-band,.showcase):first-child, .hero-band h1 + *, .hero-band h1 + * + * { animation: lift var(--motion-reveal) var(--ease-out); }
+  main > section:not(.hero-band,.showcase) { animation: settle var(--motion-reveal) var(--ease-out); }
   @supports (animation-timeline: view()) {
     main > section:not(.hero-band,.showcase,.page-section:first-child), main > ol, main > nav {
       animation: settle linear both;
@@ -68,7 +68,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   pointer-events: none;
 }
 .orbit-art ellipse { stroke-dasharray: 1050; }
-.chapter-list a { border-radius: 0 .8rem .8rem 0; transition: background-color .25s, padding .25s; }
+.chapter-list a { border-radius: 0 .8rem .8rem 0; transition: background-color var(--motion-quick), padding var(--motion-quick); }
 .chapter-list a[aria-current], .chapter-list a:hover { background-color: #fff7e4; padding-left: 1.35rem; border-color: hsl(var(--accent)); }
 .step-map {
   --spot: hsl(var(--accent));
@@ -110,7 +110,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   left: 50%;
   top: calc(.35rem + 1.1rem);
   background: linear-gradient(to right,var(--spot) 50%,#506287 50%) right center / 200% 100%;
-  transition: background-position .35s;
+  transition: background-position var(--motion-enter);
 }
 .step-track button[data-passed=true]::before { background-position: left center; }
 .step-track button span {
@@ -123,7 +123,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   height: 2.25rem;
   background: hsl(var(--navy));
   font: 500 .86rem "JetBrains Mono Variable",monospace;
-  transition: color .25s, background .25s, box-shadow .25s;
+  transition: color var(--motion-quick), background var(--motion-quick), box-shadow var(--motion-quick);
 }
 .step-track button:is(:hover,[aria-pressed=true],[data-passed=true]) { color: var(--spot); }
 .step-track button:is(:hover,[data-passed=true]) span { border-color: var(--spot); }
@@ -137,15 +137,15 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .step-actions button:disabled { color: #aab7d1; }
 .step-actions button:last-child { background: var(--spot); color: hsl(var(--navy)); border-radius: 1.6rem; padding: .6rem 1rem; }
 .step-actions svg { flex-shrink: 0; }
-.support-card { border-radius: 1.5rem; transition: transform .3s, box-shadow .3s; }
-.support-card img { transform-origin: 25% 85%; transition: transform .52s cubic-bezier(.22,1.6,.34,1); }
+.support-card { border-radius: 1.5rem; transition: transform var(--motion-enter), box-shadow var(--motion-enter); }
+.support-card img { transform-origin: 25% 85%; transition: transform var(--motion-reveal) var(--ease-pop); }
 .support-card:is(:hover,:focus-within) { transform: translateY(-5px); box-shadow: 0 14px 30px -20px #18264055; }
 .support-card:is(:hover,:focus-within) img { transform: rotate(-9deg) scale(1.13); }
-.support-card .arrow-link { transition: padding .26s; }
+.support-card .arrow-link { transition: padding var(--motion-enter); }
 .support-card .arrow-link:hover { padding-left: .4rem; }
-.score-item svg { transition: transform .4s cubic-bezier(.22,1.6,.34,1); }
+.score-item svg { transition: transform var(--motion-enter) var(--ease-pop); }
 .score-item:hover svg { transform: scale(1.5) rotate(-10deg); }
-.reflection-list summary > span { transition: letter-spacing .4s; }
+.reflection-list summary > span { transition: letter-spacing var(--motion-enter); }
 .reflection-list details[open] summary { color: hsl(var(--accent-ink)); }
 .reflection-list summary:hover > span { letter-spacing: .012em; }
 @media (max-width: 767px) {
@@ -156,22 +156,22 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes draw-orbit { from { stroke-dashoffset: 1000; } }
   @keyframes unfold { from { transform: rotate(-28deg) scale(.85); } }
-  .orbit-art ellipse { animation: draw-orbit 1.4s cubic-bezier(.17,.8,.25,1) backwards; }
-  .orbit-art { animation: unfold 2.5s cubic-bezier(.12,.7,.17,1); transition: transform 1s; }
+  .orbit-art ellipse { animation: draw-orbit var(--motion-story) var(--ease-out) backwards; }
+  .orbit-art { animation: unfold var(--motion-story) var(--ease-out); transition: transform var(--motion-reveal); }
   .hero-band:hover .orbit-art { transform: rotate(18deg); }
-  .support-card, .score-item { animation: lift .55s ease backwards; }
-  .support-card:nth-child(2), .score-item:nth-child(2) { animation-delay: .09s; }
-  .support-card:nth-child(3), .score-item:nth-child(3) { animation-delay: .18s; }
+  .support-card, .score-item { animation: lift var(--motion-reveal) var(--ease-out) backwards; }
+  .support-card:nth-child(2), .score-item:nth-child(2) { animation-delay: var(--motion-stagger); }
+  .support-card:nth-child(3), .score-item:nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
 }
-.company-mark { position: relative; flex-shrink: 0; width: clamp(4.5rem, 21vw, 15rem); transition: transform .65s cubic-bezier(.2,.85,.28,1); }
-.company-mark img { position: relative; transition: transform .5s; }
+.company-mark { position: relative; flex-shrink: 0; width: clamp(4.5rem, 21vw, 15rem); transition: transform var(--motion-reveal) var(--ease-out); }
+.company-mark img { position: relative; transition: transform var(--motion-reveal); }
 .company-mark::before, .company-mark::after {
   content: "";
   position: absolute;
   inset: -10%;
   border: 1px dashed hsl(var(--accent) / .6);
   border-radius: 50%;
-  transition: transform .7s;
+  transition: transform var(--motion-reveal);
 }
 .company-mark::after { border-style: solid; inset: -5%; opacity: .5; }
 .company-mark:hover img { transform: scale(1.06); }
@@ -179,14 +179,14 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mail-route { width: min(38%,24rem); color: hsl(var(--accent)); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes mail-arrival { from { transform: translate(-68px,56px); opacity: 0; } }
-  .mail-route[data-sent=true] g { animation: mail-arrival .9s cubic-bezier(.16,.82,.32,1); }
+  .mail-route[data-sent=true] g { animation: mail-arrival var(--motion-reveal) var(--ease-out); }
 }
 @media (max-width: 640px) {
   .mail-route { position: absolute; right: 1rem; top: 1rem; width: 28%; opacity: .45; }
 }
-.inquiry-form :is(input, select, textarea) { transition: border-color .25s, box-shadow .25s; }
+.inquiry-form :is(input, select, textarea) { transition: border-color var(--motion-quick), box-shadow var(--motion-quick); }
 .inquiry-form label:focus-within { color: hsl(var(--primary)); }
-.contact-tile .card-icon { transition: transform .35s cubic-bezier(.2,1.7,.3,1); }
+.contact-tile .card-icon { transition: transform var(--motion-enter) var(--ease-pop); }
 .contact-tile:hover .card-icon { transform: translateY(-3px) rotate(-12deg); }
 .career-track li::before {
   content: "";
@@ -198,22 +198,22 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   background: hsl(var(--accent));
   transform: scaleY(0);
   transform-origin: top;
-  transition: transform .45s;
+  transition: transform var(--motion-reveal);
 }
 .career-track li:has(details[open])::before { transform: scaleY(1); }
 .career-track li:last-child::before { bottom: 0; }
-.evidence-link .stat-value { transition: transform .3s; }
+.evidence-link .stat-value { transition: transform var(--motion-enter); }
 .evidence-link:hover .stat-value { transform: translateY(-4px); }
-.portrait-hero picture img { transition: transform .5s; }
+.portrait-hero picture img { transition: transform var(--motion-reveal); }
 .portrait-hero picture:hover img { transform: translate(6px,6px); }
 @media (prefers-reduced-motion: no-preference) {
-  .work-dot { animation: appear-dot .5s cubic-bezier(.24,1.7,.48,1) backwards; }
+  .work-dot { animation: appear-dot var(--motion-reveal) var(--ease-pop) backwards; }
   @keyframes appear-dot { from { transform: translateY(12px) scale(.25); opacity: .4; } }
-  .work-art svg.lucide-arrow-down { animation: handoff .8s ease-in-out 3; }
+  .work-art svg.lucide-arrow-down { animation: handoff var(--motion-reveal) ease-in-out 3; }
   @keyframes handoff { 50% { transform: translateY(4px); } }
-  .company-mark::before { animation: orbit 4s ease-out; }
-  .evidence-link .stat-value { animation: lift .7s ease-out; }
-  .portrait-hero picture { display: block; animation: scene-in .9s cubic-bezier(.2,.72,.1,1); }
+  .company-mark::before { animation: orbit var(--motion-story) var(--ease-out); }
+  .evidence-link .stat-value { animation: lift var(--motion-reveal) var(--ease-out); }
+  .portrait-hero picture { display: block; animation: scene-in var(--motion-reveal) var(--ease-out); }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-icon, .spot-action, .hero-band .orbit-art, .support-card, .support-card img,

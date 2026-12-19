@@ -15,6 +15,15 @@ any leftover bg-gradient-* class renders as a solid color.
 
 @layer base {
   :root {
+    /* Feedback, changes of state, entrances and illustrated sequences, in ms. */
+    --motion-quick: 180ms;
+    --motion-enter: 320ms;
+    --motion-reveal: 560ms;
+    --motion-story: 1800ms;
+    --motion-stagger: 60ms;
+    --ease-out: cubic-bezier(.2,.78,.24,1);
+    --ease-pop: cubic-bezier(.22,1.55,.34,1);
+
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
@@ -265,7 +274,7 @@ any leftover bg-gradient-* class renders as a solid color.
 
   /* Flat bordered card; links get a navy border on hover */
   .surface-card {
-    @apply rounded-lg border bg-card text-card-foreground transition-colors duration-200;
+    @apply rounded-lg border bg-card text-card-foreground transition-colors;
   }
 
   a.surface-card:hover,
@@ -320,7 +329,7 @@ any leftover bg-gradient-* class renders as a solid color.
   }
 
   .arrow-link svg {
-    @apply h-4 w-4 transition-transform duration-200;
+    @apply h-4 w-4 transition-transform;
   }
 
   .group:hover .arrow-link svg,
@@ -347,10 +356,10 @@ any leftover bg-gradient-* class renders as a solid color.
     to { opacity: 1; transform: none; }
   }
   .panel-in, .disclosure[open] > :not(summary) {
-    animation: panel-in 240ms cubic-bezier(.2,.75,.23,1);
+    animation: panel-in var(--motion-quick) var(--ease-out);
   }
   a.surface-card {
-    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    transition: transform var(--motion-quick) var(--ease-out), border-color var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick) var(--ease-out);
   }
   a.surface-card:is(:hover, :focus-visible) {
     transform: translateY(-3px);

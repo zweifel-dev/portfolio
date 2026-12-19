@@ -23,7 +23,7 @@
 }
 .practice-index nav a:last-child { border-bottom: 1px solid var(--line); }
 .practice-index nav span, .practice-kicker { color: #805406; font: 500 .8rem "JetBrains Mono Variable",monospace; letter-spacing: .05em; }
-.practice-index svg { margin-left: auto; transition: transform .32s; flex-shrink: 0; }
+.practice-index svg { margin-left: auto; transition: transform var(--motion-enter); flex-shrink: 0; }
 .practice-index nav a:hover svg { transform: translate(4px,4px); }
 .practice-chapter { scroll-margin-top: var(--bar-height); }
 .practice-chapter:focus { outline: none; }
@@ -55,7 +55,7 @@
   display: inline-flex; align-items: center; gap: .5rem; padding: 0 1.1rem; font-size: .92rem; font-weight: 520;
   background: var(--ink); color: white; border-radius: 4rem; min-height: 46px;
 }
-.practice-links a svg, .practice-more a svg { transition: transform .25s; }
+.practice-links a svg, .practice-more a svg { transition: transform var(--motion-quick); }
 .practice-links a:hover svg, .practice-more a:hover svg:last-child { transform: translate(3px,-3px); }
 .practice-demo { grid-column: 2; grid-row: 1/3; }
 .practice-demo figcaption { font-size: 1.1rem; font-weight: 555; letter-spacing: -.025em; margin: 0 0 .95rem .25rem; }
@@ -113,7 +113,7 @@
   --spot: hsl(var(--accent));
   position: relative;
   padding: clamp(.8rem,1.6vw,1.7rem) clamp(.8rem,1.6vw,1.7rem) .35rem;
-  background: #0a152c;
+  background: hsl(var(--navy));
   border: 1px solid #87aadd4a;
   border-radius: 1.5rem;
   container-type: inline-size;
@@ -138,7 +138,7 @@
 .stream-3 { color: #aabada; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes travel { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-  .service-scene .current { animation: travel 2.15s linear 2; }
+  .service-scene .current { animation: travel var(--motion-story) linear 2; }
   .service-scene[data-active=false] .current { animation-play-state: paused; }
 }
 @container (max-width: 400px) {
@@ -179,4 +179,15 @@
 .sample-cost span {display:block;background:#99adcf;height:1rem}
 .sample-cost:nth-child(2) span {background:#8ddbc8}
 .lab-cost output{display:block;font-size:clamp(1.5rem,2.8vw,2.8rem);letter-spacing:-.04em;color:#8ddbc8;font-weight:550}
-@media(prefers-reduced-motion:no-preference){.sample-cost span{transition:width .2s}}
+@media(prefers-reduced-motion:no-preference){.sample-cost span{transition:width var(--motion-quick)}}
+
+/* The three pilot views share a surface. Keep the product's chart colors. */
+[data-service="ai-sdlc"] :is(.service-scene, .maturity, .fox-panel) {
+  background: hsl(var(--navy));
+  border: 1px solid #87aadd4a;
+  border-radius: 1.5rem;
+}
+[data-service="ai-sdlc"] .fox-panel {
+  --field: #1c2b48;
+  --tab: #334967;
+}

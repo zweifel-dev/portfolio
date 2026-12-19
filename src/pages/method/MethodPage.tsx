@@ -1,3 +1,4 @@
+import GuideArt from "@/components/GuideArt";
 import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 import GuideNav from "@/components/GuideNav";
@@ -158,6 +159,9 @@ const MethodPage = () => {
     <div key={page.slug} className="page-container guide-reader">
         <GuideNav current={page.slug}/>
         <article className="min-w-0 [overflow-wrap:anywhere]">
+          <div className="guide-cover" style={{ viewTransitionName: "guide-" + (page.slug || "intro") }}>
+            <GuideArt slug={page.slug} />
+          </div>
           <p className="eyebrow">{guide.group} · {index + 1} / {methodPages.length}</p>
           <h1>{guide.title}</h1>
           <p className="guide-lead">{guide.description}</p>

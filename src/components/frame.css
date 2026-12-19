@@ -10,8 +10,8 @@
 .company-frame .site-nav nav a,.company-frame .site-nav button {color:inherit;transition-property:background-color,border-color,box-shadow,transform}
 .company-frame .site-nav nav a:is([aria-current],:hover),.section-label {color:var(--cue)}
 .company-frame .site-nav a[aria-current] span.absolute{background:var(--cue)}
-.company-frame .site-nav nav a[href="/contact"]{border:1px solid var(--edge);background:transparent;padding:0 1.25rem}
-.company-frame .site-nav nav a[href="/contact"]::after{content:"↗";color:var(--cue)}
+.company-frame .site-nav > nav a[href="/contact"]{border:1px solid var(--edge);background:transparent;padding:0 1.25rem}
+.company-frame .site-nav > nav a[href="/contact"]::after{content:"↗";color:var(--cue)}
 .site-nav nav button:hover {background:color-mix(in srgb,var(--ink-color) 7%,transparent);color:inherit}
 .section-label {font-size:.8rem;font-weight:550;margin-left:auto;max-width:30%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 :is(.site-nav,.site-end) :focus-visible{outline:2px solid var(--cue);outline-offset:2px}
@@ -39,12 +39,75 @@ html:has(#mobile-menu[open]) {overflow:hidden}
 }
 @media(max-width:360px){.section-label{display:none}}
 @media(prefers-reduced-motion:no-preference) {
-  .company-frame .site-nav[data-fade]{transition:background-color .18s}
-  #mobile-menu[open]{animation:menu-open .22s ease-out}
+  .company-frame .site-nav[data-fade]{transition:background-color var(--motion-quick)}
+  #mobile-menu[open]{animation:menu-open var(--motion-quick) var(--ease-out)}
   @keyframes menu-open{from{translate:0 -14px;opacity:.2}}
-  .next-page svg{transition:transform .25s}
+  .next-page svg{transition:transform var(--motion-quick)}
   .next-page:hover svg{transform:rotate(45deg)}
 }
 .company-frame:has(.home[data-lead=ft]) .site-end{--paper-color:var(--project-ft-bg);--ink-color:var(--project-ft-ink);--cue:var(--project-ft-accent)}
 .company-frame:has(.home[data-lead=ma]) .site-end{--paper-color:var(--project-ma-bg);--ink-color:var(--project-ma-ink);--cue:var(--project-ma-accent)}
 .company-frame:has(.home[data-lead=vd]) .site-end{--paper-color:var(--project-vd-bg);--ink-color:var(--project-vd-ink);--cue:var(--project-vd-accent)}
+.product-menu { position: relative; }
+.product-menu summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  padding-inline: .75rem;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.product-menu summary::-webkit-details-marker { display: none; }
+.product-menu:is([open], [data-current=true], :hover) summary { color: var(--cue); }
+.product-menu[open] summary svg { rotate: 180deg; }
+.product-links {
+  position: absolute;
+  width: 19rem;
+  top: calc(100% + .75rem);
+  left: -.65rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  padding: .45rem;
+  background: var(--paper-color);
+  color: var(--ink-color);
+  box-shadow: 0 22px 46px -14px #060c2080;
+}
+.company-frame .product-links a {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: .85rem;
+  padding: .8rem;
+  border-radius: .7rem;
+  align-items: center;
+  font-weight: 550;
+  letter-spacing: -.02em;
+}
+.company-frame .product-links a:hover, .product-links a[aria-current] {
+  background: color-mix(in srgb, var(--ink-color) 8%, transparent);
+  color: var(--ink-color);
+}
+.product-links img { width:38px; height:38px; border-radius:.5rem; object-fit:cover; }
+.product-links small { display: block; font-weight: 400; font-size: .78rem; opacity: .82; letter-spacing: 0; }
+.product-links svg { color: var(--cue); }
+@media(min-width:900px) {
+  .product-menu[data-current=true] summary::after {
+    content: ""; position: absolute; bottom: -14px; inset-inline: .75rem; height: 2px; background: var(--cue);
+  }
+}
+#mobile-menu .product-menu summary {
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  padding: .8rem 0;
+  font-size: clamp(1.25rem,6vw,1.75rem);
+  letter-spacing: -.04em;
+}
+#mobile-menu .product-links { position: static; width: auto; box-shadow: none; border: 0; padding: 0 0 .7rem; }
+#mobile-menu .product-links a { display: grid; padding: .6rem; border: none; font-size: 1rem; }
+#mobile-menu .product-links a span { color: inherit; }
+@media(prefers-reduced-motion:no-preference) {
+  .product-menu[open] .product-links { animation: menu-open var(--motion-enter) var(--ease-out); }
+  .product-menu summary svg { transition: rotate var(--motion-quick); }
+}

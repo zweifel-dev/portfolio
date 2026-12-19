@@ -1,6 +1,6 @@
 .gallery-feature { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 5%; align-items: center; }
 .feature-label { font: 500 .76rem "JetBrains Mono Variable",monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--spot); }
-.gallery-feature h3 { margin: .7rem 0; font-size: clamp(1.6rem,2.6vw,2.8rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 540; text-wrap: balance; }
+.gallery-feature h2 { margin: .7rem 0; font-size: clamp(1.6rem,2.6vw,2.8rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 540; text-wrap: balance; }
 .gallery-feature > div:first-child p { color: color-mix(in srgb,var(--type) 80%,var(--field)); max-width: 27rem; font-size: 1rem; }
 .gallery-feature a:not(.book-art) { display: inline-flex; gap: .45rem; align-items: center; min-height: 46px; margin-top: .4rem; font-weight: 550; color: var(--spot); }
 .gallery-feature a:hover { text-decoration: underline; text-underline-offset: .25em; }
@@ -20,7 +20,7 @@
   min-height: 46px;
   font-size: .9rem;
   border-radius: .55rem;
-  transition: background-color .26s, color .26s;
+  transition: background-color var(--motion-enter), color var(--motion-enter);
 }
 .assistant-example button:hover { background: var(--tab); }
 .assistant-example button[aria-pressed=true] { background: var(--spot); color: var(--field); font-weight: 550; }
@@ -41,12 +41,12 @@
   opacity: .45;
   z-index: -1;
 }
-.book-art::after { scale: .91; border-style: dashed; transition: rotate .9s; }
+.book-art::after { scale: .91; border-style: dashed; transition: rotate var(--motion-reveal); }
 .book-art img {
   width: clamp(8rem, 14vw, 14rem);
   rotate: -8deg;
   box-shadow: -4px 2px #ece4d1, -7px 4px #5c4a30, 0 1rem 2rem #0009;
-  transition: rotate .45s, scale .45s;
+  transition: rotate var(--motion-reveal), scale var(--motion-reveal);
 }
 .floor-area { background: color-mix(in srgb,var(--field) 76%,transparent); position: relative; container-type: inline-size; padding-block: .8rem; border-radius: 1rem; border: 1px solid #ffffff30; }
 .floor-area svg { width: 100%; }

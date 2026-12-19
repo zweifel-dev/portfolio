@@ -3,6 +3,8 @@
 // and unknown paths get 404.html with status 404.
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import sharp from "sharp";
+import { foxDeliveryArt } from "../src/lib/projects";
 import { routes, redirects, canonicalUrl } from "../src/lib/routes";
 import { guides } from "../src/lib/guides";
 import { methodPages, methodPath } from "../src/lib/method";
@@ -61,7 +63,7 @@ test("unknown paths get the branded not-found page with status 404", async ({ pa
   await expect(page).toHaveTitle("Page not found · Zweifel Tech LLC");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   const links = await hrefs(page, "main a");
-  for (const p of ["/", "/services", "/guides", "/projects", "/contact"]) expect(links).toContain(p);
+  for (const p of ["/", "/services", "/guides", "/products/foxtrail", "/products/midnight-alibi", "/products/vulpen-design", "/contact"]) expect(links).toContain(p);
 });
 
 test.describe("company pages", () => {
@@ -75,6 +77,36 @@ test.describe("company pages", () => {
     await expect(page.getByRole("link", { name: "Open Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
     expect(links).toContain("/midnight-alibi/");
     expect(links).toContain("https://vulpendesign.com");
+    const artwork = page.locator(".foxtrail-art img");
+    await expect(artwork).toBeVisible();
+    await expect(artwork).toHaveAttribute("alt", /failed check.*passing check.*release/);
+    await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    for (const src of Object.values(foxDeliveryArt)) {
+      const image = await page.request.get(src);
+      const { channels } = await sharp(await image.body()).stats();
+      expect(channels[3], src).toMatchObject({ min: 0, max: 255 });
+    }
+    await artwork.scrollIntoViewIfNeeded();
+    // Sample the first half of each path to catch a jump straight to the endpoint.
+    const paths = page.locator(".foxtrail-art .trail-spark");
+    await expect(paths.first()).toBeVisible();
+    const moving = await paths.evaluateAll(elements => elements.map(path => {
+      const [flow] = path.getAnimations();
+      const { delay, duration } = flow.effect!.getTiming();
+      flow.pause();
+      const offset = (progress: number) => {
+        flow.currentTime = delay + Number(duration) * progress;
+        return parseFloat(getComputedStyle(path).strokeDashoffset);
+      };
+      return offset(.2) > offset(.4);
+    }));
+    expect(moving.length).toBeGreaterThan(4); // Body and legs as well as the four milestones.
+    expect(moving.every(Boolean)).toBe(true);
+    const marks = page.locator(".foxtrail-art .trail-mark");
+    await expect(marks).toHaveCount(4);
+    await marks.evaluateAll(elements => elements.forEach(mark => mark.getAnimations().forEach(a => a.finish())));
+    await expect(marks.first()).toHaveCSS("opacity", "0");
+    await expect(page.locator(".guide-shelf .guide-art")).toHaveCount(3);
     const chart = page.locator(".fox-panel");
     await expect(chart).toContainText("Sample data");
     await chart.getByRole("button", { name: "Cost" }).click();
@@ -88,8 +120,8 @@ test.describe("company pages", () => {
     await expect(failed).toHaveAttribute("aria-pressed", "true");
     await expect(report.locator(".run-figure")).toContainText("2.25%");
     await expect(report.getByRole("link", { name: "View the original report" })).toHaveAttribute("href", "/brand/foxtrail-agents.webp");
-    await expect(page.locator(".studio-book")).toHaveAttribute("href", "/projects?product=midnight-alibi&view=feature");
-    await expect(page.locator(".studio-room")).toHaveAttribute("href", "/projects?product=vulpen-design");
+    await expect(page.locator(".studio-book")).toHaveAttribute("href", "/products/midnight-alibi");
+    await expect(page.locator(".studio-room")).toHaveAttribute("href", "/products/vulpen-design");
     await expect(page.locator(".service-options")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "All services" })).toHaveCount(0);
     const guides = page.locator("#guides");
@@ -104,10 +136,15 @@ test.describe("company pages", () => {
   test("the consulting page owns the interactive plans and keeps the selected AI Lab", async ({ page }) => {
     await page.goto("/services");
     const pilot = page.getByRole("region", { name: "AI pilot" });
+    const surface = (selector: string) => pilot.locator(selector).evaluate(el => getComputedStyle(el).backgroundColor);
+    const navy = await surface(".service-scene");
+    expect(navy).not.toBe("rgba(0, 0, 0, 0)");
     await pilot.getByText("Set an agent’s permissions").click();
+    expect(await surface(".maturity")).toBe(navy);
     await pilot.getByRole("button", { name: /L4/ }).click();
     await expect(pilot).toContainText("Adaptive");
     await pilot.getByRole("button", { name: "Sample results" }).click();
+    expect(await surface(".fox-panel")).toBe(navy);
     await pilot.getByRole("button", { name: "Cost" }).click();
     await expect(pilot).toContainText("27.8% lower");
     const design = page.getByRole("region", { name: "Software design" });
@@ -199,39 +236,81 @@ test.describe("company pages", () => {
     await expect(main.locator("output")).toHaveText("Break-even");
   });
 
-  test("projects page shows all products with their actions", async ({ page }) => {
-    await page.goto("/projects");
+  test("Products opens by keyboard and takes visitors to a single product", async ({ page }) => {
+    await page.goto("/");
+    const menu = page.getByRole("navigation", { name: "Main" }).locator(".product-menu");
+    const trigger = menu.locator("summary");
+    await trigger.press("ArrowDown");
+    await expect(menu.locator("a").first()).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await expect(menu.locator("a").last()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(menu).toHaveJSProperty("open", false);
+    await trigger.click();
+    await page.locator("h1").click();
+    await expect(menu).toHaveJSProperty("open", false);
+
     const main = page.locator("main");
-    const foxtrail = main.locator("#foxtrail");
-    await expect(foxtrail.getByRole("link", { name: "Open Foxtrail" })).toHaveAttribute("href", "https://foxtrail.tech");
-    await expect(main).toContainText("Midnight Alibi");
-    await expect(main).toContainText("Vulpen Design");
-    const links = await hrefs(page, "main a");
-    expect(links).toContain("/midnight-alibi/");
-    expect(links).toContain("https://vulpendesign.com");
-    await expect(main.getByRole("article")).toHaveCount(3);
-    await expect(main.locator(".product-viewport")).toHaveCount(0);
-    // All three stories and demonstrations are present on the first visit.
-    await expect(main.locator("article h2")).toHaveText(["Foxtrail", "Midnight Alibi", "Vulpen Design"]);
-    await expect(main.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
-    await expect(main.getByRole("slider", { name: "Compare kitchen views" })).toBeVisible();
-    await expect(foxtrail).toContainText("AI SDLC metrics");
-    await expect(foxtrail.getByText("Median time to production")).toBeVisible();
-    await foxtrail.getByRole("button", { name: "Trace a change" }).click();
-    await foxtrail.getByRole("button", { name: "Review", exact: true }).click();
-    await expect(main.getByText("One more test")).toBeVisible();
-    for (const tone of ["ma","vd","ft"]) {
-      const article = main.locator("article[data-product=" + tone + "]");
-      await article.evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+    for (const [slug, name, tone, destination] of [
+      ["foxtrail", "Foxtrail", "ft", "https://foxtrail.tech"],
+      ["midnight-alibi", "Midnight Alibi", "ma", "/midnight-alibi/"],
+      ["vulpen-design", "Vulpen Design", "vd", "https://vulpendesign.com"],
+    ]) {
+      await trigger.click();
+      await menu.locator(`a[href="/products/${slug}"]`).click();
+      await expect(menu).toHaveJSProperty("open", false);
+      await expect(main.locator("h1")).toHaveText(name);
+      await expect(main.getByRole("article")).toHaveCount(1);
+      await expect(main.locator(".product-viewport")).toHaveCount(0);
+      await expect(main.locator(".spot-action")).toHaveAttribute("href", destination);
       await expect(page.locator(".site-nav")).toHaveAttribute("data-tone", tone);
+      await expect(page.locator(".site-end")).toHaveAttribute("data-tone", tone);
+      if (tone === "ft") {
+        const artwork = main.locator(".foxtrail-art img");
+        await expect(artwork).toBeVisible();
+        const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
+        expect(new URL(preview!).pathname).toBe(await artwork.getAttribute("src"));
+        const desktop = page.viewportSize()!;
+        await page.setViewportSize({ width: 860, height: 900 });
+        // Keep the whole fox, from the curled tail to the whiskers, inside the viewport.
+        const box = await artwork.boundingBox();
+        expect(box!.x).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(860);
+        await page.setViewportSize(desktop);
+        await expect(main).toContainText("AI SDLC metrics");
+        await expect(main.getByText("Median time to production")).toBeVisible();
+        await main.getByRole("button", { name: "Trace a change" }).click();
+        await main.getByRole("button", { name: "Review", exact: true }).click();
+        await expect(main.getByText("One more test")).toBeVisible();
+      } else if (tone === "ma") {
+        await expect(main.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
+      } else {
+        await expect(main.getByRole("slider", { name: "Compare kitchen views" })).toBeVisible();
+      }
     }
-    await page.goto("/projects?product=vulpen-design");
-    await expect(main.getByRole("slider", {name:"Compare kitchen views"})).toBeInViewport();
   });
 
-  test("product examples work independently of the gallery demos", async ({ page }) => {
+  test("old product links reach their specific examples", async ({ page }) => {
+    await page.goto("/projects?product=vulpen-design");
+    await expect(page.getByRole("slider", {name:"Compare kitchen views"})).toBeInViewport();
+    await page.goto("/projects?product=midnight-alibi&view=feature");
+    await expect(page.locator("#midnight-alibi-feature")).toBeInViewport();
+    await page.goto("/projects#midnight-alibi");
+    await expect(page.locator("h1")).toHaveText("Midnight Alibi");
+  });
+
+  test("mobile menu switches products and preserves each example", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/projects");
+    await page.goto("/products/foxtrail");
+    const goToProduct = async (name: string) => {
+      await page.getByRole("button", { name: "Open menu" }).click();
+      const dialog = page.getByRole("dialog");
+      await dialog.locator("summary").click();
+      await dialog.getByRole("link", { name: new RegExp(name) }).click();
+      await expect(dialog).toBeHidden();
+      await expect(page.locator("h1")).toHaveText(name);
+    };
     const main = page.locator("main");
     await expect(main.getByRole("button", { name: /watch the tour|pause|replay|play motion/i })).toHaveCount(0);
     await expect(main.locator(".folio-report")).toHaveAttribute("href", "https://foxtrail.tech/sample-report");
@@ -241,8 +320,9 @@ test.describe("company pages", () => {
     await choices.getByRole("button", { name: "Decisions" }).click();
     await expect(main.getByText("Decision / Receipt timing")).toBeVisible();
 
+    await goToProduct("Midnight Alibi");
     await expect(main.getByRole("link", { name: "Find the book" })).toHaveAttribute("href", "/midnight-alibi/#book");
-    await main.getByRole("link", { name: "Vulpen Design", exact:true }).click();
+    await goToProduct("Vulpen Design");
     await expect(main.getByRole("heading", { name: "Vulpen Design" })).toBeInViewport();
     const width = main.getByRole("slider", { name: /Width/ });
     await width.press("End");
@@ -329,6 +409,9 @@ test.describe("company pages", () => {
     await expect(panel).toHaveCSS("background-color", "rgb(24, 24, 27)");
     await expect(panel.locator(".metric-bar").first()).toHaveCSS("background-color", "rgb(91, 179, 196)");
     await expect(panel.locator(".metric-bar").last()).toHaveCSS("background-color", "rgb(143, 199, 166)");
+    await expect(stage.locator(".foxtrail-art img")).toBeVisible();
+    await expect(stage.locator(".foxtrail-art .fox-motion")).toBeHidden();
+    await expect(stage.locator(".foxtrail-art .trail-mark").first()).toHaveCSS("opacity", "1");
     await expect(stage.getByRole("button", { name: "Pause motion" })).toBeHidden();
   });
 
@@ -351,11 +434,17 @@ test.describe("company pages", () => {
   test("all product links remain available without JavaScript", async ({ browser, baseURL }) => {
     const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
     try {
-      await page.goto("/projects/");
-      const products = page.getByRole("article");
-      await expect(products).toHaveCount(3);
-      for (const article of await products.all()) {
-        const link = article.getByRole("link").first();
+      for (const slug of ["foxtrail", "midnight-alibi", "vulpen-design"]) {
+        await page.goto(`/products/${slug}/`);
+        if (slug === "foxtrail") {
+          await expect(page.locator(".foxtrail-art img")).toBeVisible();
+          await expect(page.locator(".foxtrail-art .fox-motion")).toBeHidden();
+        }
+        const menu = page.getByRole("navigation", { name: "Main" }).locator(".product-menu");
+        await menu.locator("summary").click();
+        await expect(menu.getByRole("link")).toHaveCount(3);
+        await menu.locator("summary").click();
+        const link = page.getByRole("article").locator(".spot-action");
         await link.scrollIntoViewIfNeeded();
         await expect(link).toBeInViewport();
       }
@@ -394,7 +483,7 @@ test.describe("company pages", () => {
     await expect(main.getByText("The fix is live")).toBeVisible();
     await main.getByRole("button", { name: "Midnight Alibi", exact: true }).click();
     await expect(main.getByRole("link", { name: /puzzle book/ })).toBeInViewport();
-    await expect(main.getByRole("link", { name: "Explore Midnight Alibi" })).toHaveAttribute("href", "/projects?product=midnight-alibi");
+    await expect(main.getByRole("link", { name: "Explore Midnight Alibi" })).toHaveAttribute("href", "/products/midnight-alibi");
   });
 
   test("support page covers all products", async ({ page }) => {
@@ -437,6 +526,7 @@ test.describe("AI guides", () => {
     await page.getByRole("link", { name: "Browse all 7 guides" }).click();
     await expect(page).toHaveURL(/\/guides\/?$/);
     const directory = page.locator(".guide-directory");
+    await expect(directory.locator(".guide-art")).toHaveCount(guides.length);
     for (const guide of guides) {
       const path = methodPath(guide.slug);
       await expect(directory.getByRole("link", { name: guide.title })).toHaveAttribute("href", path);
@@ -490,6 +580,17 @@ test.describe("AI guides", () => {
   test("measurement examples and full-text sources", async ({ page }) => {
     await page.goto("/method/measurement");
     const lab = page.locator(".measure-lab");
+    await lab.getByRole("link", { name: /sends work back/ }).click();
+    const rework = lab.locator("#rework");
+    await expect(rework.locator("h3")).toBeInViewport();
+    await expect(rework).toContainText("10,448 of 100,000");
+    await expect(rework).toContainText("9,932 (95.06%)");
+    await expect(rework.locator("output")).toContainText("99.31%");
+    await expect(rework.locator("dd")).toHaveText(["89,376", "9,932 (95.06%)", "182", "510"]);
+    await rework.getByRole("button", {name:"Original task only"}).click();
+    await expect(rework.locator("dd")).toHaveText(["89,376", "9,338 (89.38%)", "194", "1,092"]);
+    await expect(rework.locator("output")).toContainText("98.71%");
+    await expect(rework.locator("output")).toContainText("110,448 attempts");
     await expect(lab).toContainText("58.40% to 91.93%");
     await expect(lab).toContainText("81.54%");
     await expect(lab).toContainText("$2,269.35");
@@ -510,6 +611,7 @@ test.describe("AI guides", () => {
     expect(methodPages).toHaveLength(7);
     for (const [i, m] of methodPages.entries()) {
       await page.goto(methodPath(m.slug));
+      await expect(page.locator(".guide-cover .guide-art")).toHaveAttribute("data-guide", m.slug || "intro");
       const pager = page.getByRole("navigation", { name: "Previous and next guides" });
       const links = await pager.locator("a").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
       if (i > 0) expect(links).toContain(methodPath(methodPages[i - 1].slug));
@@ -601,7 +703,7 @@ test.describe("personal site", () => {
   test("explores the timeline, work and case study walkthroughs", async ({ page }) => {
     await page.goto("/brandon");
     await page.locator("summary").filter({ hasText: "Founder" }).click();
-    await expect(page.getByRole("link", { name: /Explore the products/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore Foxtrail" })).toHaveAttribute("href", "/products/foxtrail");
     await page.getByRole("link", { name: /Explore my work/ }).click();
     await page.getByRole("button", { name: "Team growth" }).click();
     await page.getByRole("link", { name: "Read the case study" }).click();
