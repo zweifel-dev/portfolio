@@ -6,6 +6,7 @@ import { Bot, FlaskConical, Microscope, Triangle, Users, type LucideIcon } from 
 
 export const personal = {
   name: "Brandon Zweifel",
+  portrait: "/images/Brandon-Zweifel-headshot-960.jpg",
   title: "Director of Software Engineering",
   email: "Brandon@Zweifel.tech",
   linkedin: "https://www.linkedin.com/in/bzweifel/",

@@ -2,13 +2,14 @@
 // and its own title, description and link-preview tags. It also writes:
 //   404.html      the branded not-found page, served by GitHub Pages for unknown paths with status 404
 //   redirect stubs at each old URL in `redirects` (meta refresh, canonical, script and a visible link)
-//   sitemap.xml   every page plus the static Midnight Alibi pages
+//   sitemap.xml   company pages including Midnight Alibi. The portfolio has /brandon/sitemap.xml.
 // Needs Chromium for Playwright (`npx playwright install chromium`; CI installs it in deploy.yml).
-import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import { serveDist } from "./serve-dist.mjs";
 import { routes, redirects, manifestProblems, canonicalUrl, SITE_URL } from "../src/lib/routes.ts";
+import { pageJsonLd } from "../src/lib/structuredData.ts";
 
 const root = path.resolve(import.meta.dirname, "..", "dist");
 const NOT_FOUND_TITLE = "Page not found · Zweifel Tech LLC";
@@ -37,12 +38,34 @@ async function snapshot(page, base, urlPath, expectedTitle) {
   return `<!DOCTYPE html>\n${await page.evaluate(() => document.documentElement.outerHTML)}\n`;
 }
 
+// Midnight Alibi has its own HTML outside React. Read the actual titles and descriptions
+// without executing game scripts or rewriting the hand-authored and generated source files.
+async function gamePage(page, url) {
+  const pathname = new URL(url).pathname;
+  const html = await readFile(path.join(root, "../public", pathname, "index.html"), "utf8");
+  const metadata = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return {
+      title: doc.title,
+      description: doc.querySelector('meta[name="description"]')?.content,
+      canonical: doc.querySelector('link[rel="canonical"]')?.href,
+    };
+  }, html);
+  if (!metadata.title || !metadata.description || metadata.canonical !== url || !html.includes("</head>")) {
+    throw new Error(`Missing or mismatched game page metadata: ${url}`);
+  }
+  const json = pageJsonLd({ ...metadata, path: pathname.slice(0, -1), section: "projects" });
+  return html.replace("</head>", () => `  <script id="page-jsonld" type="application/ld+json">${json}</script>\n</head>`);
+}
+
+const gameUrls = await staticPages(path.join(root, "midnight-alibi"), `${SITE_URL}/midnight-alibi/`);
 const { server, port } = await serveDist({ root, spa: true });
 const base = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch();
 const pages = new Map();
 try {
   const page = await browser.newPage();
+  for (const url of gameUrls) pages.set(new URL(url).pathname, await gamePage(page, url));
   for (const r of routes) pages.set(r.path, await snapshot(page, base, r.path, r.title));
   pages.set("404", await snapshot(page, base, "/this-page-does-not-exist", NOT_FOUND_TITLE));
 } finally {
@@ -95,12 +118,17 @@ async function staticPages(dir, urlBase) {
   return out;
 }
 
-const urls = [...routes.map((r) => canonicalUrl(r.path)), ...(await staticPages(path.join(root, "midnight-alibi"), `${SITE_URL}/midnight-alibi/`))];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+async function writeSitemap(dir, urls) {
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${escapeHtml(u)}</loc></url>`).join("\n")}
 </urlset>
 `;
-await writeFile(path.join(root, "sitemap.xml"), sitemap);
+  await writeFile(path.join(root, dir, "sitemap.xml"), sitemap);
+}
 
-console.log(`Prerendered ${routes.length} pages and 404.html, wrote ${redirects.length} redirect stubs and a sitemap with ${urls.length} URLs.`);
+const companyUrls = routes.filter(r => r.section !== "personal").map(r => canonicalUrl(r.path));
+const personalUrls = routes.filter(r => r.section === "personal").map(r => canonicalUrl(r.path));
+await writeSitemap(".", [...companyUrls, ...gameUrls]);
+await writeSitemap("brandon", personalUrls);
+console.log(`Prerendered ${routes.length} pages and 404.html, wrote ${redirects.length} redirects and sitemaps for ${companyUrls.length + gameUrls.length} company and ${personalUrls.length} personal URLs.`);

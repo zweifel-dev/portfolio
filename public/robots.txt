@@ -3,3 +3,4 @@ Allow: /
 
 # Generated at build time from src/lib/routes.ts by scripts/prerender.mjs
 Sitemap: https://zweifel.tech/sitemap.xml
+Sitemap: https://zweifel.tech/brandon/sitemap.xml

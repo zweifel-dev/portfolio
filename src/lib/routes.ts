@@ -163,7 +163,7 @@ export const routes: RouteEntry[] = [
     component: PersonalAbout,
     title: "About · Brandon Zweifel",
     description:
-      "Brandon Zweifel, founder of Zweifel Tech LLC: twenty years from Army intelligence to software, data and AI engineering leadership.",
+      "Brandon Zweifel shares his path from Army intelligence to engineering leadership and case studies on software, data and AI.",
     section: "personal",
   },
   {
@@ -211,7 +211,7 @@ export const routes: RouteEntry[] = [
     component: PersonalContact,
     title: "Contact · Brandon Zweifel",
     description:
-      "Reach Brandon Zweifel by email or LinkedIn about engineering leadership, agentic AI or speaking. Company inquiries go to Zweifel Tech LLC.",
+      "Contact Brandon Zweifel by email or LinkedIn about engineering leadership, agentic AI or speaking engagements.",
     section: "personal",
   },
 ];
