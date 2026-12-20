@@ -1,0 +1,106 @@
+.fox-workshop {
+  background: #193736;
+  color: #fff2d9;
+  isolation: isolate;
+}
+.fox-workshop-source {
+  background: #f1e5c9;
+  color: #132e31;
+  display: block;
+}
+.fox-workshop-print {
+  position: relative;
+  box-sizing: border-box;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(168deg, #a0c7be, #f9edd1 60%, #fcc783);
+  color: #122e31;
+  padding: 10cqh 6cqw;
+  font: 600 clamp(10px, 2.1cqmin, 22px)/1.2 monospace;
+  letter-spacing: 0.1em;
+  text-align: left;
+  overflow: hidden;
+}
+.fox-workshop-print::before {
+  content: '';
+  position: absolute;
+  top: 16%;
+  right: 13%;
+  width: 26cqmin;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #ed8044;
+  z-index: -2;
+}
+.fox-workshop-print[data-issue='02']::before {
+  background: #fff4d8;
+}
+.fox-workshop-print svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+.fox-workshop-print strong {
+  display: block;
+  margin-top: 5cqh;
+  font:
+    italic 500 min(16cqw, 24cqh)/1 Georgia,
+    serif;
+  letter-spacing: -0.064em;
+}
+.fox-workshop-print small {
+  font: inherit;
+}
+.fox-workshop-print span {
+  position: absolute;
+  bottom: 5%;
+  left: 6%;
+  color: #fff4da;
+}
+.fox-workshop-print[data-issue='05'] strong {
+  font:
+    950 min(18cqw, 27cqh)/0.92 Arial,
+    sans-serif;
+  letter-spacing: -0.08em;
+}
+.fox-workshop-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    950 min(16cqw, 23cqh)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: #fff3db;
+  background: #1d4746;
+  clip-path: inset(0 0 calc(var(--phase) * 100%) 0);
+  pointer-events: none;
+}
+.fox-workshop[data-renderer='canvas'] .fox-workshop-cover {
+  display: none;
+}
+.fox-workshop[data-ready='false'] .fox-workshop-source {
+  pointer-events: none;
+}
+.fox-workshop[data-ready='true'] {
+  cursor: auto;
+  user-select: text;
+}
+@media (forced-colors: active) {
+  .fox-workshop-cover {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .fox-workshop-print svg {
+    display: none;
+  }
+  .fox-workshop-source {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

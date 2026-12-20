@@ -1,0 +1,236 @@
+.fox-button {
+  --fox-button-face: var(--fox-accent, #bf410b);
+  --fox-button-hover: var(--fox-accent-hover, #a63606);
+  --fox-button-edge: color-mix(in srgb, var(--fox-button-face), black 14%);
+  --fox-button-lip: inset 0 1px 0 #ffffff45, inset 0 -2px 0 #0002;
+  --fox-button-depth: var(--fox-shadow-sm, 0 2px 4px #2616121c);
+  --fox-button-travel: 0px;
+  --fox-button-height: 2.75rem;
+  --fox-button-inset: 1.125rem;
+  --fox-button-speed: var(--fox-duration-normal, 210ms);
+  --fox-button-press-speed: var(--fox-duration-fast, 110ms);
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: var(--fox-button-height);
+  max-inline-size: 100%;
+  padding: 0.5rem var(--fox-button-inset);
+  border: none;
+  border-radius: var(--fox-radius-md, 0.75rem);
+  appearance: none;
+  box-shadow: var(--fox-button-depth);
+  background: transparent;
+  color: var(--fox-on-accent, white);
+  font-family: var(--fox-font-sans, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  font-weight: var(--fox-weight-label, 600);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.fox-button[data-size='sm'] {
+  --fox-button-height: 2.25rem;
+  --fox-button-inset: 0.875rem;
+  font-size: var(--fox-font-sm, 0.875rem);
+}
+
+.fox-button[data-size='lg'] {
+  --fox-button-height: 3.25rem;
+  --fox-button-inset: 1.375rem;
+  font-size: var(--fox-font-md, 1rem);
+}
+
+.fox-button[data-icon-only] {
+  inline-size: var(--fox-button-height);
+  padding: 0;
+}
+
+.fox-button[data-emphasis='danger'] {
+  --fox-button-face: var(--fox-danger, #ad2033);
+  --fox-button-hover: var(--fox-danger-hover, #921531);
+  color: var(--fox-on-danger, white);
+}
+
+.fox-button[data-emphasis='secondary'],
+.fox-button[data-emphasis='quiet'] {
+  --fox-button-face: var(--fox-surface, white);
+  --fox-button-hover: color-mix(
+    in srgb,
+    var(--fox-text, #26211e) 7%,
+    var(--fox-surface, white)
+  );
+  --fox-button-edge: var(--fox-border, #93887e);
+  --fox-button-lip: inset 0 -1px 0 #0001;
+  color: var(--fox-text, #26211e);
+}
+
+.fox-button[data-emphasis='quiet'] {
+  --fox-button-face: transparent;
+  --fox-button-edge: transparent;
+  --fox-button-depth: 0 0 transparent;
+  --fox-button-lip: inset 0 0 transparent;
+}
+
+/* Only the painted face travels. The button and its focus outline stay put. */
+.fox-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--fox-button-edge);
+  border-radius: inherit;
+  background-color: var(--fox-button-face);
+  box-shadow: var(--fox-button-lip);
+  pointer-events: none;
+}
+
+.fox-button__content,
+.fox-button__spinner {
+  position: relative;
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.fox-button__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fox-space-2, 0.5rem);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fox-button__content > svg {
+  flex-shrink: 0;
+}
+
+.fox-button:focus-visible {
+  outline: 3px solid var(--fox-focus, #1c56bf);
+  outline-offset: 3px;
+}
+
+.fox-button:is(:disabled, [aria-disabled='true']):not([data-pending]) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fox-button[data-pending] {
+  cursor: progress;
+}
+
+.fox-button[data-pending] .fox-button__content {
+  opacity: 0;
+}
+
+.fox-button__spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 0.15em solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .fox-button:where(:enabled:not([aria-disabled='true'])):hover {
+    --fox-button-speed: var(--fox-duration-fast, 110ms);
+  }
+  .fox-button:where(:enabled:not([aria-disabled='true'])):hover::before {
+    background-color: var(--fox-button-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fox-button:where(:enabled:not([aria-disabled='true']))::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+        110deg,
+        transparent 38%,
+        #ffffff42 49%,
+        transparent 60%
+      )
+      110% 0 / 300% 100%;
+    opacity: 0;
+    transition:
+      opacity 0.18s,
+      background-position 0.4s ease-out;
+  }
+  .fox-button:where(:enabled:not([aria-disabled='true'])):is(
+      :focus-visible,
+      :hover
+    )::after {
+    opacity: 1;
+    background-position: -10% 0;
+    transition: background-position 0.6s cubic-bezier(0.17, 0.66, 0.3, 1);
+  }
+}
+
+.fox-button:where(:enabled:not([aria-disabled='true'])):active {
+  --fox-button-travel: 1.5px;
+  --fox-button-press-speed: 50ms;
+  --fox-button-depth: 0 0 transparent;
+  --fox-button-lip: inset 0 2px 3px #0002;
+}
+
+.fox-button:where(:enabled:not([aria-disabled='true'])):active::before {
+  background-color: var(--fox-button-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fox-button {
+    transition: box-shadow var(--fox-button-press-speed) ease;
+  }
+  .fox-button::before,
+  .fox-button__content {
+    transform: translateY(var(--fox-button-travel));
+    transition:
+      transform var(--fox-button-press-speed) var(--fox-ease-out, ease-out),
+      box-shadow var(--fox-button-press-speed) ease,
+      background-color var(--fox-button-speed) var(--fox-ease-out, ease-out);
+  }
+  .fox-button__spinner {
+    animation: fox-button-spin 800ms linear infinite;
+  }
+}
+
+@keyframes fox-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (forced-colors: active) {
+  .fox-button[data-emphasis] {
+    --fox-button-face: ButtonFace;
+    --fox-button-hover: ButtonFace;
+    color: ButtonText;
+  }
+  .fox-button::before {
+    border-color: ButtonText;
+  }
+  .fox-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .fox-button:is(:disabled, [aria-disabled='true']):not([data-pending]) {
+    color: GrayText;
+    opacity: 1;
+  }
+  .fox-button:is(:disabled, [aria-disabled='true']):not(
+      [data-pending]
+    )::before {
+    border-color: GrayText;
+  }
+  .fox-button__spinner {
+    forced-color-adjust: none;
+    color: ButtonText;
+  }
+}

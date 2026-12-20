@@ -1,0 +1,333 @@
+.fox-glass-surface {
+  display: inline-grid;
+  position: relative;
+  align-items: center;
+  box-sizing: border-box;
+  background: none;
+  color: inherit;
+  border: 0;
+}
+.fox-glass-surface__defs {
+  position: absolute;
+  pointer-events: none;
+}
+.fox-glass-surface[data-variant='magnifier'] {
+  display: block;
+  width: min(100%, 42rem);
+  aspect-ratio: 1.72;
+  min-height: 16rem;
+  overflow: hidden;
+  border-radius: 20px;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.fox-glass-surface[data-variant='magnifier']:focus-visible {
+  outline: 3px solid var(--fox-focus, Highlight);
+  outline-offset: 3px;
+}
+.fox-glass-surface__scene {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.fox-glass-surface__scene:only-child {
+  position: absolute;
+  inset: 0;
+}
+.fox-glass-print[data-variant='magnifier'] {
+  min-height: 20rem;
+}
+.fox-glass-atlas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fffce4;
+  background: linear-gradient(
+    170deg,
+    #14255b,
+    #46739d 31%,
+    #ffac6f 63%,
+    #f85846
+  );
+  font: 650 clamp(11px, 2cqw, 14px)/1.2 var(--fox-font-sans, system-ui);
+}
+.fox-glass-atlas[data-night='true'] {
+  background: linear-gradient(165deg, #190e35, #5d478f 41%, #ea768c 80%);
+}
+.fox-glass-atlas > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.fox-glass-atlas strong {
+  position: relative;
+  font:
+    italic 400 min(15cqw, 48px) / 0.94 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+  text-shadow: 0 2px 9px #29143f88;
+  padding-right: 0.12em;
+}
+.fox-glass-atlas > span {
+  position: absolute;
+  top: 9%;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.fox-glass-atlas button {
+  position: absolute;
+  bottom: 5%;
+  color: inherit;
+  border: 1px solid #fff9;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 20px;
+  min-height: 44px;
+  background: #101737bf;
+  cursor: pointer;
+}
+.fox-glass-atlas button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.fox-glass-atlas button:hover {
+  background: #172658;
+}
+@media (forced-colors: active) {
+  .fox-glass-atlas > svg {
+    display: none;
+  }
+}
+.fox-glass-surface__plane {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  --glass-x: 50%;
+  --glass-y: 50%;
+  --glass-light: 135deg;
+  background:
+    radial-gradient(
+      ellipse 80% 110% at var(--glass-x) var(--glass-y),
+      #ffffff20,
+      transparent 60%
+    ),
+    linear-gradient(
+      var(--glass-light),
+      #ffffff44,
+      transparent 34%,
+      #01204615 64%,
+      #ffffff36
+    );
+  box-shadow:
+    inset 1px 2px 3px #fff9,
+    inset -2px -2px 3px #ffffff56,
+    inset 0 0 12px #ffffff4f,
+    0 18px 32px -12px #09052b99;
+}
+.fox-glass-surface__plane:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+  background: linear-gradient(
+    var(--glass-light),
+    #fff 1%,
+    #ffffff1c 26%,
+    #fff 49%,
+    #ffffff30 71%,
+    #fff
+  );
+}
+.fox-glass-surface__content {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.fox-glass-demo {
+  width: 100%;
+  max-width: 44rem;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  color: var(--fox-text);
+  font: 550 0.85rem var(--fox-font-sans);
+}
+.fox-glass-demo__scene {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 250px;
+  aspect-ratio: 2.08;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 80% 90%, #ff685e, transparent 62%),
+    linear-gradient(125deg, #251754, #6453ed 59%, #ca52cd);
+}
+.fox-glass-demo__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fox-glass-demo__panel {
+  width: 59%;
+  height: 56%;
+  cursor: pointer;
+  color: white;
+  font: 620 clamp(1.25rem, 5cqw, 2.1rem) var(--fox-font-sans);
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 4px #100c44;
+}
+.fox-glass-demo__panel .fox-glass-surface__content {
+  padding: 0.36em 0.6em;
+  background: #151337c7;
+  border-radius: 32px;
+  width: max-content;
+  justify-self: center;
+}
+.fox-glass-demo label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.fox-glass-demo input {
+  accent-color: var(--fox-accent);
+  height: 38px;
+  max-width: 100%;
+}
+.fox-glass-demo :focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: 4px;
+}
+.fox-glass-demo__scene :focus-visible {
+  outline-color: white;
+}
+@media (forced-colors: active) {
+  .fox-glass-surface__plane {
+    display: none;
+  }
+  .fox-glass-surface {
+    outline: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+.fox-glass-surface[data-variant='lens'] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(48%, 12rem);
+  aspect-ratio: 1;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.fox-glass-surface[data-variant='lens']:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -5px;
+}
+.fox-glass-demo__scene--lens {
+  background: #192334;
+  touch-action: pan-y pinch-zoom;
+}
+.fox-glass-demo__scene--lens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+.fox-glass-demo__scene--lens strong {
+  position: relative;
+  color: white;
+  font: 750 18cqw/1 var(--fox-font-sans);
+  letter-spacing: -0.06em;
+}
+
+.fox-glass-surface[data-variant='icon'] {
+  width: 4.6rem;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.fox-glass-surface[data-variant='icon'] .fox-glass-surface__content {
+  display: grid;
+  place-items: center;
+  width: 55%;
+  aspect-ratio: 1;
+  background: #111a38;
+  color: white;
+  box-shadow:
+    0 5px 8px #0003,
+    inset 0 1px #ffffff38;
+  border-radius: 36%;
+}
+.fox-glass-surface[data-variant='icon'] .fox-glass-surface__content svg {
+  width: 64%;
+  height: 64%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fox-glass-surface[data-variant='icon'][aria-pressed='true']
+  .fox-glass-surface__content {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 16px #9edcff;
+}
+.fox-glass-surface[data-variant='icon']:focus-visible {
+  outline: 2px solid var(--fox-focus);
+  outline-offset: 4px;
+}
+.fox-glass-demo__dock {
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+}
+.fox-glass-demo__dock .fox-glass-surface {
+  width: min(18cqw, 5.75rem);
+}
+.fox-glass-demo__dock .fox-glass-surface:focus-visible {
+  outline: 2px solid white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-glass-surface[data-variant='icon'][data-motion='true']
+    .fox-glass-surface__plane {
+    transform: perspective(230px) rotateY(var(--glass-roll, 0deg));
+  }
+  .fox-glass-surface[data-variant='icon'][data-motion='true']
+    .fox-glass-surface__content {
+    transition: transform 0.3s cubic-bezier(0.28, 1.55, 0.32, 1);
+  }
+  .fox-glass-surface[data-variant='icon'][data-motion='true']:is(
+      :hover,
+      :focus-visible
+    )
+    .fox-glass-surface__content {
+    transform: translateY(-9%) scale(1.08);
+  }
+  .fox-glass-surface[data-variant='icon'][data-motion='true']:active
+    .fox-glass-surface__content {
+    transform: translateY(4%) scale(0.91);
+  }
+}

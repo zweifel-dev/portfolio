@@ -1,0 +1,213 @@
+.fox-segmented {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--fox-space-1);
+  border-radius: var(--fox-radius-md);
+  font-family: var(--fox-font-sans);
+  line-height: var(--fox-leading-tight);
+  font-size: var(--fox-font-sm);
+  font-weight: var(--fox-weight-label);
+  background: var(--fox-subtle);
+  box-shadow:
+    inset 0 1px 3px #26181014,
+    inset 0 0 0 1px var(--fox-divider);
+  vertical-align: middle;
+  overflow-x: auto;
+}
+
+.fox-segmented__track {
+  position: relative;
+  display: grid;
+  min-inline-size: calc(var(--fox-segments) * 2.5rem);
+  grid-template-columns: repeat(var(--fox-segments), minmax(0, 1fr));
+}
+
+.fox-segmented__indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: calc(100% / var(--fox-segments));
+  box-sizing: border-box;
+  border-radius: var(--fox-radius-sm);
+  background-color: var(--fox-surface);
+  box-shadow: var(--fox-shadow-sm);
+  transform: translateX(calc(100% * var(--fox-selection)));
+  pointer-events: none;
+}
+
+.fox-segmented__indicator:dir(rtl) {
+  transform: translateX(calc(-100% * var(--fox-selection)));
+}
+
+.fox-segmented__indicator::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0.25rem;
+  inset-inline: 39%;
+  block-size: 3px;
+  border-radius: var(--fox-radius-pill);
+  background: var(--fox-accent);
+}
+
+.fox-segmented__option {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  text-align: center;
+  user-select: none;
+}
+
+.fox-segmented__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fox-segmented__option span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--fox-space-2) min(var(--fox-space-2), 6%);
+  color: var(--fox-muted);
+  border-radius: var(--fox-radius-sm);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.fox-segmented__option input:is(:checked, :enabled:hover) + span {
+  color: var(--fox-text);
+}
+
+.fox-segmented__option input:focus-visible + span {
+  outline: 2px solid var(--fox-focus);
+  outline-offset: -2px;
+}
+
+.fox-segmented__option input:disabled {
+  cursor: not-allowed;
+}
+
+.fox-segmented__option input:disabled + span {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fox-segmented__indicator {
+    transition:
+      transform var(--fox-duration-slow) cubic-bezier(0.2, 0.84, 0.26, 1.12),
+      scale var(--fox-duration-normal) var(--fox-ease-spring);
+  }
+  .fox-segmented__indicator::after {
+    transition: transform var(--fox-duration-slow) var(--fox-ease-spring);
+  }
+  .fox-segmented__track:has(input:enabled:active) .fox-segmented__indicator {
+    scale: 1 0.9;
+  }
+  .fox-segmented__track:has(input:enabled:active)
+    .fox-segmented__indicator::after {
+    transform: scaleX(2.25);
+  }
+  .fox-segmented__option input:checked:not(:focus-visible) + span {
+    animation: fox-segmented-settle var(--fox-duration-slow) var(--fox-ease-out);
+  }
+  .fox-segmented__option span {
+    transition: color var(--fox-duration-fast) var(--fox-ease-out);
+  }
+}
+@keyframes fox-segmented-settle {
+  32% {
+    translate: 0 -2px;
+  }
+  68% {
+    translate: 0 1px;
+  }
+}
+
+@media (forced-colors: active) {
+  .fox-segmented {
+    border: 1px solid ButtonText;
+  }
+  .fox-segmented__indicator {
+    border: 2px solid ButtonText;
+  }
+  .fox-segmented__indicator::after {
+    background: ButtonText;
+  }
+  .fox-segmented__option input:disabled + span {
+    color: GrayText;
+    opacity: 1;
+  }
+  .fox-segmented__option input:focus-visible + span {
+    outline-offset: -4px;
+  }
+}
+
+.fox-segmented__indicator[data-directional] {
+  overflow: hidden;
+  background: transparent;
+  transition: none;
+}
+.fox-segmented__slide {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--fox-accent) 12%, var(--fox-surface)),
+    var(--fox-surface) 75%
+  );
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--fox-accent) 25%, transparent);
+}
+.fox-segmented__slide > span {
+  position: absolute;
+  inset: 0 32%;
+  background: linear-gradient(
+    115deg,
+    transparent 26%,
+    color-mix(in srgb, var(--fox-accent) 27%, transparent) 46%,
+    transparent 72%
+  );
+  opacity: 0;
+}
+@media (forced-colors: active) {
+  .fox-segmented__slide {
+    display: none;
+  }
+}
+
+.fox-segmented__indicator[data-rubber] {
+  transition: none;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 45% 0%, #ffffff54, transparent 44%),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--fox-accent) 16%, var(--fox-surface)),
+      var(--fox-surface) 70%
+    );
+  box-shadow:
+    inset 0 2px 2px #fff4,
+    inset 0 -4px 5px #0001,
+    inset 0 0 0 1px color-mix(in srgb, var(--fox-accent) 40%, transparent),
+    var(--fox-shadow-sm);
+}
+.fox-segmented__indicator[data-rubber]::after {
+  inset-inline: 32%;
+  inset-block-end: 0.32rem;
+}
+.fox-segmented:has([data-rubber]) {
+  border-radius: 999px;
+}
+.fox-segmented:has([data-rubber]) .fox-segmented__option span {
+  border-radius: 999px;
+}

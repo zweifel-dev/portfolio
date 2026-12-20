@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { HoverButton } from "@/components/clever-fox/hover-button";
+import { usePanelHeight } from "@/hooks/usePanelHeight";
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "@/components/PageLink";
 import { ArrowRight, BookOpen, Mail } from "lucide-react";
 import Scene from "@/components/Scene";
@@ -42,6 +44,16 @@ function CompanyDial({ index, select }: { index: number; select: (index: number)
   const angle = 360 / topics.length;
   const [preview, pointTo] = useState<number | null>(null);
   const direction = preview ?? index;
+  const needle = useRef<SVGGElement>(null);
+  const rotation = useRef(0);
+
+  useLayoutEffect(() => {
+    if (direction < 0) return;
+    // Cross the top of the dial by the short arc, including on wraparound.
+    const delta = angle * direction - rotation.current;
+    rotation.current += delta - 360 * Math.round(delta / 360);
+    needle.current.style.transform = `rotate(${rotation.current}deg)`;
+  }, [angle, direction]);
   return (
     <div className="company-dial" role="group" aria-label="Explore the company">
       <svg className="dial-tracks" viewBox="0 0 500 500" fill="none" stroke="currentColor" aria-hidden="true">
@@ -75,7 +87,7 @@ function CompanyDial({ index, select }: { index: number; select: (index: number)
           {topics.map(({ id }, i) => (
             <path key={id} d="M250 14v64M250 108v17" transform={`rotate(${angle * i} 250 250)`} />
           ))}
-          <g opacity={direction < 0 ? 0 : 1} className="dial-needle" style={{ transform: `rotate(${angle * direction}deg)` }}>
+          <g opacity={direction < 0 ? 0 : 1} className="dial-needle" ref={needle}>
             <path d="M159 43A226 226 0 0 1 341 43" strokeWidth="2" />
             <path d="M250 21v20" />
             <circle cx="250" cy="60" r="34" strokeDasharray="2 6" strokeWidth="2" />
@@ -130,6 +142,7 @@ function TeamLinks() {
 export default function Company() {
   const [index, select] = useState(-1);
   const selected = topics[index]?.id ?? "intro";
+  const notes = usePanelHeight(selected);
   return (
     <Scene className="company-sky">
       <svg className="company-stars" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
@@ -154,12 +167,12 @@ export default function Company() {
       </div>
       <div className="company-layout">
         <CompanyDial index={index} select={select} />
-        <div className="company-notes">
-          {index === -1 && <div className="company-intro">
+        <div ref={notes} className="company-notes">
+          <div className="company-intro" data-active={index === -1}>
             <h2>Software, guides <em>and consulting.</em></h2>
             <p>We make software for engineering teams and home designers. We publish mysteries, too.</p>
-            <button className="arrow-link" type="button" onClick={() => select(0)}>Explore Foxtrail <ArrowRight /></button>
-          </div>}
+            <HoverButton data-preview="company-intro" className="studio-next" indicator="chevron" onClick={() => select(0)}>Explore Foxtrail</HoverButton>
+          </div>
           {activeProjects.map(project => (
             <section key={project.slug} id={`company-${project.slug}`} data-active={selected === project.slug} data-product={project.colors}>
               <p className="company-category">{project.category}</p>

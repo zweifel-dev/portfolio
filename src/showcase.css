@@ -41,7 +41,7 @@
 .showcase[data-product] :focus-visible, .fox-panel[data-product] :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .showcase .product-picker button:not([aria-pressed=true]) { color: var(--muted-ink); }
 .showcase .product-picker button[data-product="ft"] .product-marker { border-color: var(--ft-ember); background: var(--ft-graphite); }
-.fox-panel button[aria-pressed=true] > .absolute { box-shadow: inset 0 -2px var(--ft-ember); }
+.fox-panel button[aria-pressed=true] .absolute { box-shadow: inset 0 -2px var(--ft-ember); }
 .showcase {
   color: var(--type);
   background-color: var(--field);
@@ -219,6 +219,25 @@
 .fox-top a { color: var(--type); }
 .fox-top button:hover, .trace-next:hover, .fox-top a:hover { text-decoration: underline; text-underline-offset: .2rem; }
 .metric-body { padding: clamp(1rem,5cqw,2rem) 0; }
+/* Both demos stack the Clever Fox tab panels in one grid cell. Reserve the
+   tallest panel and let the outgoing text finish fading before hiding it. */
+:is(.home, .ft-chat) .fox-tabs__panel[hidden] {
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+  interactivity: inert;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.home, .ft-chat) .fox-tabs[data-motion=on] > .fox-tabs__panel:not([hidden]) {
+    animation: none;
+    transition: opacity 280ms 100ms var(--ease-out), translate 280ms 100ms var(--ease-out);
+  }
+  :is(.home, .ft-chat) .fox-tabs[data-motion=on] > .fox-tabs__panel[hidden] {
+    opacity: 0;
+    translate: 0 5px;
+    transition: opacity 140ms ease-in, translate 140ms ease-in, visibility 0s 140ms;
+  }
+}
 .metric-heading p { font-size: clamp(.87rem,3.4cqw,1.05rem); color: #d4d4d8; }
 .metric-result { margin-top: .3rem; font-weight: 500; color: var(--spot); font-size: clamp(1.25rem,5cqw,2rem); letter-spacing: -.04em; line-height: 1.05; }
 .metric-result strong { margin-right: .12em; color: var(--type); font-size: clamp(2.8rem,14cqw,5rem); font-weight: 580; letter-spacing: -.065em; }
@@ -229,10 +248,10 @@
 .metric-track { height: .6rem; background: #ffffff10; margin-top: .55rem; border-radius: 1rem; }
 .metric-bar { display: block; position: relative; height: 100%; background: currentColor; border-radius: inherit; transition: width var(--motion-reveal) var(--ease-out); }
 .metric-bar::after { content: ""; position: absolute; top: 50%; right: 0; translate: 0 -50%; width: 1rem; height: 1rem; background: var(--tile); border-radius: 50%; border: .2rem solid; box-shadow: 0 0 0 4px color-mix(in srgb,currentColor 12%,transparent); }
-.fox-panel > [role="group"] { background: var(--field); border-radius: .9rem; border: 1px solid #ffffff12; }
-.fox-panel > [role="group"] button { color: #c5c5cc; }
-.fox-panel > [role="group"] button:is(:hover,[aria-pressed=true]) { color: var(--type); }
-.fox-panel button > .absolute { background: var(--tab); border-radius: .65rem; }
+.fox-panel [role="group"]:has(> .studio-choice) { background: var(--field); border-radius: .9rem; border: 1px solid #ffffff12; }
+.fox-panel [role="group"]:has(> .studio-choice) button { color: #c5c5cc; }
+.fox-panel [role="group"]:has(> .studio-choice) button:is(:hover,[aria-pressed=true]) { color: var(--type); }
+.fox-panel button .absolute { background: var(--tab); border-radius: .65rem; }
 .change-trace { display: grid; align-content: space-between; gap: 1rem; padding-top: 1.2rem; min-height: clamp(16rem,66cqw,21rem); }
 .change-path { display: grid; grid-template-columns: repeat(4,1fr); position: relative; }
 .change-line { position: absolute; top: 22px; height: 2px; inset-inline: 12.5%; background: var(--tab); }
@@ -341,7 +360,6 @@
   @keyframes lift { from { transform: translateY(16px); } }
   .flow-pulse { animation: trace var(--motion-story) var(--ease-out) both; }
   .hero-band h1 { animation: lift var(--motion-reveal) var(--ease-out) both; }
-  .metric-heading { animation: lift var(--motion-enter) var(--ease-out); }
   .change-path button[aria-pressed=true] span { animation: pulse-step var(--motion-reveal) var(--ease-out); }
   @keyframes pulse-step { from { box-shadow: 0 0 0 13px color-mix(in srgb,var(--spot) 27%,transparent); } }
   .scene-in { animation: scene-in var(--motion-enter) var(--ease-out); }

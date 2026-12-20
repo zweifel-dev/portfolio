@@ -71,6 +71,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .chapter-list a { border-radius: 0 .8rem .8rem 0; transition: background-color var(--motion-quick), padding var(--motion-quick); }
 .chapter-list a[aria-current], .chapter-list a:hover { background-color: #fff7e4; padding-left: 1.35rem; border-color: hsl(var(--accent)); }
 .step-map {
+  container-type: inline-size;
   --spot: hsl(var(--accent));
   --inset: clamp(1rem, 2.2vw, 2.25rem);
   background: hsl(var(--navy));
@@ -80,64 +81,155 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .step-map .eyebrow { color: var(--spot); }
 .step-track {
-  position: relative;
-  display: flex;
-  align-items: stretch;
   overflow-x: auto;
   padding: 1rem .5rem;
   border-bottom: 1px solid #ffffff25;
   scrollbar-width: thin;
   scrollbar-color: #526688 transparent;
 }
-.step-track button {
+.step-stops {
   position: relative;
-  flex: 1 0 6rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .6rem;
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  min-width: calc(var(--steps) * 6rem);
+  --marker-size: 2.25rem;
+  --marker-center: calc(.35rem + var(--marker-size) / 2);
+}
+@container (max-width: 32rem) {
+  .step-track { scroll-snap-type: x proximity; padding-inline: 0; }
+  .step-stops { min-width: calc(var(--steps) * 100% / 3); }
+  .step-track button { scroll-snap-align: center; }
+}
+/* One line and one halo follow the selection, including multi-step jumps. */
+.step-rail {
+  position: absolute;
+  inset-inline: calc(50% / var(--steps));
+  top: calc(var(--marker-center) - 1px);
+  height: 2px;
+  background: #506287;
+  pointer-events: none;
+}
+.step-progress {
+  height: 100%;
+  background: var(--spot);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+}
+.step-halo {
+  position: absolute;
+  left: calc(var(--progress) * 100%);
+  top: 50%;
+  translate: -50% -50%;
+  width: calc(var(--marker-size) + 10px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: hsl(var(--accent) / .16);
+}
+.step-track .fox-button.fox-ripple {
+  --fox-ripple-ink: var(--spot);
+  --fox-button-hover: transparent;
+  align-items: start;
   padding: .35rem .25rem;
   color: #d5dded;
   font-size: .79rem;
-  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: normal;
   text-wrap: balance;
+  border-radius: .75rem;
 }
-.step-track button:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  height: 2px;
-  width: 100%;
-  left: 50%;
-  top: calc(.35rem + 1.1rem);
-  background: linear-gradient(to right,var(--spot) 50%,#506287 50%) right center / 200% 100%;
-  transition: background-position var(--motion-enter);
+.step-track .fox-button.fox-ripple::after { content: none; }
+.step-track .fox-button__content { flex-direction: column; gap: .6rem; }
+.step-track .fox-ripple .fox-ripple__surface {
+  inset: var(--marker-center) auto auto 50%;
+  translate: -50% -50%;
+  width: calc(var(--marker-size) + 1.5rem);
+  height: calc(var(--marker-size) + 1.5rem);
+  border-radius: 50%;
 }
-.step-track button[data-passed=true]::before { background-position: left center; }
-.step-track button span {
+.step-marker {
   display: grid;
-  position: relative;
   place-items: center;
   border: 1px solid #677a9d;
   border-radius: 50%;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--marker-size);
+  height: var(--marker-size);
   background: hsl(var(--navy));
   font: 500 .86rem "JetBrains Mono Variable",monospace;
-  transition: color var(--motion-quick), background var(--motion-quick), box-shadow var(--motion-quick);
 }
-.step-track button:is(:hover,[aria-pressed=true],[data-passed=true]) { color: var(--spot); }
-.step-track button:is(:hover,[data-passed=true]) span { border-color: var(--spot); }
-.step-track button[aria-pressed=true] span { background: var(--spot); color: hsl(var(--navy)); border-color: var(--spot); box-shadow: 0 0 0 5px hsl(var(--accent) / .16); }
+.step-track .fox-ripple:is(:hover,[aria-pressed=true],[data-passed=true]) { color: var(--spot); }
+.step-track button:is(:hover,[aria-pressed=true],[data-passed=true]) .step-marker { border-color: var(--spot); }
+.step-track button[aria-pressed=true] .step-marker { background-color: var(--spot); color: hsl(var(--navy)); }
+.step-panels { position: relative; }
+.step-panel[aria-hidden=true] { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.value-change { display: inline-block; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the actual calculation in sync with the input during a drag. */
+  .value-change, .return-values { animation: value-change 240ms var(--ease-out); }
+  :is(.measure-lab section, .lab-cost):has(input:active) .value-change { animation: none; }
+  @keyframes value-change { from { opacity: .65; transform: translateY(3px); } }
+  .attempts i { transition: background-color var(--motion-quick); }
+}
 .step-map button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
 .step-content { padding: var(--inset); touch-action: pan-y pinch-zoom; }
 .step-content h3 { font-size: clamp(1.6rem,3vw,2.4rem); line-height: 1.1; letter-spacing: -.04em; }
 .step-content dl { display: grid; gap: .95rem; }
-.step-actions { margin-top: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.step-actions button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; font-weight: 550; font-size: .85rem; line-height: 1.25; }
-.step-actions button:disabled { color: #aab7d1; }
-.step-actions button:last-child { background: var(--spot); color: hsl(var(--navy)); border-radius: 1.6rem; padding: .6rem 1rem; }
+.step-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(.35rem, 2cqw, 1rem);
+}
+.step-actions .fox-button {
+  display: inline-flex;
+  flex: 1 0 min-content;
+  max-inline-size: max-content;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  font-size: .85rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.step-actions .fox-button.fox-ripple {
+  --fox-ripple-ink: var(--studio-blue); --fox-button-hover: #ffffff12;
+  color: white; padding: .5rem .4rem;
+}
+.step-actions .fox-button.fox-ripple:disabled { color: #aab7d1; opacity: 1; }
+.step-actions .fox-button.fox-hover { margin-left: auto; }
+.step-label { display: grid; min-width: 0; align-items: center; overflow-wrap: normal; }
+.step-label > span { grid-area: 1 / 1; }
+.step-label [aria-hidden=true] { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .step-progress { transition: transform var(--slide-time) var(--slide-curve); }
+  .step-halo { transition: left var(--slide-time) var(--slide-curve); }
+  .step-track .fox-button, .step-marker, .maturity button {
+    transition: color var(--motion-enter), border-color var(--motion-enter), background-color var(--motion-enter);
+  }
+  .step-label > span { transition: opacity 220ms ease-out 100ms; }
+  .step-label [aria-hidden=true] { transition: opacity 100ms ease-in, visibility 0s 100ms; }
+}
 .step-actions svg { flex-shrink: 0; }
+@container (max-width: 23rem) {
+  .step-actions .fox-button:is(.fox-ripple, .fox-hover) {
+    font-size: .8rem;
+    padding-inline: .1rem;
+  }
+  .step-actions .fox-button.fox-hover { padding-left: .65rem; }
+  .step-actions .fox-button .fox-button__content { gap: .15rem; }
+  .step-track .fox-button.fox-ripple { padding-inline: .125rem; font-size: .77rem; }
+}
 .support-card { border-radius: 1.5rem; transition: transform var(--motion-enter), box-shadow var(--motion-enter); }
+/* The expandable contact row grows below all the links. */
+@media (min-width: 1024px) {
+  .support-body .support-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+}
 .support-card img { transform-origin: 25% 85%; transition: transform var(--motion-reveal) var(--ease-pop); }
 .support-card:is(:hover,:focus-within) { transform: translateY(-5px); box-shadow: 0 14px 30px -20px #18264055; }
 .support-card:is(:hover,:focus-within) img { transform: rotate(-9deg) scale(1.13); }

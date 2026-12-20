@@ -28,14 +28,33 @@ async function snapshot(page, base, urlPath, expectedTitle) {
   page.on("pageerror", onError);
   await page.goto(`${base}${urlPath}`, { waitUntil: "networkidle" });
   await page.waitForFunction((t) => document.title === t, expectedTitle, { timeout: 15000 });
-  await page.waitForFunction(() => !document.querySelector("#main .animate-spin"), null, { timeout: 15000 });
+  await page.waitForFunction(() => !document.querySelector("#main .page-loading"), null, { timeout: 15000 });
   page.off("pageerror", onError);
   if (errors.length) throw new Error(`${urlPath}: ${errors.join("; ")}`);
-  // Without JavaScript the carousel becomes a list. Its links must all be reachable.
-  await page.locator(".product-viewport [inert]").evaluateAll(slides => slides.forEach(slide => { slide.inert = false; }));
   // Keep the static snapshot still. Only the interactive page runs entrance effects.
-  await page.locator("main").evaluate(node => node.setAttribute("data-snapshot", ""));
-  return `<!DOCTYPE html>\n${await page.evaluate(() => document.documentElement.outerHTML)}\n`;
+  const html = await page.evaluate(() => {
+    const root = document.documentElement.cloneNode(true);
+    const node = root.querySelector("main");
+    node.setAttribute("data-snapshot", "");
+    // The still page can reuse the first pair of bands. Avoid serializing
+    // another 76 long paths for each screen of a guide.
+    const [first, ...copies] = root.querySelectorAll(".paper-flux svg");
+    if (copies.length) {
+      const groups = Array.from(first.children);
+      groups.forEach((group, i) => { group.id = "paper-strands-" + i; });
+      for (const layer of copies) {
+        layer.replaceChildren(...groups.map(group => {
+          const use = document.createElementNS(first.namespaceURI, "use");
+          use.setAttribute("href", "#" + group.id);
+          return use;
+        }));
+      }
+    }
+    // A prerendered contact form has no submit handler yet.
+    node.querySelector(".inquiry-form button[type=submit]")?.setAttribute("disabled", "");
+    return root.outerHTML;
+  });
+  return `<!DOCTYPE html>\n${html}\n`;
 }
 
 // Midnight Alibi has its own HTML outside React. Read the actual titles and descriptions

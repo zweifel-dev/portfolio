@@ -1,6 +1,7 @@
 export default {
   plugins: {
     tailwindcss: {},
-    autoprefixer: {},
+    // Preserve native feature queries. Autoprefixer 10.4 misparses selector(::picker(select)).
+    autoprefixer: { supports: false },
   },
 };

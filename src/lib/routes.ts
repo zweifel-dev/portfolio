@@ -53,6 +53,7 @@ const AiSdlc = page(() => import("../pages/services/AiSdlc"));
 const AiTraining = page(() => import("../pages/services/AiTraining"));
 const Guides = page(() => import("../pages/Guides"));
 const MethodPage = page(() => import("../pages/method/MethodPage"));
+const MidnightAlibi = page(() => import("../pages/midnight-alibi/MidnightAlibi"));
 const Projects = page(() => import("../pages/Projects"));
 const Company = page(() => import("../pages/Company"));
 const Support = page(() => import("../pages/Support"));
@@ -125,7 +126,7 @@ export const routes: RouteEntry[] = [
   })),
   ...activeProjects.map((product, index): RouteEntry => ({
     path: productPath(product),
-    component: Projects,
+    component: product.colors === "ma" ? MidnightAlibi : Projects,
     title: `${product.name} · ${product.category} · Zweifel Tech LLC`,
     description: product.description,
     ogImage: { ft: foxDeliveryArt.large, ma: "/midnight-alibi/assets/og-image.jpg", vd: "/brand/kitchen.webp" }[product.colors],

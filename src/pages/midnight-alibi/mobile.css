@@ -1,0 +1,778 @@
+@container (max-width:888px) {
+  #ma-manor .ma-help > div > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #ma-manor .ma-hero {
+    grid-template-columns: 45% 55%;
+  }
+  #ma-manor .ma-hero .ma-get,
+  #ma-manor .ma-hero .ma-secondary {
+    font-size: 14px;
+  }
+  #ma-manor .ma-hero .ma-get {
+    padding-inline: 15px;
+  }
+  #ma-manor .ma-secondary {
+    padding-inline: 6px;
+  }
+  #ma-manor .ma-actions {
+    gap: 6px;
+  }
+  #ma-manor .ma-dossier img {
+    width: 33%;
+  }
+  #ma-manor .ma-dossier {
+    font-size: clamp(11px, 3.18cqw, 14px);
+  }
+  #ma-manor .ma-topics h2 {
+    margin-top: 12px;
+  }
+  #ma-manor .ma-volume {
+    width: 56%;
+  }
+  #ma-manor .ma-phone {
+    width: 68%;
+  }
+}
+@container (max-width:685px) {
+  #ma-manor .ma-wrap {
+    width: 88%;
+  }
+  #ma-manor .ma-hero,
+  #ma-manor .ma-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 29px;
+  }
+  #ma-manor .ma-hero {
+    padding-block: 36px 32px;
+    gap: 16px;
+  }
+  #ma-manor .ma-title {
+    text-align: center;
+  }
+  #ma-manor .ma-eyebrow,
+  #ma-manor .ma-actions {
+    justify-content: center;
+  }
+  #ma-manor h1 {
+    font-size: clamp(52px, 13.4cqw, 67px);
+    line-height: 1;
+    margin-top: 15px;
+  }
+  #ma-manor .ma-title > p {
+    font-size: 19px;
+    margin: 14px 0 17px;
+  }
+  #ma-manor .ma-actions {
+    gap: 12px;
+  }
+  #ma-manor .ma-cast {
+    width: min(100%, 430px);
+    align-self: center;
+    padding: 0;
+  }
+  #ma-manor .ma-front > div {
+    height: 9cqw;
+  }
+  #ma-manor .ma-dossier {
+    gap: 1.1cqw;
+    font-size: clamp(11px, 3.3cqw, 14px);
+    padding: 4%;
+  }
+  #ma-manor .ma-leaf[data-turned="true"],
+  #ma-manor .ma-leaf:has(:focus-visible) {
+    transform: translate(var(--mx), 0) scale(1.13);
+  }
+  #ma-manor .ma-pic0 {
+    --mx: 12%;
+  }
+  #ma-manor .ma-pic2 {
+    --mx: -12%;
+  }
+  #ma-manor .ma-intro,
+  #ma-manor .ma-text,
+  #ma-manor .ma-topics {
+    text-align: center;
+  }
+  #ma-manor .ma-intro > p,
+  #ma-manor .ma-text > p {
+    margin: 14px auto 0;
+    max-width: 26em;
+    text-wrap: balance;
+    font-size: 17px;
+  }
+  #ma-manor .ma-watch {
+    margin: 0 auto 15px;
+    width: 52px;
+  }
+  #ma-manor h2 {
+    font-size: clamp(32px, 8.35cqw, 41px);
+    line-height: 1.13;
+  }
+  #ma-manor .ma-intro h2 br {
+    display: none;
+  }
+  #ma-manor .ma-intro h2 em:before {
+    content: " ";
+  }
+  #ma-manor .ma-case {
+    padding: 25px clamp(16px, 5cqw, 30px) 20px;
+    width: min(455px, 100%);
+    align-self: center;
+  }
+  #ma-manor .ma-clue {
+    font-size: clamp(19px, 5.1cqw, 23px);
+    padding-block: 10px 15px;
+  }
+  #ma-manor .ma-face i {
+    font-size: clamp(11px, 3.1cqw, 14px);
+  }
+  #ma-manor .ma-name {
+    font-size: 18px;
+  }
+  #ma-manor .ma-text h2 {
+    max-width: none;
+    margin-top: 15px;
+  }
+  #ma-manor .ma-text {
+    order: -1;
+  }
+  #ma-manor .ma-volume {
+    width: min(48%, 205px);
+  }
+  #ma-manor .ma-still {
+    padding-bottom: 32px;
+    width: min(98%, 440px);
+    align-self: center;
+  }
+  #ma-manor .ma-topics {
+    align-self: stretch;
+  }
+  #ma-manor .ma-game .fox-accordion {
+    margin-top: 18px;
+  }
+  #ma-manor .ma-evidence {
+    width: 100%;
+  }
+  #ma-manor .ma-phone {
+    width: min(65%, 210px);
+  }
+  #ma-manor .ma-assist {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  #ma-manor .ma-assist .ma-eyebrow {
+    justify-content: start;
+  }
+  #ma-manor .ma-assist .fox-hover {
+    font-size: 29px;
+  }
+  #ma-manor .ma-help > div > div {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width:390px) {
+  #ma-manor .ma-dossier img,
+  #ma-manor .ma-dossier > svg {
+    display: none;
+  }
+  #ma-manor .ma-dossier {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+  #ma-manor .ma-dossier strong {
+    font-size: 17px;
+  }
+  #ma-manor .ma-dossier b {
+    font-size: 11px;
+  }
+  #ma-manor .ma-dossier p {
+    line-height: 1.15;
+  }
+  #ma-manor .ma-book .ma-still {
+    width: 96%;
+  }
+  #ma-manor .ma-volume {
+    width: 57%;
+  }
+  #ma-manor .ma-get > span:nth-child(2) {
+    gap: 7px;
+  }
+  #ma-manor .ma-face i {
+    padding-inline: 2px;
+  }
+  #ma-manor .ma-get {
+    min-height: 44px;
+  }
+  #ma-manor .ma-case {
+    padding-inline: 14px;
+  }
+  #ma-manor .ma-choices {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ma-manor *,
+  #ma-manor *:before,
+  #ma-manor *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@container (max-width:850px) {
+  #ma-manor .ma-hero {
+    grid-template-columns: 45% 55%;
+  }
+  #ma-manor .ma-hero .ma-title .ma-actions {
+    gap: 5px;
+  }
+  #ma-manor .ma-play {
+    grid-template-columns: 39% 55%;
+    gap: 6%;
+  }
+  #ma-manor .book-links {
+    gap: 13px;
+  }
+  #ma-manor .ma-still {
+    width: 58%;
+  }
+  #ma-manor .prop {
+    width: 49%;
+  }
+  #ma-manor .ma-book .ma-text {
+    width: 46%;
+  }
+  #ma-manor .ma-text .book-links .ma-reveal {
+    padding-inline: 16px;
+  }
+  #ma-manor .story-rail {
+    gap: 17px;
+    padding-inline: 4%;
+  }
+  #ma-manor .rail-pages button {
+    gap: 6px;
+  }
+}
+@container (max-width:685px) {
+  #ma-manor .ma-shell {
+    --minimum: clamp(680px, 113cqw, 766px);
+    --rail: 56px;
+  }
+  #ma-manor .ma-hero,
+  #ma-manor .ma-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  #ma-manor .ma-hero {
+    padding: 4% 0 13%;
+    gap: 9px;
+  }
+  #ma-manor .ma-title h1 {
+    font-size: clamp(51px, 14.5cqw, 69px);
+  }
+  #ma-manor .ma-title .ma-eyebrow {
+    font-size: clamp(11px, 3cqw, 13px);
+    gap: 8px;
+    letter-spacing: 0.09em;
+  }
+  #ma-manor .ma-title > p {
+    margin: 14px 0 16px;
+  }
+  #ma-manor .ma-cast {
+    width: min(100%, 382px);
+  }
+  #ma-manor .ma-hero .ma-title .ma-actions {
+    gap: 14px;
+  }
+  #ma-manor .ma-hero .ma-begin {
+    bottom: 1.3%;
+    font-size: 11px;
+  }
+  #ma-manor .thread {
+    inset: 1% -4% 23%;
+  }
+  #ma-manor .ma-fan {
+    padding-top: 10%;
+    padding-bottom: 9%;
+  }
+  #ma-manor .estate {
+    background-position: 55% 10%;
+  }
+  #ma-manor .estate:after {
+    background:
+      linear-gradient(0deg, #110e11cc, transparent 40%, #0c0c12a6),
+      radial-gradient(ellipse at 50% 34%, #0d0b1091, transparent 75%);
+  }
+  #ma-manor .ma-play {
+    gap: 44px;
+  }
+  #ma-manor .timepiece {
+    margin: 0 auto 12px;
+    width: 53px;
+  }
+  #ma-manor .ma-play .ma-intro h2 {
+    font-size: clamp(30px, 8.25cqw, 39px);
+  }
+  #ma-manor .ma-intro p {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+  #ma-manor .ma-case {
+    width: min(96%, 371px);
+    padding: 26px 18px 18px;
+  }
+  #ma-manor .ma-clue {
+    font-size: clamp(18px, 4.7cqw, 22px);
+    padding-bottom: 16px;
+  }
+  #ma-manor .ma-book {
+    width: 96%;
+    gap: 27px;
+  }
+  #ma-manor .ma-text h2 {
+    font-size: clamp(30px, 8.7cqw, 41px);
+    margin-top: 13px;
+  }
+  #ma-manor .ma-book .ma-text {
+    order: -1;
+    width: 98%;
+    transform: translateY(calc(-120% * var(--opening)));
+    padding-inline: 3%;
+  }
+  #ma-manor .ma-text p {
+    margin-top: 10px;
+    max-width: 320px;
+  }
+  #ma-manor .ma-book .ma-text .book-links {
+    justify-content: center;
+    gap: 16px;
+    margin-top: 13px;
+  }
+  #ma-manor .ma-book .ma-still {
+    position: relative;
+    height: auto;
+    width: 100%;
+    transform: translate(
+        calc(-85% * var(--off) - 70% * var(--out)),
+        calc(35% * var(--off) - 38% * var(--opening))
+      )
+      rotate(calc(-23deg * var(--off) - 14deg * var(--out)));
+    margin: 8px 0 20px;
+  }
+  #ma-manor .prop {
+    width: min(46%, 198px);
+    transform: translateX(calc(50% * var(--turn))) rotate(calc(-6deg + var(--turn) * 4deg));
+  }
+  #ma-manor .notations {
+    top: 7%;
+    left: 4%;
+    width: 92%;
+    text-align: center;
+    bottom: 6%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    transform: none;
+  }
+  #ma-manor .notations h2 {
+    font-size: 31px;
+    margin-top: 9px;
+  }
+  #ma-manor .notations p {
+    margin-top: 9px;
+    font-size: 16px;
+  }
+  #ma-manor .notations .book-links {
+    position: absolute;
+    bottom: 1%;
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+    font-size: 14px;
+  }
+  #ma-manor .notations .book-links button {
+    font-size: 14px;
+  }
+  #ma-manor .notations .book-links .ma-reveal {
+    padding-inline: 15px;
+  }
+  #ma-manor .estate-key {
+    left: 1%;
+    bottom: 3%;
+    width: 28%;
+  }
+  #ma-manor .pen {
+    left: 90%;
+    bottom: -25%;
+    height: 58%;
+    width: 10px;
+  }
+  #ma-manor .ma-game {
+    gap: 18px;
+  }
+  #ma-manor .ma-game .ma-topics {
+    width: 100%;
+    max-width: 404px;
+  }
+  #ma-manor .ma-game .ma-topics h2 {
+    font-size: 32px;
+    margin-top: 10px;
+  }
+  #ma-manor .ma-game .fox-accordion {
+    margin-top: 13px;
+  }
+  #ma-manor .ma-game .fox-accordion__heading > button {
+    padding: 5px 2px;
+  }
+  #ma-manor .ma-game .fox-accordion__body {
+    font-size: 14px;
+    padding-bottom: 9px;
+    line-height: 1.36;
+  }
+  #ma-manor .ma-game .ma-phone {
+    width: 145px;
+    max-width: 160px;
+    padding: 4px;
+    border-radius: 16px;
+  }
+  #ma-manor .ma-game .ma-phone .ma-swap,
+  #ma-manor .ma-game .fox-lightbox__thumbnail {
+    border-radius: 13px;
+  }
+  #ma-manor .ma-game .ma-evidence {
+    height: auto;
+  }
+  #ma-manor .story-rail {
+    padding-inline: 4.5%;
+    gap: 6px;
+  }
+  #ma-manor .rail-pages {
+    gap: 0;
+  }
+  #ma-manor .rail-pages button {
+    justify-content: center;
+    min-width: 37px;
+    flex: 1;
+  }
+  #ma-manor .rail-pages button:not([aria-current]) span {
+    display: none;
+  }
+  #ma-manor .rail-pages button[aria-current] {
+    flex: 1.85;
+  }
+  #ma-manor .rail-pages button[aria-current] i {
+    display: none;
+  }
+  #ma-manor .rail-pages button[aria-current] span {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  #ma-manor .turners {
+    gap: 2px;
+  }
+  #ma-manor .turners button {
+    width: 42px;
+    border: none;
+  }
+}
+@container (max-width:395px) {
+  #ma-manor .rail-pages button[aria-current] span {
+    font-size: 12px;
+  }
+  #ma-manor .turners button {
+    width: 34px;
+  }
+  #ma-manor .story-rail {
+    padding-inline: 3%;
+  }
+  #ma-manor .ma-case {
+    padding: 24px 14px 17px;
+  }
+  #ma-manor .ma-hero .ma-title .ma-actions {
+    gap: 9px;
+  }
+  #ma-manor .ma-face i {
+    font-size: 10px;
+  }
+  #ma-manor .sheet-a,
+  #ma-manor .sheet-b {
+    padding: 9% 6%;
+  }
+  #ma-manor .page-foot {
+    display: none;
+  }
+  #ma-manor .ledger-grid {
+    margin-top: 7%;
+  }
+  #ma-manor .notations .book-links {
+    bottom: 1%;
+  }
+  #ma-manor .ma-book .ma-still {
+    transform: translate(
+        calc(-85% * var(--off) - 70% * var(--out)),
+        calc(35% * var(--off) - 54% * var(--opening))
+      )
+      rotate(calc(-23deg * var(--off) - 14deg * var(--out)));
+  }
+  #ma-manor .notations .book-links {
+    gap: 10px;
+  }
+  #ma-manor .notations .book-links .ma-reveal {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  #ma-manor .notations .book-links .ma-follow {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ma-manor .noir-weather i {
+    display: none;
+  }
+  #ma-manor .ma-second {
+    transform: rotate(153deg);
+  }
+}
+@container (max-width:322px) {
+  #ma-manor .notations .book-links {
+    bottom: 0;
+    gap: 4px;
+  }
+  #ma-manor .notations .book-links .ma-follow {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #ma-manor .notations .book-links .ma-reveal {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  #ma-manor .rail-pages button {
+    min-width: 31px;
+  }
+  #ma-manor .ma-hero .ma-title .ma-actions {
+    gap: 5px;
+  }
+  #ma-manor .rail-pages button[aria-current] span {
+    font-size: 12px;
+  }
+}
+@container (min-width:396px) and (max-width:685px) {
+  #ma-manor .notations .book-links {
+    bottom: 0;
+  }
+  #ma-manor .ma-book .ma-still {
+    transform: translate(
+        calc(-85% * var(--off) - 70% * var(--out)),
+        calc(35% * var(--off) - 30% * var(--opening))
+      )
+      rotate(calc(-23deg * var(--off) - 14deg * var(--out)));
+  }
+}
+#ma-manor .ma-book:not([data-spread="true"]) .notations {
+  visibility: hidden;
+}
+@container (min-width:420px) and (max-width:685px) {
+  #ma-manor .ma-hero {
+    padding-top: 0;
+    padding-bottom: 46px;
+    gap: 3px;
+    min-height: 0;
+  }
+  #ma-manor .ma-hero .ma-cast {
+    width: min(86%, 350px);
+  }
+  #ma-manor .ma-hero .ma-title h1 {
+    font-size: clamp(54px, 12cqw, 61px);
+  }
+  #ma-manor .ma-hero .ma-title > p {
+    margin-block: 10px 12px;
+  }
+  #ma-manor .ma-hero .ma-begin {
+    bottom: 1.6%;
+  }
+}
+#ma-manor .ma-game .ma-topics {
+  align-self: center;
+}
+#ma-manor .ma-game .fox-accordion__body {
+  text-wrap: pretty;
+}
+#ma-manor .ma-case .ma-clue {
+  text-wrap: balance;
+}
+@container (max-width:685px) {
+  #ma-manor .ma-game .ma-topics {
+    min-height: 308px;
+  }
+}
+@container (max-width:685px) {
+  #ma-manor .ma-static {
+    justify-content: center;
+  }
+}
+@media (max-height: 700px) and (min-width: 686px) {
+  #ma-manor .ma-wrap {
+    max-width: 1000px;
+  }
+  #ma-manor .ma-title h1 {
+    font-size: clamp(51px, 8.05cqw, 84px);
+  }
+  #ma-manor .ma-title > p {
+    margin-block: 16px 22px;
+  }
+  #ma-manor .ma-case {
+    padding-block: 24px;
+  }
+  #ma-manor .prop {
+    max-width: 232px;
+  }
+  #ma-manor .ma-game .ma-phone {
+    max-width: 212px;
+  }
+}
+
+/* Keep the case controls in reach above the rail on compact phones. */
+@media (max-width: 685px) and (max-height: 745px) {
+  #ma-manor .ma-shell {
+    --minimum: 550px;
+    --rail: 50px;
+  }
+  #ma-manor .ma-hero {
+    padding: 0 0 34px;
+    gap: 0;
+  }
+  #ma-manor .ma-hero .ma-cast {
+    max-width: 300px;
+  }
+  #ma-manor .ma-title h1 {
+    font-size: 49px;
+    margin-top: 8px;
+  }
+  #ma-manor .ma-title > p {
+    margin: 9px 0 10px;
+    font-size: 17px;
+  }
+  #ma-manor .ma-play {
+    gap: 34px;
+  }
+  #ma-manor .timepiece {
+    width: 42px;
+    margin-bottom: 7px;
+  }
+  #ma-manor .ma-play .ma-intro h2 {
+    font-size: 30px;
+  }
+  #ma-manor .ma-case {
+    width: min(96%, 330px);
+    padding-block: 20px 13px;
+  }
+  #ma-manor .ma-clue {
+    padding-block: 6px 9px;
+    font-size: 18px;
+  }
+  #ma-manor .ma-choices {
+    max-width: 252px;
+  }
+  #ma-manor .ma-answer {
+    margin-top: 12px;
+  }
+  #ma-manor .ma-book {
+    gap: 10px;
+  }
+  #ma-manor .ma-book .ma-still {
+    margin: 5px 0 0;
+    padding-bottom: 6px;
+    transform: translate(
+        calc(-85% * var(--off) - 70% * var(--out)),
+        calc(35% * var(--off) - 35% * var(--opening))
+      )
+      rotate(calc(-23deg * var(--off) - 14deg * var(--out)));
+  }
+  #ma-manor .prop {
+    width: min(46%, 156px);
+  }
+  #ma-manor .ma-book .ma-text h2 {
+    font-size: 28px;
+  }
+  #ma-manor .notations {
+    top: 4%;
+    bottom: 3%;
+  }
+  #ma-manor .notations h2 {
+    font-size: 28px;
+    margin-top: 4px;
+  }
+  #ma-manor .notations p {
+    margin-top: 5px;
+  }
+  #ma-manor .ma-game {
+    gap: 9px;
+  }
+  #ma-manor .ma-game .ma-topics {
+    min-height: 289px;
+  }
+  #ma-manor .ma-game .ma-topics h2 {
+    font-size: 28px;
+    margin-top: 5px;
+  }
+  #ma-manor .ma-game .fox-accordion {
+    margin-top: 7px;
+  }
+  #ma-manor .ma-game .ma-phone {
+    width: clamp(103px, calc(50svh - 204px), 145px);
+  }
+}
+@media (max-width: 685px) and (max-height: 615px) {
+  #ma-manor .ma-shell {
+    --minimum: 503px;
+  }
+  #ma-manor .ma-hero .ma-cast {
+    max-width: 260px;
+  }
+  #ma-manor .ma-hero .ma-title h1 {
+    font-size: 43px;
+  }
+  #ma-manor .ma-play .timepiece {
+    display: none;
+  }
+  #ma-manor .ma-game .ma-phone {
+    width: 90px;
+  }
+  #ma-manor .ma-game .fox-accordion__body {
+    line-height: 1.2;
+    padding-bottom: 6px;
+  }
+  #ma-manor .ma-game .ma-topics {
+    min-height: 278px;
+  }
+  #ma-manor .ma-book .ma-still {
+    transform: translate(
+        calc(-85% * var(--off) - 70% * var(--out)),
+        calc(35% * var(--off) - 36% * var(--opening))
+      )
+      rotate(calc(-23deg * var(--off) - 14deg * var(--out)));
+  }
+  #ma-manor .prop {
+    width: min(44%, 143px);
+  }
+}
+@media (max-width: 365px) {
+  #ma-manor .ma-book .ma-text .book-links {
+    gap: 10px;
+  }
+  #ma-manor .ma-text .book-links .ma-reveal {
+    padding-inline: 9px;
+  }
+  #ma-manor .ma-text .book-links button {
+    font-size: 14px;
+  }
+  #ma-manor .ma-text .ma-find > span:nth-child(2) {
+    gap: 6px;
+  }
+}

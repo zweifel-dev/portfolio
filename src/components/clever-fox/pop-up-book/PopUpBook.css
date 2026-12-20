@@ -1,0 +1,22 @@
+.fox-workshop--04 .fox-workshop-cover {
+  background: #ece1c9;
+  color: #124445;
+  transform-origin: center bottom;
+  transform: perspective(900px) rotateX(calc(var(--phase) * 80deg));
+  font-size: min(11cqw, 20cqh);
+}
+.fox-workshop--04[data-effect='architecture'] .fox-workshop-cover {
+  background: #1b475e;
+  color: #fff7e3;
+}
+.fox-workshop--04[data-effect='storybook'] .fox-workshop-cover {
+  background: #941920;
+  color: #fff7e3;
+}
+.fox-workshop--04[data-effect='product'] .fox-workshop-cover {
+  background: #f8af46;
+}
+.fox-workshop--04[data-effect='type'] .fox-workshop-cover {
+  background: #e65e2a;
+  color: #fff7e3;
+}

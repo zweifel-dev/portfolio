@@ -1,0 +1,244 @@
+.fox-dot-weave {
+  position: relative;
+  isolation: isolate;
+}
+.fox-dot-weave__texture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  --loom-light: 0;
+}
+.fox-dot-weave__texture::before,
+.fox-dot-weave__texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    currentColor calc(var(--loom-dot) - 0.4px),
+    transparent calc(var(--loom-dot) + 0.35px)
+  );
+  background-size: var(--loom-pitch) var(--loom-pitch);
+  background-position: center;
+  opacity: var(--loom-opacity);
+}
+.fox-dot-weave__texture::after {
+  background-image: radial-gradient(
+    circle,
+    currentColor var(--loom-dot),
+    transparent calc(var(--loom-dot) + 1.4px)
+  );
+  opacity: var(--loom-light);
+  mask-image: radial-gradient(
+    circle at var(--loom-x) var(--loom-y),
+    black 0,
+    black 20px,
+    #0001 73px,
+    black 90px,
+    transparent 126px
+  );
+}
+@media (forced-colors: active) {
+  .fox-dot-weave__texture {
+    display: none;
+  }
+}
+.fox-dot-proof {
+  width: min(100%, 29rem);
+  background: linear-gradient(130deg, #102b58, #0d1e44);
+  color: white;
+  overflow: hidden;
+  border-radius: 18px;
+  container-type: inline-size;
+}
+.fox-dot-proof .fox-dot-weave {
+  height: clamp(248px, 74cqw, 340px);
+  display: grid;
+  place-items: center;
+}
+.fox-dot-proof svg {
+  width: 75%;
+  overflow: visible;
+}
+.fox-dot-proof footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 19px;
+  gap: 14px;
+  border-top: 1px solid #83b5f057;
+  background: #081934;
+  font: 500 0.85rem var(--fox-font-mono);
+}
+.fox-dot-proof label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+}
+.fox-dot-proof input {
+  flex: 1;
+  min-width: 50px;
+  width: 72px;
+  accent-color: #ffd480;
+  height: 30px;
+}
+.fox-dot-proof button {
+  font: inherit;
+  color: white;
+  background: #24437b;
+  border: 1px solid #9dbdea;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.fox-dot-proof :focus-visible {
+  outline: 2px solid #ffdf85;
+  outline-offset: 3px;
+}
+
+.fox-dot-weave__texture[data-pattern='grid']::before,
+.fox-dot-weave__texture[data-pattern='grid']::after {
+  --ink:
+    transparent calc(50% - var(--loom-dot) * 0.48),
+    currentColor calc(50% - var(--loom-dot) * 0.22),
+    currentColor calc(50% + var(--loom-dot) * 0.22),
+    transparent calc(50% + var(--loom-dot) * 0.48);
+  background-image:
+    linear-gradient(to right, var(--ink)),
+    linear-gradient(to bottom, var(--ink));
+}
+.fox-dot-proof--grid {
+  background: radial-gradient(ellipse at 20% 35%, #543453, #16112a);
+}
+.fox-dot-proof--grid .fox-dot-weave {
+  cursor: crosshair;
+}
+.fox-dot-proof--grid footer {
+  background: #231938;
+}
+.fox-dot-proof--grid button {
+  background: #482745;
+  border-color: #fac8da;
+}
+.fox-dot-weave__texture:not([data-pattern='dots']):not(
+    [data-pattern='grid']
+  )::before,
+.fox-dot-weave__texture:not([data-pattern='dots']):not(
+    [data-pattern='grid']
+  )::after {
+  display: none;
+}
+.fox-dot-weave__texture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fox-weave-study {
+  width: min(100%, 32rem);
+  border-radius: 22px;
+  overflow: hidden;
+  color: white;
+  container-type: inline-size;
+}
+.fox-weave-study .fox-dot-weave {
+  display: grid;
+  min-height: clamp(256px, 78cqw, 350px);
+}
+.fox-weave-study button {
+  color: inherit;
+  font: 600 13px system-ui;
+  cursor: pointer;
+}
+.fox-weave-study__surface {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 16px;
+  cursor: crosshair;
+  outline-offset: -6px;
+}
+.fox-weave-study__surface strong {
+  font: 700 clamp(26px, 9cqw, 43px)/1.1 system-ui;
+  letter-spacing: -0.06em;
+  background: #060b1bf2;
+  padding: 5px 11px 9px;
+  border-radius: 10px;
+}
+.fox-weave-study__surface span {
+  font: 600 13px system-ui;
+  background: #060b1bf5;
+  color: var(--study-ink);
+  padding: 8px 13px;
+  border: 1px solid var(--study-ink);
+  border-radius: 32px;
+}
+.fox-weave-study footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-top: 1px solid #ffffff45;
+  background: #070b1d;
+  color: white;
+  font: 500 13px system-ui;
+}
+.fox-weave-study footer label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+}
+.fox-weave-study input {
+  accent-color: var(--study-ink);
+  height: 34px;
+  flex: 1;
+  min-width: 50px;
+  width: 70px;
+}
+.fox-weave-study footer button {
+  border: 1px solid #ffffff70;
+  background: #171c35;
+  border-radius: 11px;
+  padding: 9px 12px;
+}
+.fox-weave-study :focus-visible {
+  outline: 2px solid currentColor;
+}
+
+.fox-weave-study__surface small {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  border-radius: 50%;
+  background: #060b1bf5;
+  color: var(--study-ink);
+  font: 600 13px/36px monospace;
+  width: 36px;
+  height: 36px;
+}
+.fox-weave-study__surface strong {
+  max-width: calc(100% - 44px);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .fox-weave-study__surface small,
+  .fox-weave-study__surface span {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+}

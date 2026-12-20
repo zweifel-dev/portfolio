@@ -16,7 +16,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
   }[service.slug];
   return (
     <div data-service={service.slug}>
-      <section className="hero-band service-hero" data-tone="navy" data-label={service.shortName}>
+      <section className="hero-band service-hero" data-tone="paper" data-label={service.shortName}>
         <ServiceDrawing service={service} />
         <div className="page-container relative grid items-center gap-8 py-10 md:grid-cols-2 lg:gap-16 lg:py-14">
           <div>
@@ -33,7 +33,7 @@ export default function ServiceLayout({ service, children }: { service: Service;
           <ServiceExample service={service} />
         </div>
       </section>
-      <div data-tone="read" data-label={service.shortName}>
+      <div data-tone="paper" data-label={service.shortName}>
         {children}
         <section className="border-t bg-muted">
           <div className="page-container page-section grid gap-9 lg:grid-cols-[3fr_2fr] lg:gap-16">

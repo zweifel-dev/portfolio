@@ -1,0 +1,171 @@
+.fox-pill-nav {
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: 28px;
+  scrollbar-width: thin;
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-divider);
+  box-shadow: var(--fox-shadow-md);
+  color: var(--fox-text);
+  font: 600 14px/1.25 var(--fox-font-sans);
+}
+.fox-pill-nav__track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  padding: 5px;
+  isolation: isolate;
+}
+.fox-pill-nav__track a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  min-width: 44px;
+  box-sizing: border-box;
+  padding-inline: clamp(11px, 3vw, 20px);
+  border-radius: 24px;
+  text-decoration: none;
+  color: inherit;
+  flex: 1 0 auto;
+  white-space: nowrap;
+  perspective: 200px;
+}
+.fox-pill-nav__track a:focus-visible {
+  outline: 2px solid var(--fox-focus);
+  outline-offset: -2px;
+}
+.fox-pill-nav__track a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  height: 3px;
+  width: 10px;
+  border-radius: 4px;
+  background: var(--fox-text);
+}
+.fox-pill-nav__marker {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  pointer-events: none;
+}
+.fox-pill-nav__shell {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      ellipse 31% 40% at var(--glint, 50%) 1%,
+      #ffffff89,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 69% 105% at var(--glint, 50%) 108%,
+      color-mix(in srgb, var(--fox-focus) 27%, transparent),
+      transparent
+    ),
+    color-mix(in srgb, var(--fox-focus) 11%, var(--fox-surface));
+  box-shadow:
+    inset 0 1px 1px #ffffff64,
+    inset 0 -1px 1px #071f3960,
+    0 3px 4px #101f3d20;
+  transform: perspective(190px) rotateY(var(--bank, 0deg));
+  transform-style: preserve-3d;
+}
+.fox-pill-nav__shell i {
+  position: absolute;
+  top: 2px;
+  left: var(--bearing, 50%);
+  width: 22%;
+  height: 2px;
+  transform: translateX(-50%) translateZ(4px);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--fox-focus),
+    transparent
+  );
+}
+.fox-pill-nav__roll {
+  display: grid;
+  transform-style: preserve-3d;
+  transform: translateZ(-0.68em);
+}
+.fox-pill-nav__roll > span {
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  transform: translateZ(0.68em);
+}
+.fox-pill-nav__roll > span + span {
+  transform: rotateX(-90deg) translateZ(0.68em);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .fox-pill-nav__track[data-motion='auto'] .fox-pill-nav__roll {
+    transition: transform 445ms cubic-bezier(0.18, 0.86, 0.26, 1.19);
+  }
+  .fox-pill-nav__track[data-motion='auto']
+    a:is(:focus-visible, :active)
+    .fox-pill-nav__roll {
+    transform: translateZ(-0.68em) rotateX(90deg);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .fox-pill-nav__track[data-motion='auto'] a:hover .fox-pill-nav__roll {
+    transform: translateZ(-0.68em) rotateX(90deg);
+  }
+}
+@media (forced-colors: active) {
+  .fox-pill-nav__track a[aria-current] {
+    border: 1px solid LinkText;
+  }
+  .fox-pill-nav__track a[aria-current]::after {
+    background: LinkText;
+  }
+}
+.fox-pill-nav__roll > span[data-copy]::before {
+  content: attr(data-copy);
+}
+
+.fox-pill-nav__pool {
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 2px 2px #343c7b44);
+  pointer-events: none;
+}
+.fox-pill-nav__track[data-gooey] .fox-pill-nav__shell {
+  background: none;
+  box-shadow: none;
+}
+.fox-pill-nav__track[data-gooey] .fox-pill-nav__shell i {
+  height: 4px;
+  top: 4px;
+  border-radius: 100%;
+  background: white;
+  opacity: 0.84;
+}
+.fox-pill-nav__track[data-gooey] {
+  background: color-mix(in srgb, #16183e 4%, white);
+  color: #0b1731;
+}
+.fox-pill-nav__track[data-gooey] a[aria-current]::after {
+  background: #0b1731;
+}
+.fox-pill-nav__track[data-gooey] a:focus-visible {
+  outline-color: #132c62;
+}
+@media (forced-colors: active) {
+  .fox-pill-nav__pool {
+    display: none;
+  }
+  .fox-pill-nav__track[data-gooey] a:focus-visible {
+    outline-color: Highlight;
+  }
+}

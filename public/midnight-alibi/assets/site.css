@@ -213,6 +213,9 @@ footer nav a:hover { color: var(--brass); }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .28s; }
+  a { transition: color .18s, background-color .18s, border-color .18s, opacity .18s; }
+  a:active { opacity: .72; }
   .rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .rise.d1 { animation-delay: 0.12s; } .rise.d2 { animation-delay: 0.24s; } .rise.d3 { animation-delay: 0.36s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

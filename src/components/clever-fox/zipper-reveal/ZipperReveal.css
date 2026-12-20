@@ -1,0 +1,18 @@
+.fox-workshop--03 .fox-workshop-cover {
+  background: linear-gradient(90deg, #aa3b22 49%, #eabc71 49% 51%, #aa3b22 51%);
+  clip-path: polygon(
+    0 0,
+    calc(50% - var(--phase) * 60%) 0,
+    50% calc(var(--phase) * 240%),
+    calc(50% + var(--phase) * 60%) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+.fox-workshop--03[data-effect='waterproof'] .fox-workshop-cover {
+  background: #184743;
+}
+.fox-workshop--03[data-ready='true'] .fox-workshop-cover {
+  display: none;
+}

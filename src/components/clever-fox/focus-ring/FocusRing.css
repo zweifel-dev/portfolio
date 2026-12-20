@@ -1,0 +1,78 @@
+.fox-focus-ring {
+  position: relative;
+  min-inline-size: 0;
+}
+span.fox-focus-ring {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+/* The real control has a synchronous fallback even before hydration. */
+:where(.fox-focus-ring) :focus-visible {
+  outline: 3px solid var(--fox-focus, #2456b2);
+  outline-offset: -3px;
+}
+.fox-focus-ring__frame {
+  position: absolute;
+  display: none;
+  z-index: 4;
+  box-sizing: border-box;
+  pointer-events: none;
+  user-select: none;
+  /* Inset two-tone keyline stays inside even the tightest overflow clip. */
+  outline: 3px solid var(--fox-focus, #2456b2);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 5px var(--fox-bg, #fff);
+}
+.fox-focus-ring__frame[data-active] {
+  display: block;
+}
+.fox-focus-ring__frame svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: none;
+}
+.fox-focus-ring__frame path {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .fox-focus-ring__frame[data-active][data-motion='auto'] path {
+    stroke: #91fff3;
+    stroke-linecap: round;
+    stroke-width: 1.65;
+    animation: fox-ring-pass 620ms cubic-bezier(0.3, 0.45, 0.22, 1) both;
+    --fox-ring-end: var(--fox-ring-forward);
+  }
+  .fox-focus-ring__frame[data-active][data-motion='auto'] path + path {
+    --fox-ring-end: var(--fox-ring-backward);
+  }
+}
+@keyframes fox-ring-pass {
+  0% {
+    stroke-dasharray: 0.008 0.992;
+    stroke-dashoffset: var(--fox-ring-start);
+    opacity: 0.85;
+  }
+  36% {
+    stroke-dasharray: 0.095 0.905;
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.94;
+  }
+  100% {
+    stroke-dasharray: 0.003 0.997;
+    stroke-dashoffset: var(--fox-ring-end);
+    opacity: 0;
+  }
+}
+@media (forced-colors: active) {
+  .fox-focus-ring__frame {
+    outline-color: Highlight;
+    border: 1px solid Canvas;
+  }
+  .fox-focus-ring__frame svg {
+    display: none;
+  }
+}

@@ -1,0 +1,453 @@
+/* Shared motion also reaches the product menus. Color stays local to each page. */
+:is([data-studio],.company-frame) {
+  --slide-time: 380ms;
+  --slide-curve: cubic-bezier(.34, .05, .18, 1);
+}
+[data-studio] {
+  --studio-navy: #050e1e;
+  --studio-gold: #f3cb79;
+  --studio-blue: #60baff;
+  --studio-paper: #f6f5ef;
+  --ink-blue: #155993;
+  --ink-gold: #956208;
+  --studio-width: min(86%,72.5rem);
+  --fox-font-sans: "Inter Variable", Inter, sans-serif;
+  --fox-radius-pill: 999px;
+}
+
+.studio-paper {
+  --ink: hsl(var(--navy));
+  --line: #bcc5cf;
+  --fox-text: var(--ink);
+  --fox-surface: var(--studio-paper);
+  --fox-focus: #805406;
+  --fox-accent: var(--ink-gold);
+  --fox-divider: var(--line);
+  --fox-shadow-md: none;
+  color: var(--ink);
+  background: var(--studio-paper);
+  overflow: clip;
+}
+.studio-paper::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 46rem; pointer-events: none;
+  background: repeating-radial-gradient(ellipse 105% 82% at 5% 99%,transparent 0 17px,#819ab845 18px,transparent 19px 24px);
+  mask-image: radial-gradient(ellipse 65% 80% at 32% 10%,black,transparent);
+  z-index: -1;
+}
+.studio-paper > .fox-dot-weave__texture::after { color: #a86e10; opacity: calc(.44 * var(--loom-light)); }
+
+:is(.studio-flux, .paper-flux) .fox-flux-lines__layer { mix-blend-mode: normal; opacity: .66; overflow: visible; }
+:is(.studio-flux, .paper-flux) .fox-flux-lines__layer path { stroke: #2575c4; }
+:is(.studio-flux, .paper-flux) .fox-flux-lines__layer path:nth-child(n+20) { stroke: #bc7e09; }
+:is(.studio-flux, .paper-flux) .fox-flux-lines__layer g:last-child { filter: none; opacity: .62; }
+:is(.studio-flux, .paper-flux) .fox-flux-lines__layer g:last-child path:nth-child(-n+19) { stroke: #1184f7; }
+
+.studio-flow {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: -1;
+  pointer-events: none;
+}
+.studio-flow .paper-flux {
+  height: clamp(38rem, 62vw, 57rem);
+  min-height: 0;
+  background: none;
+  mask-image: linear-gradient(transparent, black 14% 86%, transparent);
+}
+.studio-flow .paper-flux:nth-child(even) { scale: -1 1; }
+.paper-flux .fox-flux-lines__layer {
+  width: 166%;
+  height: 120%;
+  top: -10%;
+  left: -59%;
+  transform: skewY(-13deg);
+  opacity: .5;
+  mask-image: linear-gradient(90deg, black 34%, #0008 41%, #0003 54% 87%, #000a);
+}
+/* The home emblem already carries its own concentrated pair of bands. */
+[data-base=home] .studio-flow { mask-image: linear-gradient(transparent 16rem, black 35rem); }
+.studio-paper > .site-end { background: transparent; }
+.studio-paper .site-end:has(.next-page) { border-top: 1px solid var(--line); }
+.studio-paper > .site-end::before { display: none; }
+.studio-paper main section.bg-muted { background-color: #e3eaf24d; }
+@media (max-width: 740px) {
+  .paper-flux .fox-flux-lines__layer { width: 210%; left: -97%; opacity: .33; }
+}
+
+/* A stable brand, route links and Contact. The section supplies the color. */
+[data-studio] .site-nav > nav {
+  width: var(--studio-width);
+  max-width: none;
+  padding-inline: 0;
+  margin-inline: auto;
+}
+[data-studio] .site-brand { font-size: 1.1875rem; letter-spacing: -.045em; white-space: nowrap; }
+[data-studio] .site-brand img { width: 40px; height: 40px; }
+[data-studio] .site-brand > span:last-child { font-size: inherit; letter-spacing: inherit; }
+[data-studio] .site-nav .site-items > a.site-cta {
+  min-height: 44px;
+  margin-left: 1rem;
+  padding-inline: 1.25rem;
+  background: transparent;
+  color: var(--cue);
+  border: 1px solid color-mix(in srgb,var(--cue) 59%,transparent);
+  box-shadow: none;
+}
+[data-studio] .site-nav .site-items > a.site-cta:is(:hover,:focus-visible,[aria-current]) {
+  transition-property: transform, box-shadow;
+  background: var(--cue);
+  color: var(--paper-color);
+}
+[data-studio] .site-nav .site-items > a.site-cta::after { content: "↗"; color: inherit; }
+[data-studio] .site-nav .site-items > :is(a:not(.site-cta),.product-menu summary):is(:hover,:focus-visible) {
+  color: var(--cue);
+  background-color: color-mix(in srgb,var(--cue) 8%,transparent);
+  border-radius: 2rem;
+}
+[data-studio] .site-nav :focus-visible { outline-color: var(--cue); }
+[data-studio] .site-nav[data-tone=navy],
+[data-studio=founder] .site-nav {
+  --cue: var(--studio-gold);
+  --paper-color: var(--studio-navy);
+  background-color: var(--paper-color);
+}
+[data-studio] .site-nav[data-tone=read] { --paper-color: var(--studio-paper); }
+[data-studio=founder] .site-items > a[aria-current] { color: var(--cue); }
+[data-studio] .site-nav .section-label { display: none; }
+[data-studio=founder] .founder-strip { background-color: var(--studio-navy); }
+[data-studio=founder] .founder-strip > div { max-width: none; width: var(--studio-width); padding-inline: 0; }
+[data-studio=founder] .founder-strip a { color: var(--studio-gold); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-studio],.company-frame) .site-brand img, :is([data-studio],.company-frame) .product-links :is(img,svg),
+  :is([data-studio],.company-frame) .site-cta::after, :is([data-studio],.company-frame) #mobile-menu a > span[aria-hidden] {
+    transition: transform var(--motion-enter) var(--ease-out), filter var(--motion-enter);
+  }
+  :is([data-studio],.company-frame) .site-brand:is(:hover,:focus-visible) img {
+    transform: rotate(-6deg) scale(1.06);
+    filter: drop-shadow(0 0 6px #3399ff66);
+  }
+  :is([data-studio],.company-frame) .product-links a:is(:hover,:focus-visible) img { transform: translateY(-2px); }
+  :is([data-studio],.company-frame) .product-links a:is(:hover,:focus-visible) svg,
+  :is([data-studio],.company-frame) a.site-cta:is(:hover,:focus-visible)::after,
+  :is([data-studio],.company-frame) #mobile-menu a:is(:hover,:focus-visible) > span[aria-hidden] { transform: translate(2px,-2px); }
+}
+@media (max-width: 1150px) {
+  [data-studio] { --studio-width: 88%; }
+  [data-studio] .site-brand { font-size: 1.0625rem; }
+  [data-studio] .site-brand img { width: 36px; height: 36px; }
+  [data-studio] .site-nav .site-items > a.site-cta { margin-left: .35rem; }
+}
+@media (max-width: 965px) {
+  [data-studio] { --studio-width: 90%; }
+  [data-studio] .site-items > a:not(.site-cta), [data-studio] .product-menu summary { padding-inline: .57rem; }
+}
+@media (max-width: 899px) {
+  [data-studio] .site-nav > nav > button svg { width: 22px; height: 22px; }
+  [data-studio] .site-nav .site-items { display: contents; }
+  [data-studio] .site-nav .site-items > :not(.site-cta) { display: none; }
+  [data-studio] .site-nav .site-items > a.site-cta { margin-left: auto; margin-right: .6rem; padding-inline: .9rem; font-size: .8125rem; }
+}
+@media (max-width: 680px) {
+  [data-studio] { --studio-width: 89%; }
+}
+@media (max-width: 480px) {
+  [data-studio] .site-brand { font-size: .9375rem; gap: 7px; }
+  [data-studio] .site-brand img { width: 32px; height: 32px; }
+  [data-studio] .site-nav .site-items > a.site-cta { padding-inline: 12px; gap: 5px; margin-right: 4px; }
+}
+@media (max-width: 374px) {
+  [data-studio] { --studio-width: 90%; }
+  [data-studio] .site-nav .site-items > a.site-cta::after { display: none; }
+  [data-studio] .site-brand { font-size: .875rem; gap: 6px; }
+  [data-studio=founder] .founder-strip { font-size: .8rem; }
+}
+
+/* Keep decorative contrast in the margins, clear of text and data. */
+[data-studio] :is(.display-heading,.hero-title) {
+  font-size: clamp(2.4rem,4.7vw,4.25rem);
+  letter-spacing: -.047em;
+  font-weight: 555;
+  line-height: 1.06;
+}
+[data-studio=founder] .hero-band {
+  background: radial-gradient(ellipse 50% 175% at 83% 45%,#0c2951,transparent),var(--studio-navy);
+}
+[data-studio] .hero-band .eyebrow { color: var(--studio-gold); }
+[data-studio=company] .hero-band { background: transparent; color: var(--ink); }
+[data-studio=company] .hero-band .eyebrow { color: var(--ink-gold); }
+[data-studio=company] .hero-lead { color: #394963; }
+[data-studio=company] .hero-band :focus-visible { outline-color: var(--ink-blue); }
+[data-studio=company] .service-hero .draft { color: var(--ink-blue); opacity: .12; }
+[data-studio] .studio-banner { min-height: clamp(10rem,16vw,14rem); }
+[data-studio] .studio-banner .orbit-art { opacity: .8; }
+[data-studio] .studio-banner .orbit-art g:nth-last-child(-n+9) ellipse { stroke: var(--studio-blue); }
+[data-studio] .site-end .next-page { font-size: clamp(1.65rem,3.15vw,3rem); }
+[data-studio] :is(.studio-ripple.fox-ripple,.studio-next.fox-hover).fox-button[data-emphasis=primary] {
+  --fox-button-face: var(--studio-gold);
+  --fox-button-edge: var(--studio-gold);
+  --fox-button-hover: #ffdb8d;
+  --fox-ripple-ink: white;
+  --fox-button-depth: none;
+  --fox-button-lip: none;
+  color: var(--studio-navy);
+  font-size: .875rem;
+  min-height: 44px;
+}
+[data-studio] :is(.studio-ripple.fox-ripple,.studio-next.fox-hover).fox-button[data-emphasis=primary]::before { background-image: none; }
+[data-studio] .studio-ripple.fox-button.fox-ripple[type=submit] {
+  --fox-button-face: hsl(var(--navy));
+  --fox-button-hover: #163962;
+  --fox-button-edge: var(--studio-navy);
+  --fox-ripple-ink: var(--studio-blue);
+  color: white;
+}
+[data-studio] .disclosure > summary:is(:hover,:focus-visible) { padding-left: 0; }
+[data-studio] .disclosure > summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+@media(max-width: 767px) {
+  [data-studio] .studio-banner { min-height: auto; padding-block: 2rem; }
+  [data-studio] .studio-banner .orbit-art { opacity: .32; }
+}
+
+.fox-pill-nav.section-nav {
+  width: min(45%,30rem); color: hsl(var(--navy)); font-size: clamp(.9375rem,1.25vw,1.08rem);
+  font-weight: 550; letter-spacing: -.025em; background: #fcfbf7; border: 1px solid #10244533;
+  border-radius: 3rem; box-shadow: 0 5px 16px -11px #0e1e3740;
+}
+.section-nav .fox-pill-nav__track { width: 100%; padding: 4px; background: inherit; }
+.section-nav .fox-pill-nav__track a { padding-inline: .6rem; min-height: 48px; }
+.section-nav .fox-pill-nav__marker { inset-block: 4px; }
+.section-nav .fox-pill-nav__shell { background: hsl(var(--navy)); box-shadow: inset 0 1px 0 #ffffff20; }
+.section-nav .fox-pill-nav__shell i { background: linear-gradient(90deg,transparent,#f4c772,transparent); }
+.section-nav .fox-pill-nav__track a[aria-current] { color: #ffda8d; }
+.section-nav .fox-pill-nav__track a[aria-current]::after { height: 2px; bottom: 6px; background: currentColor; }
+.section-nav .fox-pill-nav__track a:focus-visible { outline-color: currentColor; }
+
+.support-body .section-nav { display: none; }
+@media(max-width: 1023px) {
+  .support-body { padding-top: 1.6rem; }
+  .support-body .section-nav { display: block; width: min(100%,32rem); margin-inline: auto; }
+  .support-body .support-card { padding: 1.3rem; }
+  .support-body .support-card > img { width: 48px; height: 48px; margin-bottom: .65rem; }
+}
+@media(max-width: 950px) {
+  .practice-index .section-nav, .support-body .section-nav { width: min(100%,28rem); font-size: clamp(.8rem,3.6vw,1rem); }
+  .section-nav .fox-pill-nav__track a { padding-inline: .25rem; min-height: 44px; }
+}
+@media(max-width: 390px) {
+  .support-body .section-nav { font-size: clamp(.74rem,3.45vw,.83rem); }
+}
+/* A prerendered marker was measured in a different viewport. */
+[data-snapshot] .section-nav .fox-pill-nav__marker { display: none; }
+[data-snapshot] .section-nav .fox-pill-nav__track a[aria-current] { background: hsl(var(--navy)); }
+@media (forced-colors:none) {
+  .section-nav .fox-pill-nav__track[data-moving] a { color: white; mix-blend-mode: difference; }
+}
+
+/* Let the native details element own focus, keyboard behavior and deep links.
+   Its generated content box is one grid row, even for multi-paragraph plans.
+   Use the same layout with reduced motion so child margins don't collapse. */
+@supports selector(details::details-content) {
+  :is([data-studio],.company-frame) :is(main details, #mobile-menu .product-menu) {
+    display: grid;
+    /* A wide table should scroll inside its figure, even with motion disabled. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has([data-studio] .home), html:has([data-studio] .guide-reader) { scroll-behavior: smooth; }
+  [data-studio] .disclosure > summary::after {
+    transition: transform var(--slide-time) var(--slide-curve);
+  }
+  :is([data-studio],.company-frame) summary:active { scale: 1; opacity: .86; }
+
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    :is([data-studio],.company-frame) :is(main details, #mobile-menu .product-menu) {
+      grid-template-rows: auto minmax(0, 0fr);
+      transition: grid-template-rows var(--slide-time) var(--slide-curve);
+    }
+    :is([data-studio],.company-frame) :is(main details, #mobile-menu .product-menu)[open] {
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    :is([data-studio],.company-frame) :is(main details, #mobile-menu .product-menu)::details-content {
+      overflow: clip;
+      min-width: 0;
+      min-height: 0;
+      opacity: 0;
+      transition: opacity var(--motion-quick) ease-out,
+        content-visibility var(--slide-time) allow-discrete;
+    }
+    :is([data-studio],.company-frame) :is(main details, #mobile-menu .product-menu)[open]::details-content {
+      opacity: 1;
+      transition: opacity var(--motion-quick) ease-out 60ms;
+    }
+    :is([data-studio],.company-frame) main .disclosure[open] > :not(summary),
+    :is([data-studio],.company-frame) .product-menu[open] .product-links { animation: none; }
+
+    /* The desktop menu floats outside the flow of the header. */
+    :is([data-studio],.company-frame) .site-items .product-menu:not([open])::details-content {
+      transition: content-visibility var(--motion-quick) allow-discrete;
+    }
+    :is([data-studio],.company-frame) details:not([open])::details-content { pointer-events: none; interactivity: inert; }
+    :is([data-studio],.company-frame) .site-items .product-links {
+      opacity: 0;
+      pointer-events: none;
+      translate: 0 -.5rem;
+      transition: opacity var(--motion-quick), translate var(--motion-quick) var(--ease-out);
+    }
+    :is([data-studio],.company-frame) .site-items .product-menu[open] .product-links {
+      pointer-events: auto;
+      opacity: 1;
+      translate: 0;
+    }
+    @starting-style {
+      :is([data-studio],.company-frame) .site-items .product-menu[open] .product-links { opacity: 0; translate: 0 -.5rem; }
+    }
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    :is([data-studio],.company-frame) #mobile-menu {
+      transition: opacity var(--motion-quick), translate var(--motion-enter) var(--ease-out),
+        display var(--motion-enter) allow-discrete, overlay var(--motion-enter) allow-discrete;
+    }
+    :is([data-studio],.company-frame) #mobile-menu:not([open]) { opacity: 0; translate: 0 -1rem; pointer-events: none; }
+    :is([data-studio],.company-frame) #mobile-menu[open] { animation: none; }
+    :is([data-studio],.company-frame) #mobile-menu::backdrop {
+      transition: opacity var(--motion-quick), display var(--motion-quick) allow-discrete,
+        overlay var(--motion-quick) allow-discrete;
+    }
+    :is([data-studio],.company-frame) #mobile-menu:not([open])::backdrop { opacity: 0; pointer-events: none; }
+    @starting-style {
+      :is([data-studio],.company-frame) #mobile-menu[open] { opacity: 0; translate: 0 -1rem; }
+      :is([data-studio],.company-frame) #mobile-menu[open]::backdrop { opacity: 0; }
+    }
+  }
+}
+
+/* Preserve native anchors while the destination module is loading. */
+[data-studio]:has(a[aria-busy=true]) .site-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--cue);
+  pointer-events: none;
+  animation: studio-loading 1s var(--ease-out) 160ms infinite backwards;
+}
+@keyframes studio-loading {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-studio]:has(a[aria-busy=true]) .site-nav::after { animation: none; }
+}
+[data-studio] main:has([tabindex="-1"]:focus-visible) > .fox-focus-ring__frame { display: none; }
+[data-studio] .studio-next.fox-hover {
+  --fox-hover-light: var(--studio-navy);
+  --fox-hover-ink: white;
+  padding: .25rem .2rem .25rem 1rem;
+  min-width: 0;
+}
+.studio-next.fox-hover .fox-button__content { gap: .35em; }
+[data-studio] .studio-choice.fox-button.fox-ripple {
+  --fox-ripple-ink: #65a9ff;
+  --fox-button-hover: #8ab7ed1c;
+  min-width: 0;
+  border-radius: .4rem;
+  padding: .4rem clamp(.2rem,1vw,.75rem);
+  font-size: clamp(.76rem,1.7vw,.875rem);
+}
+.studio-choice .fox-ripple__surface { z-index: 1; }
+[data-studio] .studio-choice .relative { z-index: 2; }
+[data-studio] .border-b > .studio-choice { color: #d6e2f7; }
+[data-studio] .border-b > .studio-choice:is(:hover,[aria-pressed=true]) { color: white; }
+[data-studio] .stage-example .studio-choice { color: white; }
+[data-studio] .stage-example .studio-choice[aria-pressed=true] { color: var(--studio-navy); }
+
+[data-studio] .fox-range {
+  --fox-text: currentColor;
+  --fox-accent: #125e64;
+  --fox-accent-hover: #0f484f;
+  --fox-border: #8ca5a5;
+  --fox-bg: var(--studio-paper);
+  --fox-on-accent: white;
+  --fox-subtle: #125e6410;
+  --fox-focus: #14588a;
+  font-size: .96rem;
+}
+[data-studio] :is(.lab-cost,.reliability) .fox-range {
+  --fox-accent: #92dcd5;
+  --fox-accent-hover: #b0f1e8;
+  --fox-border: #617493;
+  --fox-on-accent: var(--studio-navy);
+  --fox-subtle: #fff1;
+  --fox-focus: var(--studio-gold);
+  --fox-bg: var(--studio-navy);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Interpolate keyed values and resets, but keep the thumb under a dragging pointer. */
+  [data-studio] .fox-range__bed input:not(:active) + .fox-range__scale .fox-range__pin {
+    transition: inset-inline-start 140ms var(--ease-out), background-color var(--motion-quick);
+  }
+  [data-studio] .fox-range__bed input:not(:active) + .fox-range__scale .fox-range__fill {
+    transition: width 140ms var(--ease-out);
+  }
+}
+.inquiry-form {
+  --fox-accent: #155993;
+  --fox-border: hsl(var(--input));
+  --fox-surface: white;
+  --fox-focus: #155993;
+  --fox-muted: #425673;
+  --fox-text: var(--studio-navy);
+  --fox-radius-md: .375rem;
+  --fox-weight-label: 500;
+}
+.inquiry-form :is(input,textarea,select):hover { border-color: #657f99; }
+.inquiry-form .fox-field__label { font-size: .875rem; }
+
+/* Match control feedback to the surrounding demo or navigation surface. */
+:is([data-studio],.company-frame) .site-nav button.fox-ripple {
+  color: inherit;
+  --fox-ripple-ink: var(--cue);
+  --fox-button-hover: color-mix(in srgb, currentColor 7%, transparent);
+  padding: 0;
+}
+@media (min-width: 900px) {
+  :is([data-studio],.company-frame) .site-nav button[aria-controls=mobile-menu] { display: none; }
+}
+[data-studio] .fox-panel :is(.fox-top button,.trace-next).fox-ripple {
+  --fox-button-hover: transparent;
+  --fox-ripple-ink: var(--spot);
+  color: var(--spot);
+  padding: 0;
+  font-size: .8125rem;
+  font-weight: 550;
+}
+[data-studio] .case-action .fox-ripple {
+  --fox-ripple-ink: white;
+  --fox-button-hover: transparent;
+  color: var(--field);
+  border-radius: .65rem;
+}
+[data-studio] .case-action .fox-ripple[aria-label] { color: var(--spot); }
+[data-studio] .build-preview .eyebrow { color: #805406; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-studio] .case-action > *, [data-studio] .build-prototype input:checked { animation: studio-confirm var(--motion-enter) var(--ease-out); }
+  @keyframes studio-confirm { from { opacity: .58; translate: 0 .25rem; } }
+  :where([data-studio] a[href]) {
+    transition: color var(--motion-quick), background-color var(--motion-quick), text-underline-offset var(--motion-quick);
+  }
+  [data-studio] :is(.founder-strip, .end-links, .home-footer, .home-resources, #mobile-menu) a {
+    transition: color var(--motion-quick), background-color var(--motion-quick), text-underline-offset var(--motion-quick);
+  }
+  [data-studio] :is(.guide-name, .guide-shortcut, .guide-return, .measure-lab a, .arrow-link, footer a) {
+    text-underline-offset: .14em;
+  }
+  [data-studio] :is(.guide-name, .guide-shortcut, .guide-return, .measure-lab a, .arrow-link, footer a):is(:hover,:focus-visible) {
+    text-underline-offset: .26em;
+  }
+  [data-studio] .home-footer a[href="#root"] svg { transition: transform var(--motion-quick); }
+  [data-studio] .home-footer a[href="#root"]:hover svg { transform: translateY(-3px); }
+}

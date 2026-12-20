@@ -1,3 +1,5 @@
+import StepPanel from "../StepPanel";
+import { usePanelHeight } from "@/hooks/usePanelHeight";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { method } from "@/content/method/data";
@@ -12,9 +14,10 @@ const examples = {
 
 export default function MaturityList() {
   const [index, select] = useState(2);
+  const panel = usePanelHeight(index);
   const level = method.maturity[index];
   return (
-    <div className="maturity">
+    <div ref={panel} className="maturity">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[.7rem] uppercase tracking-[.15em] text-accent">Agent autonomy</span>
         <span className="font-mono text-xs text-slate-300">L0 — L4</span>
@@ -28,15 +31,15 @@ export default function MaturityList() {
           </button>
         ))}
       </div>
-      <div aria-live="polite">
-        <div key={level.id} className="panel-in mt-3">
+      <div aria-live="polite" className="mt-3">
+        <StepPanel step={index}>
           <h3 className="text-2xl">{level.shortName}</h3>
           <p className="mt-1 text-sm text-slate-300">{examples[level.id]}</p>
-        </div>
+        </StepPanel>
       </div>
       <details className="disclosure mt-4 border-t border-white/20 text-sm">
         <summary className="!pb-0">What happens at {level.id}?</summary>
-        <p className="mt-3 leading-relaxed text-slate-300">{level.typicalBehavior}</p>
+        <StepPanel step={index}><p className="pt-3 leading-relaxed text-slate-300">{level.typicalBehavior}</p></StepPanel>
       </details>
     </div>
   );

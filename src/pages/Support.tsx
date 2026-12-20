@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import SectionNav from "@/components/SectionNav";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { company, mailto } from "@/lib/company";
@@ -28,19 +27,20 @@ const links = (p: Project) =>
     p.support.deleteData && { href: p.support.deleteData, label: "Delete your data" },
   ].filter(Boolean) as { href: string; label: string }[];
 
+const products = activeProjects.map(({ slug, name }) => ({ value: slug, label: name, href: "#" + slug }));
+
 const Support = () => {
-  const { hash } = useLocation();
-  useEffect(() => { document.getElementById(hash.slice(1))?.scrollIntoView(); }, [hash]);
   return (
     <>
       <PageHero
         eyebrow="Support"
         title="Product help"
       />
-      <section className="page-section" data-tone="read" data-label="Support">
+      <section className="page-section support-body" data-tone="read" data-label="Support">
         <div className="page-container grid gap-6 lg:grid-cols-3">
+          <SectionNav label="Product help" items={products} />
           {activeProjects.map((p) => (
-            <section id={p.slug} key={p.slug} aria-labelledby={`${p.slug}-h`} className="scroll-mt-24 support-card surface-card flex flex-col p-7 lg:p-8" data-product={p.colors}>
+            <section id={p.slug} key={p.slug} tabIndex={-1} aria-labelledby={`${p.slug}-h`} className="scroll-mt-24 support-card surface-card flex flex-col p-7 lg:p-8" data-product={p.colors}>
               <img src={p.art.image} width="48" height="48" alt="" className="mb-4 h-16 w-16 rounded-lg object-cover" />
               <h2 id={`${p.slug}-h`} className="text-[1.5rem]">
                 {p.name}

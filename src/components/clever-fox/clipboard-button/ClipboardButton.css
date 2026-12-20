@@ -1,0 +1,221 @@
+/* The sheets, check and retry path share one SVG and one transform origin. */
+.fox-clipboard__mark {
+  overflow: visible;
+}
+.fox-clipboard__mark > * {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.fox-clipboard__check,
+.fox-clipboard__rays,
+.fox-clipboard__retry {
+  opacity: 0;
+}
+.fox-clipboard__check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fox-clipboard[data-copy-state='copied'] .fox-clipboard__check {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.fox-clipboard[data-copy-state='error'] .fox-clipboard__retry {
+  opacity: 1;
+}
+.fox-clipboard:is([data-copy-state='copied'], [data-copy-state='error'])
+  :is(.fox-clipboard__page, .fox-clipboard__back) {
+  opacity: 0;
+}
+
+/* Keep the original action name and reserve the longest caption's width. */
+.fox-clipboard__caption {
+  display: inline-grid;
+  align-items: center;
+  min-inline-size: 0;
+}
+.fox-clipboard__caption > span {
+  grid-area: 1/1;
+}
+.fox-clipboard__caption > [aria-hidden],
+.fox-clipboard:is([data-copy-state='copied'], [data-copy-state='error'])
+  .fox-clipboard__caption
+  > :first-child {
+  opacity: 0;
+}
+.fox-clipboard[data-copy-state='copied']
+  .fox-clipboard__caption
+  > :nth-child(2),
+.fox-clipboard[data-copy-state='error'] .fox-clipboard__caption > :last-child {
+  opacity: 1;
+}
+.fox-button.fox-clipboard[data-copy-state='copied'][aria-disabled='true']:enabled {
+  opacity: 1;
+  cursor: default;
+}
+.fox-clipboard__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-clipboard[data-copy-state='copied'] .fox-clipboard__rays {
+    animation: fox-copy-rays 390ms 300ms var(--fox-ease-out);
+  }
+  .fox-clipboard__mark > * {
+    transition:
+      opacity 130ms ease,
+      transform 350ms var(--fox-ease-spring);
+  }
+  .fox-clipboard__back {
+    transition-delay: 90ms;
+  }
+  .fox-clipboard__mark .fox-clipboard__page {
+    transition-delay: 160ms;
+  }
+  .fox-clipboard[data-copy-state='idle'] .fox-clipboard__mark {
+    animation: fox-copy-unfold 490ms var(--fox-ease-out) both;
+  }
+  .fox-clipboard[data-copy-state='idle']:enabled:not([aria-disabled='true']):is(
+      :hover,
+      :focus-visible
+    )
+    .fox-clipboard__page {
+    transform: translate(1.5px, 1px) rotate(8deg);
+  }
+  .fox-clipboard[data-copy-state='idle']:enabled:not([aria-disabled='true']):is(
+      :hover,
+      :focus-visible
+    )
+    .fox-clipboard__back {
+    transform: translate(-1.5px, -1px) rotate(-9deg);
+  }
+  .fox-clipboard[data-copy-state='writing'] > .fox-button__content {
+    opacity: 1;
+  }
+  .fox-clipboard[data-copy-state='writing'] > .fox-button__spinner {
+    display: none;
+  }
+  .fox-clipboard[data-copy-state='writing'] .fox-clipboard__page {
+    animation: fox-copy-transfer 800ms ease-in-out infinite;
+  }
+  .fox-clipboard:is([data-copy-state='copied'], [data-copy-state='error'])
+    .fox-clipboard__back {
+    transform: translate(4px, 4px) scale(0.65);
+    transition:
+      transform 180ms ease-in,
+      opacity 130ms 50ms;
+  }
+  .fox-clipboard:is([data-copy-state='copied'], [data-copy-state='error'])
+    .fox-clipboard__page {
+    transform: translate(-2px, -2px) rotate(-28deg) scaleX(0.05);
+    transition:
+      transform 220ms ease-in,
+      opacity 110ms 120ms;
+  }
+  .fox-clipboard .fox-clipboard__check {
+    transition:
+      stroke-dashoffset 140ms ease-out,
+      opacity 120ms;
+  }
+  .fox-clipboard[data-copy-state='copied'] .fox-clipboard__check {
+    transition:
+      stroke-dashoffset 330ms 180ms var(--fox-ease-out),
+      opacity 100ms 150ms;
+    animation: fox-copy-snap 450ms 160ms var(--fox-ease-out);
+  }
+  .fox-clipboard[data-copy-state='error'] .fox-clipboard__retry {
+    animation: fox-copy-retry 480ms 100ms var(--fox-ease-spring) both;
+  }
+  .fox-clipboard__caption > span {
+    transition:
+      transform 240ms var(--fox-ease-out),
+      opacity 130ms;
+  }
+  .fox-clipboard__caption > [aria-hidden] {
+    transform: translateX(0.6em);
+  }
+  .fox-clipboard:is([data-copy-state='copied'], [data-copy-state='error'])
+    .fox-clipboard__caption
+    > :first-child {
+    transform: translateX(-0.5em);
+  }
+  .fox-clipboard[data-copy-state='copied']
+    .fox-clipboard__caption
+    > :nth-child(2),
+  .fox-clipboard[data-copy-state='error']
+    .fox-clipboard__caption
+    > :last-child {
+    transform: none;
+    transition:
+      transform 340ms 100ms var(--fox-ease-spring),
+      opacity 180ms 90ms;
+  }
+}
+@keyframes fox-copy-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) rotate(-14deg) scale(0.72);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-1px) rotate(4deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fox-copy-transfer {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-5px, -5px) rotate(-8deg);
+  }
+}
+@keyframes fox-copy-snap {
+  0% {
+    transform: scale(0.7) rotate(-12deg);
+  }
+  52% {
+    transform: scale(1.2) rotate(4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes fox-copy-rays {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  26% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes fox-copy-retry {
+  from {
+    opacity: 0;
+    transform: rotate(-160deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .fox-button.fox-clipboard[data-copy-state='copied']:enabled {
+    color: ButtonText;
+  }
+  .fox-button.fox-clipboard[data-copy-state='copied']:enabled::before {
+    border-color: ButtonText;
+  }
+}

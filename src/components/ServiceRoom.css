@@ -1,0 +1,33 @@
+.room-controls .fox-button.fox-ripple {
+  --fox-button-hover: transparent; --fox-ripple-ink: var(--spot);
+  padding: .3rem; font-size: clamp(.75rem,3.5vw,.85rem); border-radius: .65rem; color: var(--type);
+}
+.room-controls .fox-ripple[aria-pressed=true] { --fox-ripple-ink: var(--field); color: var(--field); background: var(--spot); }
+@media (prefers-reduced-motion:no-preference) {
+  [data-studio] .room-preview :is(.kitchen-lens,.room-frame) { animation: room-in var(--motion-enter) var(--ease-out); }
+  @keyframes room-in { from { opacity: .6; scale: .985; } }
+}
+.room-controls .fox-button.room-inspect { flex: 0 0 44px; }
+.room-preview .kitchen-lens[data-variant=magnifier] {
+  width: 100%; min-height: 0; aspect-ratio: 1.48; border-radius: .8rem; background: white;
+}
+.kitchen-lens .fox-glass-surface__scene { position: relative; }
+.kitchen-lens img { position: absolute; width: 173%; max-width: none; top: 50%; left: 50%; transform: translate(-47%,-54%); }
+.kitchen-lens[data-plan=true] img { width: 179%; transform: translate(-38%,-55%); }
+.room-preview .kitchen-lens { cursor: zoom-in; --fox-focus: var(--spot); }
+.kitchen-zoom { display: none; }
+.kitchen-lens[data-renderer=overlay] { --lens-x: 50%; --lens-y: 50%; }
+.kitchen-lens[data-renderer=overlay] .kitchen-zoom {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  transform: scale(2); transform-origin: var(--lens-x) var(--lens-y);
+  clip-path: circle(34px at var(--lens-x) var(--lens-y));
+}
+.kitchen-lens[data-renderer=overlay]::after {
+  content: ""; position: absolute; left: var(--lens-x); top: var(--lens-y);
+  width: 136px; height: 136px; transform: translate(-50%,-50%); pointer-events: none;
+  border: 2px solid #ffffffd9; border-radius: 50%;
+  box-shadow: 0 4px 18px #09173177, inset 0 0 0 2px #2666b67a,inset 0 0 10px #07143070;
+}
+@media (scripting: none) {
+  .room-inspect { display: none; }
+}

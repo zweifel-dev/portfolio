@@ -1,0 +1,20 @@
+.fox-workshop--01 .fox-workshop-cover {
+  background:
+    repeating-linear-gradient(58deg, #ffffff16 0 2px, transparent 3px 7px),
+    repeating-linear-gradient(-58deg, #0c232755 0 3px, transparent 4px 8px),
+    #184743;
+  text-shadow: 0 3px 3px #123;
+}
+.fox-workshop--01[data-effect='knit'] .fox-workshop-cover {
+  clip-path: inset(0 0 var(--remaining) 0);
+}
+.fox-workshop--01[data-effect='embroidery'] .fox-workshop-cover {
+  background: #f7e1bd;
+  color: #a8381a;
+}
+.fox-workshop--01[data-effect='cable'] .fox-workshop-cover {
+  background-size: 25px 14px;
+}
+.fox-workshop--01[data-effect='snag'] .fox-workshop-cover {
+  transform: skewY(calc(var(--phase) * 14deg));
+}

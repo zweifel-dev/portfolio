@@ -1,0 +1,154 @@
+.fox-accordion {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  font: 1rem/1.5 var(--fox-font-sans);
+  text-align: start;
+  color: var(--fox-text);
+}
+.fox-accordion__row {
+  --fox-accordion-turn: 0deg;
+  --fox-accordion-height: 0px;
+  --fox-accordion-light: 0;
+  --fox-accordion-tilt: 0rad;
+  --fox-accordion-angle: 0rad;
+  --fox-accordion-depth: 0px;
+  --fox-accordion-leaf: 16.66667%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-divider);
+  border-radius: 18px;
+  box-shadow: var(--fox-shadow-sm);
+}
+.fox-accordion__row[data-expanded='true'] {
+  --fox-accordion-turn: 180deg;
+  --fox-accordion-height: auto;
+}
+.fox-accordion__heading {
+  margin: 0;
+  font: inherit;
+}
+.fox-accordion__heading > button {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 14px 13px 18px;
+  background: none;
+  color: inherit;
+  border: none;
+  text-align: inherit;
+  font: 600 0.96rem/1.35 var(--fox-font-sans);
+  cursor: pointer;
+  border-radius: 16px;
+}
+.fox-accordion__heading > button:disabled {
+  color: var(--fox-muted);
+  cursor: not-allowed;
+}
+.fox-accordion__heading > button:focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: -4px;
+}
+.fox-accordion__dial {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fox-subtle);
+  color: var(--fox-text);
+  box-shadow: inset 0 0 0 1px var(--fox-divider);
+}
+.fox-accordion__dial svg {
+  transform: rotate(var(--fox-accordion-turn));
+}
+.fox-accordion__row[data-expanded='true']
+  > .fox-accordion__heading
+  .fox-accordion__dial,
+.fox-accordion__heading > button:enabled:hover .fox-accordion__dial {
+  background: var(--fox-accent);
+  color: var(--fox-on-accent);
+  box-shadow:
+    inset 0 2px 3px #fff5,
+    inset 0 -1px 3px #17131f3b,
+    0 3px 6px #17131f17;
+}
+.fox-accordion__panel {
+  position: relative;
+  height: var(--fox-accordion-height);
+  overflow: clip;
+}
+.fox-accordion__panel[aria-hidden='true'] {
+  pointer-events: none;
+}
+.fox-accordion__row:not([data-moving])
+  > .fox-accordion__panel[aria-hidden='true'] {
+  visibility: hidden;
+}
+.fox-accordion__body {
+  display: flow-root;
+  padding: 2px 59px 17px 18px;
+  color: var(--fox-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  transform-origin: top;
+  transform: perspective(740px) rotateX(var(--fox-accordion-tilt));
+}
+.fox-accordion__pleats {
+  position: absolute;
+  inset-block: 0 0;
+  inset-inline-end: 21px;
+  width: 20px;
+  transform: scaleY(0.86);
+  transform-origin: top;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.fox-accordion__pleats i {
+  position: absolute;
+  width: 100%;
+  height: var(--fox-accordion-leaf);
+  transform-origin: top;
+  background: linear-gradient(
+    96deg,
+    #253790,
+    #626ee4 42%,
+    #85e4fe 53%,
+    #458dc4 65%,
+    #2b499b
+  );
+  box-shadow: inset 0 1px 0 #fff8;
+  transform: rotateX(calc(-1 * var(--fox-accordion-angle)));
+}
+.fox-accordion__pleats i:nth-child(even) {
+  transform: translateZ(calc(-1 * var(--fox-accordion-depth)))
+    rotateX(var(--fox-accordion-angle));
+}
+.fox-accordion__pleats i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#14206444, #121633e0);
+  opacity: var(--fox-accordion-light);
+}
+.fox-accordion__pleats i:nth-child(even)::before {
+  background: linear-gradient(#fffa, #fffc 20%, #adfdff08);
+}
+.fox-accordion__pleats i:last-child {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 58%, 0 100%);
+}
+.fox-accordion__pleats i:first-child {
+  border-radius: 5px 5px 0 0;
+}
+@media (forced-colors: active) {
+  .fox-accordion__dial {
+    border: 1px solid ButtonText;
+  }
+  .fox-accordion__pleats {
+    display: none;
+  }
+}

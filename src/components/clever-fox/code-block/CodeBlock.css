@@ -1,0 +1,177 @@
+.fox-code-block {
+  width: min(100%, 36rem);
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #ecf3ff;
+  background: linear-gradient(127deg, #16243a, #10192b 78%);
+  border: 1px solid #314158;
+  border-radius: 19px;
+  box-shadow:
+    0 15px 22px -14px #10173361,
+    inset 0 1px 1px #ffffff1c;
+  text-align: start;
+}
+.fox-code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-bottom: 1px solid #ffffff1a;
+  padding: 8px 11px 8px 16px;
+  background: #ffffff05;
+}
+.fox-code-block__header > span:first-child {
+  font: 560 14px var(--fox-font-sans);
+  overflow-wrap: anywhere;
+  color: #e7f1ff;
+}
+.fox-code-block__header > span:first-child::before {
+  content: '';
+  display: inline-block;
+  margin-inline-end: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 25% 26%,
+    #fff,
+    #42e7dd 35%,
+    #1781da 78%
+  );
+  box-shadow: 0 0 11px #60edf4aa;
+}
+.fox-code-block .fox-clipboard {
+  --fox-button-inset: 10px;
+  min-height: 44px;
+}
+.fox-code-block .fox-clipboard:focus-visible {
+  outline: 2px solid #8beeff;
+  outline-offset: 3px;
+}
+.fox-code-block pre {
+  display: block;
+  padding: 14px 0 18px;
+  margin: 0;
+  overflow: auto;
+  max-height: 23rem;
+  scrollbar-width: thin;
+  scrollbar-color: #7383a3 #14243f;
+  overscroll-behavior: contain;
+  white-space: pre;
+  tab-size: 2;
+  font: 400 13px/26px var(--fox-font-mono);
+}
+.fox-code-block pre:focus-visible {
+  outline: 2px solid #92eeff;
+  outline-offset: -3px;
+}
+.fox-code-block code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+}
+.fox-code-block__line {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 100%;
+  padding-inline-end: 19px;
+}
+.fox-code-block__line::before {
+  content: attr(data-line);
+  display: inline-block;
+  box-sizing: border-box;
+  width: 39px;
+  padding-right: 13px;
+  color: #a4b8d6;
+  text-align: right;
+  background: #132038;
+  position: sticky;
+  left: 0;
+  user-select: none;
+}
+.fox-code-block [data-highlight] {
+  background: #29688150;
+  box-shadow:
+    inset 0 1px #81ebff20,
+    inset 0 -1px #81ebff20;
+}
+.fox-code-block [data-highlight]::before {
+  box-shadow: inset 3px 0 #60d6fc;
+  color: #87eeff;
+  background: #1b3850;
+}
+.fox-code-block [data-token='key'] {
+  color: #c8afff;
+}
+.fox-code-block [data-token='number'] {
+  color: #ffcea4;
+}
+.fox-code-block [data-token='string'] {
+  color: #93eace;
+}
+.fox-code-block [data-token='note'] {
+  color: #adbed9;
+}
+.fox-code-block__flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fox-code-block__flight i {
+  position: absolute;
+  display: block;
+  border-radius: 5px;
+  border: 1px solid #9feeff99;
+  box-sizing: border-box;
+  background: linear-gradient(128deg, #149fff17, #84eaffe8 48%, #b297ffad);
+  box-shadow:
+    0 5px 14px #316cd955,
+    inset 0 2px 1px #fff8;
+}
+.fox-code-block__flight i::after {
+  content: '';
+  position: absolute;
+  inset: 39% 10%;
+  background: repeating-linear-gradient(
+    90deg,
+    #17437196 0 14%,
+    transparent 14% 17%,
+    #35448d82 17% 24%,
+    transparent 24% 30%
+  );
+}
+.fox-code-block[data-motion='off'] .fox-clipboard,
+.fox-code-block[data-motion='off'] .fox-clipboard * {
+  transition: none;
+  animation: none;
+}
+@media (forced-colors: active) {
+  .fox-code-block [data-highlight]::before {
+    border-left: 3px solid Highlight;
+  }
+  .fox-code-block pre:focus-visible,
+  .fox-code-block .fox-clipboard:focus-visible {
+    outline-color: Highlight;
+  }
+}
+.fox-code-block__header:has([data-copy-state='copied'])
+  > span:first-child::before {
+  background: #9eebc3;
+  box-shadow: 0 0 12px #64ffc2;
+}
+.fox-code-block__header [data-copy-state='error'] + .fox-clipboard__status {
+  position: relative;
+  clip-path: none;
+  width: 100%;
+  height: auto;
+  padding: 6px;
+  white-space: normal;
+  color: #ffb7bd;
+  font: 500 14px/1.4 var(--fox-font-sans);
+}

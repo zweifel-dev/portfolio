@@ -1,0 +1,203 @@
+.fox-lens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 56rem;
+  border-radius: var(--fox-radius-lg);
+  box-shadow: var(--fox-shadow-md);
+  background: var(--fox-surface);
+  color: var(--fox-text);
+  font-family: var(--fox-font-sans, system-ui);
+}
+.fox-lens__stage {
+  position: relative;
+  border-radius: var(--fox-radius-lg) var(--fox-radius-lg) 0 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fox-lens__stage > :is(img, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+}
+.fox-lens[data-visible='true'] .fox-lens__stage:not(:has(video[controls])) {
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fox-lens__optic {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 50%;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: center;
+  box-shadow:
+    var(--fox-lens-shadow, 0px) 12px 24px #04070e80,
+    0 3px 5px #000a;
+}
+.fox-lens[data-visible='true'] .fox-lens__optic {
+  opacity: 1;
+}
+.fox-lens__optic canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fox-lens__optic::before,
+.fox-lens__optic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.fox-lens__optic::before {
+  background:
+    radial-gradient(
+      ellipse 41% 19% at var(--fox-lens-shine-x) var(--fox-lens-shine-y),
+      #ffffff36,
+      transparent
+    ),
+    linear-gradient(
+      var(--fox-lens-angle),
+      transparent 15%,
+      #dbf9ff13 25%,
+      transparent 42%,
+      transparent 72%,
+      #69c6ff14
+    );
+  box-shadow:
+    inset 0 0 0 7px #060e1ad9,
+    inset 0 0 0 8px #c2deff7a,
+    inset 2px 0 0 9px #32c2ff29,
+    inset -2px 0 0 9px #f6978026,
+    inset 0 -4px 16px 9px #0511255c;
+}
+.fox-lens__optic::after {
+  padding: 5px;
+  background:
+    repeating-conic-gradient(
+      from var(--fox-lens-angle),
+      transparent 0deg 2deg,
+      #090d2544 2deg 2.5deg
+    ),
+    conic-gradient(
+      from var(--fox-lens-angle),
+      #485462,
+      #f7f8fb 10%,
+      #8a97a6 17%,
+      #262c35 28%,
+      #7f8794 39%,
+      #fff9e7 50%,
+      #a1aebb 56%,
+      #e8f1ff 62%,
+      #8a919e 69%,
+      #1d2533 79%,
+      #ecf4ff 92%,
+      #485462
+    );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  box-shadow: inset 0 0 0 1px #cfddf5a6;
+}
+@supports not (mask-composite: exclude) {
+  .fox-lens__optic::after {
+    background: none;
+    border: 4px solid #b5c0cb;
+  }
+}
+.fox-lens__bar {
+  display: flex;
+  gap: var(--fox-space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--fox-space-3);
+  font-size: var(--fox-font-sm);
+}
+.fox-lens__bar button {
+  display: inline-flex;
+  gap: var(--fox-space-2);
+  align-items: center;
+  min-height: 2.625rem;
+  padding: 0 var(--fox-space-3);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius-md);
+  background: var(--fox-surface);
+  font: inherit;
+  font-weight: var(--fox-weight-label);
+  cursor: pointer;
+  color: inherit;
+}
+.fox-lens__bar button[aria-pressed='true'] {
+  background: var(--fox-text);
+  color: var(--fox-surface);
+  border-color: transparent;
+}
+.fox-lens__bar button:focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: 2px;
+}
+.fox-lens__bar span {
+  color: var(--fox-muted);
+  margin-inline-start: auto;
+}
+.fox-lens__bar span[role='status'] {
+  color: var(--fox-danger);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-lens__optic {
+    scale: 0.92;
+    transition:
+      opacity 140ms,
+      scale var(--fox-duration-normal) var(--fox-ease-out);
+  }
+  .fox-lens[data-visible='true'] .fox-lens__optic {
+    scale: 1;
+  }
+}
+@media (forced-colors: active) {
+  .fox-lens__optic {
+    forced-color-adjust: none;
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .fox-lens__bar button[aria-pressed='true'] {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 3px double Highlight;
+  }
+}
+.fox-lens__focus {
+  width: 100%;
+  max-width: 56rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.fox-lens__focus > label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 500 0.83rem var(--fox-font-sans, system-ui);
+  font-variant-numeric: tabular-nums;
+  background: var(--fox-surface);
+  color: var(--fox-text);
+  border-radius: var(--fox-radius-md);
+  padding: 0.35rem 0.85rem;
+  flex-wrap: wrap;
+}
+.fox-lens__focus input {
+  accent-color: #379eb0;
+  min-width: 3rem;
+  flex: 1;
+  min-height: 2.5rem;
+}
+.fox-lens__focus label span {
+  min-width: 5ch;
+  text-align: right;
+}

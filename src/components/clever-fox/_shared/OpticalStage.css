@@ -1,0 +1,93 @@
+.fox-optic {
+  isolation: isolate;
+  background: #0b1320;
+  color: #f4f9fa;
+}
+.fox-optic-source {
+  display: block;
+  background: #101b28;
+  color: #edf5f8;
+}
+.fox-optic[data-ready='false'] .fox-optic-source {
+  pointer-events: none;
+}
+.fox-optic-print,
+.fox-optic-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #304653, #121c2b 75%);
+  color: #f4fafb;
+  text-align: center;
+  font:
+    500 clamp(10px, 2.5cqmin, 22px)/1.25 ui-monospace,
+    monospace;
+  letter-spacing: 0.15em;
+}
+.fox-optic-print strong,
+.fox-optic-cover strong {
+  font:
+    900 min(var(--fox-type-size, 22cqw), 40cqh)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.fox-optic-print small,
+.fox-optic-print span {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  font: inherit;
+}
+.fox-optic-print span {
+  top: auto;
+  bottom: 16%;
+}
+.fox-optic-cover {
+  clip-path: inset(0 0 0 var(--left));
+  background: linear-gradient(145deg, #162632, #142942 55%, #473b54);
+  pointer-events: none;
+}
+.fox-optic[data-renderer='canvas'] .fox-optic-cover,
+.fox-optic[data-ready='true'] .fox-optic-cover {
+  display: none;
+}
+.fox-optic-picker {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #091521ed;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 20px);
+  padding: 5px 7px 5px 12px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  color: #e6edf2;
+  font: 500 12px/1 system-ui;
+  cursor: default;
+}
+.fox-optic-picker select {
+  border: 1px solid #ffffff38;
+  border-radius: 6px;
+  color: #fff;
+  background: #223541;
+  min-width: 0;
+  max-width: 36cqw;
+  padding: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+@media (forced-colors: active) {
+  .fox-optic-print,
+  .fox-optic-cover,
+  .fox-optic-source,
+  .fox-optic-picker {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

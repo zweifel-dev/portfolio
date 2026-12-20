@@ -1,0 +1,253 @@
+.fox-select {
+  appearance: none;
+  inline-size: 100%;
+  padding-inline-end: 2.75rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.fox-select:has(option[value='']:checked:disabled) {
+  color: var(--fox-muted);
+}
+
+.fox-select__arrow {
+  position: absolute;
+  inset-inline-end: var(--fox-space-3);
+  pointer-events: none;
+  color: var(--fox-muted);
+}
+
+.fox-select__arrow path:last-child {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  color: var(--fox-success);
+}
+.fox-select:open + .fox-select__arrow {
+  transform: rotate(180deg);
+  color: var(--fox-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fox-select__arrow {
+    transition: transform 260ms var(--fox-ease-spring);
+  }
+  .fox-select__arrow [data-changed] path:first-child {
+    animation: fox-select-fold 760ms var(--fox-ease-out);
+    transform-origin: center;
+  }
+  .fox-select__arrow [data-changed] path:last-child {
+    animation: fox-select-commit 760ms var(--fox-ease-out);
+  }
+  @keyframes fox-select-fold {
+    0%,
+    74% {
+      transform: scale(0.45);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes fox-select-commit {
+    0%,
+    20% {
+      stroke-dashoffset: 1;
+    }
+    47%,
+    70% {
+      stroke-dashoffset: 0;
+    }
+    86%,
+    100% {
+      stroke-dashoffset: -1;
+    }
+  }
+}
+
+/* The native picker handles placement, keyboard navigation and dismissal.
+   Browsers without customizable select keep their platform menu. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .fox-select,
+  .fox-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .fox-select::picker-icon {
+    display: none;
+  }
+
+  .fox-select {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .fox-select::picker(select) {
+    box-sizing: border-box;
+    inline-size: anchor-size(width);
+    max-inline-size: 100dvw;
+    /* The percentage measures the available side of the anchor. */
+    max-block-size: min(18rem, calc(100% - 12px));
+    margin-block: 6px;
+    padding: var(--fox-space-1);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--fox-border);
+    border-radius: var(--fox-radius-md);
+    background: var(--fox-surface);
+    box-shadow: var(--fox-shadow-md);
+    color: var(--fox-text);
+  }
+
+  .fox-select option {
+    display: flex;
+    align-items: center;
+    gap: var(--fox-space-2);
+    min-block-size: max(44px, 2.75rem);
+    box-sizing: border-box;
+    padding: var(--fox-space-2) var(--fox-space-3);
+    border-radius: var(--fox-radius-sm);
+    color: var(--fox-text);
+    font: inherit;
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .fox-select option:disabled {
+    color: var(--fox-muted);
+    cursor: not-allowed;
+  }
+
+  .fox-select option:enabled:hover {
+    background: var(--fox-subtle);
+  }
+
+  .fox-select option:checked {
+    background: color-mix(in srgb, var(--fox-accent) 9%, var(--fox-surface));
+    font-weight: var(--fox-weight-label);
+  }
+
+  .fox-select option::checkmark {
+    margin-inline-start: auto;
+    order: 1;
+    flex: none;
+    color: var(--fox-accent);
+    font-weight: 700;
+  }
+
+  .fox-select option:focus-visible {
+    outline: 2px solid var(--fox-focus);
+    outline-offset: -2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fox-select:open::picker(select) {
+      animation: fox-select-open 190ms var(--fox-ease-out);
+    }
+    @keyframes fox-select-open {
+      from {
+        opacity: 0.35;
+        scale: 0.975;
+      }
+    }
+  }
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .fox-select[data-variant='glide']::picker(select) {
+    padding: 4px;
+    transform-origin: left top;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    box-shadow:
+      0 2px 3px #11182e14,
+      0 8px 16px -4px #11182e26,
+      0 23px 36px -12px #10193542;
+    isolation: isolate;
+  }
+  .fox-select[data-variant='glide'][data-side='above']::picker(select) {
+    transform-origin: left bottom;
+  }
+  .fox-select[data-variant='glide']:dir(rtl)::picker(select) {
+    transform-origin: right top;
+  }
+  .fox-select[data-variant='glide'][data-side='above']:dir(rtl)::picker(
+      select
+    ) {
+    transform-origin: right bottom;
+  }
+  .fox-select[data-variant='glide']
+    option:is(:checked, :enabled:hover, :focus) {
+    background: transparent;
+    color: var(--fox-text);
+  }
+  .fox-select[data-variant='glide'] option:checked::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset-inline: 4px;
+    top: 0;
+    height: var(--fox-glide-height, 44px);
+    transform: translateY(var(--fox-glide-y, 4px));
+    border-radius: var(--fox-radius-sm);
+    background: color-mix(in srgb, var(--fox-focus) 17%, var(--fox-surface));
+    box-shadow:
+      inset 0 1px 0 #fff6,
+      0 1px 3px #16254924;
+  }
+  .fox-select[data-variant='glide'] option:checked::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-inline-start: 6px;
+    top: calc(var(--fox-glide-height, 44px) / 2 - 9px);
+    width: 3px;
+    height: 18px;
+    background: var(--fox-focus);
+    border-radius: 3px;
+    box-shadow: 0 1px 5px color-mix(in srgb, var(--fox-focus) 44%, transparent);
+    transform: translateY(var(--fox-glide-y, 4px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fox-select[data-variant='glide']:open::picker(select) {
+      animation: fox-glide-open 0.26s cubic-bezier(0.2, 0.82, 0.26, 1.04);
+    }
+    @keyframes fox-glide-open {
+      from {
+        opacity: 0.48;
+        scale: 0.94 0.88;
+      }
+      to {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+    .fox-select[data-variant='glide'] option:checked::before {
+      transition:
+        transform 0.32s cubic-bezier(0.19, 0.92, 0.31, 1.07),
+        height 0.25s ease-out;
+    }
+    .fox-select[data-variant='glide'] option:checked::after {
+      transition:
+        transform 0.21s cubic-bezier(0.23, 0.82, 0.33, 1.15),
+        top 0.2s ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    .fox-select[data-variant='glide'] option:checked::before,
+    .fox-select[data-variant='glide'] option:checked::after {
+      display: none;
+    }
+    .fox-select[data-variant='glide'] option:enabled:hover {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

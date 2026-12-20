@@ -1,0 +1,240 @@
+/* Shared labels, controls and feedback for the input family. */
+.fox-field {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: start;
+  font-family: var(--fox-font-sans);
+  font-size: var(--fox-font-sm);
+  line-height: var(--fox-leading-body);
+  color: var(--fox-text);
+  overflow-wrap: anywhere;
+}
+.fox-field__label {
+  align-self: start;
+  margin-block-end: var(--fox-space-2);
+  font-weight: var(--fox-weight-label);
+}
+.fox-field__required,
+.fox-field__error {
+  color: var(--fox-danger);
+}
+.fox-field__description {
+  color: var(--fox-muted);
+}
+.fox-field__description,
+.fox-field__error:not(:empty) {
+  margin-block-start: var(--fox-space-2);
+}
+.fox-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius-md);
+  box-shadow: var(--fox-shadow-sm);
+  transition: border-color var(--fox-duration-fast);
+}
+@media (hover: hover) {
+  .fox-field__control:hover {
+    border-color: var(--fox-text);
+  }
+}
+.fox-field__control:focus-within {
+  outline: 2px solid var(--fox-focus);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--fox-focus) 12%, transparent);
+  outline-offset: 2px;
+  border-color: var(--fox-focus);
+}
+.fox-field__input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: max(44px, 2.75rem);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--fox-space-2) var(--fox-space-3);
+  font: inherit;
+  font-size: var(--fox-font-md);
+  color: inherit;
+  caret-color: var(--fox-accent);
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+}
+.fox-field__input::placeholder {
+  color: var(--fox-muted);
+  opacity: 1;
+}
+.fox-field__mark {
+  position: absolute;
+  inset-inline-start: var(--fox-space-3);
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  color: var(--fox-muted);
+  pointer-events: none;
+  transition: color var(--fox-duration-fast);
+}
+.fox-field__mark + .fox-field__input {
+  padding-inline-start: 2.75rem;
+}
+.fox-field__flap {
+  transform-origin: 12px 7.5px;
+  transition: transform var(--fox-duration-normal) var(--fox-ease-out);
+}
+.fox-field__lines {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.65;
+  transition: stroke-dashoffset var(--fox-duration-normal) var(--fox-ease-out);
+}
+.fox-field__control:focus-within .fox-field__mark {
+  color: var(--fox-accent);
+}
+.fox-field__control:focus-within .fox-field__flap {
+  transform: scaleY(-1);
+}
+.fox-field__control:focus-within .fox-field__lines {
+  stroke-dashoffset: 0;
+}
+.fox-field__symbol,
+.fox-field__valid {
+  transform-origin: center;
+}
+.fox-field__valid {
+  opacity: 0;
+  transform: scale(0.62);
+  color: var(--fox-success);
+}
+.fox-field__valid path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fox-field__control:not(:focus-within):has(input:not(:placeholder-shown))
+  .fox-field__mark[data-valid]
+  .fox-field__valid {
+  opacity: 1;
+  transform: scale(1);
+}
+.fox-field__control:not(:focus-within):has(input:not(:placeholder-shown))
+  .fox-field__mark[data-valid]
+  .fox-field__valid
+  path {
+  stroke-dashoffset: 0;
+}
+.fox-field__control:not(:focus-within):has(input:not(:placeholder-shown))
+  .fox-field__mark[data-valid]
+  .fox-field__symbol {
+  opacity: 0;
+  transform: scale(0.6) rotate(-15deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-field__control {
+    transition:
+      border-color var(--fox-duration-fast),
+      box-shadow var(--fox-duration-normal) var(--fox-ease-out);
+  }
+  .fox-field__symbol,
+  .fox-field__valid {
+    transition:
+      opacity var(--fox-duration-fast),
+      transform var(--fox-duration-slow) var(--fox-ease-spring);
+  }
+  .fox-field__valid path {
+    transition: stroke-dashoffset var(--fox-duration-normal) var(--fox-ease-out)
+      90ms;
+  }
+  .fox-field__error:not(:empty) {
+    animation: fox-field-feedback var(--fox-duration-normal) var(--fox-ease-out);
+  }
+  @keyframes fox-field-feedback {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+.fox-field__control:has(.fox-field__input[aria-invalid='true']) {
+  border-color: var(--fox-danger);
+}
+.fox-field__control:has(.fox-field__input[aria-invalid='true'])
+  .fox-field__mark {
+  color: var(--fox-danger);
+}
+.fox-field__control:has(.fox-field__input:disabled) {
+  color: var(--fox-muted);
+  background: var(--fox-subtle);
+  border-color: var(--fox-divider);
+  box-shadow: none;
+}
+.fox-field__input:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  .fox-field__control:has(.fox-field__input[aria-invalid='true']) {
+    border-style: dashed;
+  }
+  .fox-field__control:has(.fox-field__input:disabled) {
+    border-color: GrayText;
+  }
+}
+
+.fox-field[data-floating] .fox-field__control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.fox-field[data-floating] .fox-field__label {
+  z-index: 1;
+  margin: 0;
+  padding-inline: 2.75rem 0.75rem;
+  padding-block-start: 0.42rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  transform-origin: 2.75rem center;
+  color: var(--fox-muted);
+  cursor: text;
+}
+.fox-field[data-floating] .fox-field__label:dir(rtl) {
+  transform-origin: calc(100% - 2.75rem) center;
+}
+.fox-field[data-floating] .fox-field__input {
+  inline-size: 100%;
+  min-block-size: 2.08rem;
+  padding-block: 0.05rem 0.42rem;
+}
+.fox-field[data-floating] .fox-field__control:focus-within .fox-field__label {
+  color: var(--fox-accent);
+}
+.fox-field[data-floating]
+  .fox-field__control:has([aria-invalid='true'])
+  .fox-field__label {
+  color: var(--fox-danger);
+}
+.fox-field[data-floating]
+  .fox-field__control:has(input:placeholder-shown:not(:focus, :autofill))
+  .fox-field__label {
+  transform: translateY(0.84rem) scale(1.08);
+}
+.fox-field[data-floating] .fox-field__input:not(:focus)::placeholder {
+  opacity: 0;
+}
+.fox-field[data-floating] .fox-field__mark {
+  align-self: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-field[data-floating] .fox-field__label {
+    transition: transform 0.285s cubic-bezier(0.25, 1.3, 0.35, 1);
+  }
+  .fox-field[data-floating] .fox-field__input:focus::placeholder {
+    transition: opacity 0.15s ease-out 0.08s;
+  }
+}
+@media (forced-colors: active) {
+  .fox-field[data-floating] .fox-field__label {
+    color: CanvasText;
+  }
+}

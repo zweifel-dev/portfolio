@@ -1,0 +1,119 @@
+/* The host keeps its own color scheme. A theme can be scoped to any subtree. */
+@layer fox-tokens {
+  :where(:root, [data-fox-theme]) {
+    --fox-font-sans: 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
+    --fox-font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    --fox-font-sm: 0.875rem;
+    --fox-font-md: 1rem;
+    --fox-font-lg: 1.25rem;
+    --fox-leading-tight: 1.2;
+    --fox-leading-body: 1.5;
+    --fox-weight-label: 600;
+
+    --fox-space-1: 0.25rem;
+    --fox-space-2: 0.5rem;
+    --fox-space-3: 0.75rem;
+    --fox-space-4: 1rem;
+    --fox-space-5: 1.5rem;
+    --fox-space-6: 2rem;
+    --fox-radius-sm: 0.5rem;
+    --fox-radius-md: 0.75rem;
+    --fox-radius-lg: 1.125rem;
+    --fox-radius-pill: 999px;
+
+    --fox-duration-fast: 110ms;
+    --fox-duration-normal: 200ms;
+    --fox-duration-slow: 360ms;
+    --fox-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --fox-ease-spring: cubic-bezier(0.22, 0.95, 0.3, 1.28);
+  }
+
+  :where(:root, [data-fox-theme='light']) {
+    --fox-bg: #faf8f5;
+    --fox-surface: #ffffff;
+    --fox-subtle: #f2eee9;
+    --fox-text: #231f1c;
+    --fox-muted: #696059;
+    --fox-border: #91877f;
+    --fox-divider: #e5ded7;
+    --fox-accent: #bb3e0b;
+    --fox-accent-hover: #9d3207;
+    --fox-on-accent: #ffffff;
+    --fox-danger: #b4203b;
+    --fox-danger-hover: #921531;
+    --fox-on-danger: #ffffff;
+    --fox-success: #146c49;
+    --fox-focus: #2456b2;
+    --fox-shadow-sm: 0 1px 2px #45261412, 0 3px 5px #4526140a;
+    --fox-shadow-md: 0 3px 7px #4526140e, 0 12px 24px -8px #45261426;
+  }
+
+  :where([data-fox-theme='dark']) {
+    --fox-bg: #191715;
+    --fox-surface: #292522;
+    --fox-subtle: #35302c;
+    --fox-text: #fffaf4;
+    --fox-muted: #c5bcb4;
+    --fox-border: #978e86;
+    --fox-divider: #48423c;
+    --fox-accent: #ff915d;
+    --fox-accent-hover: #ffad85;
+    --fox-on-accent: #2c160b;
+    --fox-danger: #ff8996;
+    --fox-danger-hover: #ffafba;
+    --fox-on-danger: #390911;
+    --fox-success: #80deb4;
+    --fox-focus: #94c3ff;
+    --fox-shadow-sm: 0 2px 5px #0004;
+    --fox-shadow-md: 0 8px 20px #0006;
+  }
+
+  :where([data-fox-theme='contrast']) {
+    --fox-bg: #000;
+    --fox-surface: #000;
+    --fox-subtle: #161616;
+    --fox-text: #fff;
+    --fox-muted: #fff;
+    --fox-border: #fff;
+    --fox-divider: #fff;
+    --fox-accent: #ffcb67;
+    --fox-accent-hover: #ffe9b2;
+    --fox-on-accent: #000;
+    --fox-danger: #ff9ba8;
+    --fox-danger-hover: #ffe4eb;
+    --fox-on-danger: #000;
+    --fox-success: #73ffbb;
+    --fox-focus: #00ffff;
+    --fox-shadow-sm: none;
+    --fox-shadow-md: none;
+  }
+
+  @media (forced-colors: active) {
+    :where(:root, [data-fox-theme]) {
+      --fox-bg: Canvas;
+      --fox-surface: Canvas;
+      --fox-subtle: Canvas;
+      --fox-text: CanvasText;
+      --fox-muted: CanvasText;
+      --fox-border: ButtonText;
+      --fox-divider: ButtonText;
+      --fox-accent: Highlight;
+      --fox-accent-hover: Highlight;
+      --fox-on-accent: HighlightText;
+      --fox-danger: ButtonText;
+      --fox-danger-hover: ButtonText;
+      --fox-on-danger: ButtonFace;
+      --fox-success: CanvasText;
+      --fox-focus: Highlight;
+      --fox-shadow-sm: none;
+      --fox-shadow-md: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root, [data-fox-theme]) {
+      --fox-duration-fast: 0ms;
+      --fox-duration-normal: 0ms;
+      --fox-duration-slow: 0ms;
+    }
+  }
+}

@@ -4,7 +4,7 @@
 :is(.site-nav,.site-end)[data-tone=ft] {--paper-color:var(--project-ft-bg);--ink-color:var(--project-ft-ink);--cue:var(--project-ft-accent)}
 :is(.site-nav,.site-end)[data-tone=ma] {--paper-color:var(--project-ma-bg);--ink-color:var(--project-ma-ink);--cue:var(--project-ma-accent)}
 :is(.site-nav,.site-end)[data-tone=vd] {--paper-color:var(--project-vd-bg);--ink-color:var(--project-vd-ink);--cue:var(--project-vd-accent)}
-:is(.site-nav,.site-end)[data-tone=paper],:is(.site-nav,.site-end)[data-tone=read] {--paper-color:#f6f5ef;--ink-color:#101c36;--cue:#825308}
+.site-nav[data-tone=home],:is(.site-nav,.site-end)[data-tone=paper],:is(.site-nav,.site-end)[data-tone=read] {--paper-color:#f6f5ef;--ink-color:#101c36;--cue:#825308}
 :is(.site-nav,.site-end)[data-tone=read]{--paper-color:#fff}
 .company-frame .site-nav,.site-end,#mobile-menu {background:var(--paper-color);color:var(--ink-color);border-color:var(--edge)}
 .company-frame .site-nav nav a,.company-frame .site-nav button {color:inherit;transition-property:background-color,border-color,box-shadow,transform}
@@ -45,9 +45,6 @@ html:has(#mobile-menu[open]) {overflow:hidden}
   .next-page svg{transition:transform var(--motion-quick)}
   .next-page:hover svg{transform:rotate(45deg)}
 }
-.company-frame:has(.home[data-lead=ft]) .site-end{--paper-color:var(--project-ft-bg);--ink-color:var(--project-ft-ink);--cue:var(--project-ft-accent)}
-.company-frame:has(.home[data-lead=ma]) .site-end{--paper-color:var(--project-ma-bg);--ink-color:var(--project-ma-ink);--cue:var(--project-ma-accent)}
-.company-frame:has(.home[data-lead=vd]) .site-end{--paper-color:var(--project-vd-bg);--ink-color:var(--project-vd-ink);--cue:var(--project-vd-accent)}
 .product-menu { position: relative; }
 .product-menu summary {
   list-style: none;
@@ -112,16 +109,16 @@ html:has(#mobile-menu[open]) {overflow:hidden}
   .product-menu summary svg { transition: rotate var(--motion-quick); }
 }
 
-.company-frame :is(button:enabled, a[href], summary):active {
+:is(.company-frame, [data-studio=founder]) :is(button:enabled, a[href], summary):active {
   opacity: .65;
   text-underline-offset: .18em;
 }
-.company-frame a[href]:active { text-decoration: underline; }
+:is(.company-frame, [data-studio=founder]) a[href]:active { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
-  .company-frame :is(button:enabled, a[href], summary):active { scale: .97; }
+  :is(.company-frame, [data-studio=founder]) :is(button:enabled, a[href], summary):active { scale: .97; }
 
   /* Keep navigation in place as the next page moves over the previous one. */
-  .company-frame .site-nav { view-transition-name: site-nav; }
+  :is(.company-frame, [data-studio=founder]) .site-nav { view-transition-name: site-nav; }
   ::view-transition-group(*) {
     animation-duration: var(--motion-enter);
     animation-timing-function: var(--ease-out);

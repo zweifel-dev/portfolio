@@ -1,19 +1,10 @@
 .company-sky {
-  --gold: #ffda80;
-  color: #f6f7ff;
-  background: radial-gradient(circle at 27% 49%, #264876 0, transparent 51%), hsl(var(--navy));
+  --gold: var(--ink-gold);
+  color: var(--ink);
+  background: radial-gradient(circle at 27% 49%, #87bbf129, transparent 47%);
   position: relative;
   isolation: isolate;
   overflow: clip;
-}
-.company-sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(circle, #bfdafc55 1px,transparent 1px), radial-gradient(circle,#bfdafc29 1px,transparent 1px);
-  background-size: 83px 89px, 37px 41px;
-  mask-image: linear-gradient(100deg,black,transparent 85%);
 }
 .company-stars {
   pointer-events: none;
@@ -22,7 +13,7 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  stroke: #aacfff;
+  stroke: var(--ink-blue);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 0 9 0 7 0 5 0 4 0 4 3 738;
@@ -39,11 +30,11 @@
   translate: calc(var(--dx,0)*-2%) calc(var(--dy,0)*-2%);
   mask-image: radial-gradient(ellipse 50% 75% at 75% 50%,#0001 35%,black);
 }
-.company-backdrop svg { width: 100%; height: 100%; opacity: .45; }
+.company-backdrop svg { width: 100%; height: 100%; opacity: .18; }
 .company-backdrop circle { fill: #142749; }
-.company-backdrop[data-topic=midnight-alibi] { background: url("/brand/manor.webp") center 45% / cover; opacity: .83; }
+.company-backdrop[data-topic=midnight-alibi] { background: url("/brand/manor.webp") center 45% / cover; opacity: .12; }
 .company-backdrop[data-topic=vulpen-design] {
-  background: var(--blueprint) center / max(70vw,36rem); rotate: 6deg; opacity: .32; inset: -17%;
+  background: var(--blueprint) center / max(70vw,36rem); rotate: 6deg; opacity: .14; inset: -17%;
 }
 .company-layout {
   display: grid;
@@ -56,14 +47,14 @@
   padding: 2rem 5vw;
 }
 .company-dial { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; }
-.dial-tracks { width: 100%; position: absolute; color: #c5dcff47; }
+.dial-tracks { width: 100%; position: absolute; color: #1d578f45; }
 .company-dial::before, .company-dial::after {
-  content: ""; position: absolute; inset: -60%; border: 1px solid #cbdaff2e; border-radius: 50%;
+  content: ""; position: absolute; inset: -60%; border: 1px solid #2f6fa333; border-radius: 50%;
   scale: 1 .38; rotate: calc(-32deg + var(--dx,0)*9deg); pointer-events: none;
 }
 .company-dial::after { inset: -45%; rotate: calc(24deg - var(--dy,0)*9deg); border-style: dashed; }
 .dial-orbit { transform-origin: center; color: var(--gold); stroke-linecap: round; }
-.dial-inner { color: #98d2ff; stroke-width: 2; }
+.dial-inner { color: #3576b4; stroke-width: 2; }
 .dial-needle {
   transform-origin: center; color: var(--gold);
   transition: transform var(--motion-reveal) var(--ease-out), opacity var(--motion-quick);
@@ -71,7 +62,7 @@
 .dial-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
 .dial-center .company-mark { width: 28cqw; margin-bottom: 3cqw; translate: calc(var(--dx,0)*.65rem) calc(var(--dy,0)*.5rem); }
 .dial-center h1 { font-size: 6cqw; letter-spacing: -.055em; }
-.dial-center p { font-size: max(10px,2.6cqw); color: #d4e6fb; }
+.dial-center p { font-size: max(10px,2.6cqw); color: #394963; }
 .company-dial > button {
   position: absolute;
   translate: -50% -5cqw;
@@ -81,7 +72,7 @@
   font-weight: 550;
   letter-spacing: -.035em;
   white-space: nowrap;
-  text-shadow: 0 1px 6px #0b142f;
+  text-shadow: 0 1px 5px var(--studio-paper);
   gap: 1.6cqw;
   padding-inline: 1.2cqw;
 }
@@ -90,11 +81,11 @@
   place-items: center;
   width: 10cqw;
   aspect-ratio: 1;
-  color: var(--gold);
+  color: var(--studio-gold);
   background: var(--field,#172c51);
   border: 1px solid #b2c8e88c;
   border-radius: 50%;
-  box-shadow: 0 6px 14px #0b142f88;
+  box-shadow: 0 6px 14px #0b142f38;
   transition: transform var(--motion-reveal), box-shadow var(--motion-reveal);
 }
 .company-dial > button img, .company-dial > button svg { width: 60%; border-radius: 28%; height: auto; }
@@ -104,23 +95,41 @@
 .company-dial > button[aria-pressed=true] { color: var(--gold); }
 .company-dial > button:is(:hover,:focus-visible,[aria-pressed=true]) span {
   transform: scale(1.15);
-  box-shadow: 0 0 0 3px #101c37,0 0 0 4px var(--gold),0 0 28px #ffda8060;
+  box-shadow: 0 0 0 3px var(--studio-paper),0 0 0 4px var(--gold),0 0 28px #ffda8060;
 }
-.company-notes section[data-active=false] { display: none; }
-.company-notes h2 { color: white; font-size: clamp(2.4rem,4.6vw,4.8rem); line-height: 1.05; letter-spacing: -.06em; margin-bottom: 1rem; }
+.company-notes { position: relative; min-width: 0; }
+.company-notes > [data-active=false] { display: none; }
+.company-notes h2 { color: hsl(var(--navy)); font-size: clamp(2.4rem,4.6vw,4.8rem); line-height: 1.05; letter-spacing: -.06em; margin-bottom: 1rem; }
 .company-notes h3 { margin-top: 2rem; }
-.company-notes section { --ink: var(--spot,var(--gold)); color: #d4e6fb; text-wrap: pretty; }
+.company-notes section { --ink: var(--ink-blue); color: #394963; text-wrap: pretty; }
 .company-category { font: 500 .78rem "JetBrains Mono Variable",monospace; text-transform: uppercase; letter-spacing: .13em; color: var(--ink); margin-bottom: .8rem; }
 .company-notes .arrow-link { color: var(--ink); }
 .team-guide { display: flex; align-items: center; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid #bfdafc38; }
 .team-guide .service-art { color: hsl(var(--navy)); background: #f9f7f0; width: 3.6rem; padding: .36rem; border-radius: .8rem; flex-shrink: 0; }
 .team-guide .arrow-link { font-size: 1.2rem; line-height: 1.12; }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @keyframes develop { from { opacity: 0; transform: scale(1.08); } }
   @keyframes trace-branches { from { stroke-dashoffset: 1800; } }
   .company-backdrop { animation: develop var(--motion-reveal) var(--ease-out); }
   .company-backdrop path { stroke-dasharray: 1800; animation: trace-branches var(--motion-story) ease-in-out; }
-  .company-notes section { animation: scene-in var(--motion-reveal) var(--ease-out); }
+  /* Take the outgoing note out of flow so only the new note sets the height. */
+  @supports (transition-behavior: allow-discrete) {
+    .company-notes > [data-active] {
+      transition: opacity var(--motion-quick) ease-out, translate var(--motion-enter) var(--ease-out),
+        display var(--motion-quick) allow-discrete;
+    }
+    .company-notes > [data-active=false] {
+      position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 -.45rem;
+      pointer-events: none; interactivity: inert;
+    }
+    .company-notes > section[data-active=true] { transition-delay: 105ms, 75ms, 0s; }
+    @starting-style {
+      .company-notes > section[data-active=true] { opacity: 0; translate: 0 .65rem; }
+    }
+  }
+  @supports not (transition-behavior: allow-discrete) {
+    .company-notes section { animation: scene-in var(--motion-enter) var(--ease-out); }
+  }
   .company-dial > button span { animation: dial-in var(--motion-reveal) var(--ease-out) backwards; animation-delay: inherit; }
   .company-intro > * { animation: lift var(--motion-reveal) var(--ease-out) backwards; }
   .company-intro p { animation-delay: var(--motion-stagger); }
@@ -139,7 +148,7 @@
   .company-stars { mask-image: linear-gradient(black, transparent 62%); }
   .company-backdrop { opacity: .5; }
   .company-layout { grid-template-columns: minmax(0,1fr); gap: 1.8rem; padding: 1.2rem 5vw 2rem; max-width: 35rem; align-content: start; }
-  .company-sky { background: radial-gradient(circle at 50% 40vw,#264876 0,transparent 53%),hsl(var(--navy)); }
+  .company-sky { background: radial-gradient(circle at 50% 40vw,#87bbf129,transparent 50%); }
   .company-dial > button { min-height: 44px; font-size: clamp(.69rem,3.35cqw,1rem); }
   .company-notes h2 { margin-bottom: .6rem; }
   .company-category { margin-bottom: .45rem; }
@@ -193,5 +202,5 @@
 }
 .dial-center h1 button {min-height:44px}
 .company-intro em {display:block;font-family:Georgia,serif;color:var(--gold);font-weight:400}
-.company-intro p {color:#e6edff;font-size:clamp(1.1rem,1.6vw,1.5rem);max-width:31ch;text-wrap:pretty;line-height:1.45}
-.company-intro .arrow-link {color:var(--gold);margin-top:1rem;min-height:46px}
+.company-intro p {color:#394963;font-size:clamp(1.1rem,1.6vw,1.5rem);max-width:31ch;text-wrap:pretty;line-height:1.45}
+.company-intro .studio-next { margin-top: 1.35rem; }

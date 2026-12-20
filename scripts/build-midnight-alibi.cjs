@@ -117,6 +117,7 @@ function page(slug, title, desc, body) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${e(title)} – Midnight Alibi</title>
   <meta name="description" content="${e(desc)}">

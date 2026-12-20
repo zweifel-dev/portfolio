@@ -1,0 +1,171 @@
+.fox-orbit-field {
+  box-sizing: border-box;
+  width: min(100%, 27rem);
+  padding: 10px 8px 18px;
+  background: radial-gradient(ellipse at 45% 40%, #26384c, #0c1120 75%);
+  color: #eaffff;
+  border-radius: 24px;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.fox-orbit-field__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.39;
+  perspective: 230cqi;
+  transform-style: preserve-3d;
+  user-select: none;
+  cursor: crosshair;
+}
+.fox-orbit-field__stage > * {
+  position: absolute;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.fox-orbit-field__track {
+  border: 1.5px solid #9ccbefa8;
+  box-shadow:
+    0 2px 0 #6082a988,
+    inset 0 0 10px #6496dc4a;
+  outline: 1px dashed #85dffe55;
+  outline-offset: 6px;
+}
+.fox-orbit-field__core {
+  width: 32%;
+  background: radial-gradient(
+    circle at 30% 18%,
+    #fff,
+    #acfff0 10%,
+    #76c6ed 27%,
+    #455dcc 43%,
+    #35287f 59%,
+    #231751 69%,
+    #85d5fd 83%
+  );
+  box-shadow:
+    0 20px 28px #09041590,
+    0 0 38px #526ec844,
+    inset -3px -4px 9px #eaafff9a;
+  font: 700 7cqi/1 system-ui;
+}
+.fox-orbit-field__icon {
+  width: 10%;
+  background: radial-gradient(circle at 35% 15%, #444f69, #171e35 70%);
+  box-shadow:
+    inset 0 1px #d0f8ff,
+    0 2px 0 #5b7b9f,
+    0 6px 10px #080a175e;
+  border: 1px solid #c2f4ff8c;
+  color: #c4ffff;
+  filter: brightness(calc(0.6 + var(--depth, 0.5) * 1.1));
+  font: 600 5.6cqi/1 system-ui;
+}
+.fox-orbit-field__icon:nth-child(even) {
+  color: #ffc998;
+}
+.fox-orbit-field__tools {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  position: relative;
+}
+.fox-orbit-field__tools button {
+  cursor: pointer;
+  border: 1px solid #69829c;
+  background: #162236;
+  padding: 0 13px;
+  min-height: 40px;
+  min-width: 40px;
+  color: #e0f3ff;
+  border-radius: 24px;
+  font: 600 14px/1 system-ui;
+}
+.fox-orbit-field__tools button:focus-visible {
+  outline: 2px solid #ffeab7;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .fox-orbit-field__stage > * {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    filter: none;
+  }
+}
+.fox-orbit-field[data-photos] {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #436159,
+    #152f31 42%,
+    #09181f 79%
+  );
+}
+.fox-orbit-field[data-photos] .fox-orbit-field__stage {
+  aspect-ratio: 1.24;
+}
+.fox-orbit-field[data-photos] .fox-orbit-field__track {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  color: #fcdf94;
+}
+.fox-orbit-field__track svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  filter: drop-shadow(0 6px 0 #fce59a66);
+}
+.fox-orbit-field[data-photos] .fox-orbit-field__icon {
+  width: 18%;
+  aspect-ratio: 1.17;
+  border-radius: 1.35cqi;
+  background: #fff8df;
+  padding: 0.82cqi;
+  box-shadow:
+    0 0.6cqi 0 #a09b88,
+    0 2cqi 5cqi #00141b88;
+  filter: brightness(calc(0.74 + var(--depth, 0.5) * 0.38));
+}
+.fox-orbit-field[data-photos] .fox-orbit-field__icon img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  padding: 0.8cqi;
+  object-fit: cover;
+  box-sizing: border-box;
+  border-radius: inherit;
+}
+.fox-orbit-field[data-photos] .fox-orbit-field__core {
+  width: 26%;
+  font:
+    italic 700 4.9cqi/1 Georgia,
+    serif;
+  color: #fff7dc;
+  background: radial-gradient(
+    circle at 32% 24%,
+    #537d78 2%,
+    #254340 28%,
+    #01181e 62%,
+    #b8b389 78%
+  );
+  box-shadow:
+    0 3cqi 6cqi #071518aa,
+    inset 0 0.4cqi 0.8cqi #ffe29599;
+}
+@media (forced-colors: active) {
+  .fox-orbit-field[data-photos] .fox-orbit-field__icon,
+  .fox-orbit-field[data-photos] .fox-orbit-field__core {
+    filter: none;
+    color: CanvasText;
+    background: Canvas;
+  }
+}

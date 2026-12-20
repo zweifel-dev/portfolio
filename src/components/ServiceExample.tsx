@@ -1,7 +1,11 @@
+import StepPanel, { StepLabel } from "./StepPanel";
+import { RangeSlider } from "./clever-fox/range-slider";
+import { usePanelHeight } from "@/hooks/usePanelHeight";
 import { useState, type ReactNode } from "react";
 import FoxtrailExample from "./FoxtrailExample";
 import type { Service } from "@/lib/services";
 import Choice from "./Choice";
+import { RippleButton } from "./clever-fox/ripple-button";
 import { Accuracy } from "./method/MeasurementLab";
 import MaturityList from "./method/MaturityList";
 import { AlibiPreview } from "./ProductPreviews";
@@ -21,33 +25,40 @@ function Example({ title, label, children, controls }: { title: ReactNode; label
 
 function BuildExample() {
   const [stage, select] = useState(0);
+  const panel = usePanelHeight(stage);
   const [cleared, setCleared] = useState(false);
   return (
-    <div className="build-preview">
+    <div className="build-preview" ref={panel}>
       <Choice label="From idea to game" items={["Idea", "Prototype", "Game"]} current={stage} onChange={select} />
-      <div key={stage} className="scene-in mt-4">
-        {stage === 0 && (
-          <div className="build-sketch">
-            <p className="eyebrow">Midnight Alibi</p>
-            <strong>Who was in the library at nine?</strong>
-            <div className="sketch-board" aria-hidden="true">
-              {["Ada", "Basil", "Clara"].map(name => (
-                <div key={name}><span>{name[0]}</span>{name}</div>
-              ))}
+      <div className="mt-4">
+        <StepPanel step={stage}>
+          {stage === 0 && (
+            <div className="build-sketch">
+              <p className="eyebrow">Midnight Alibi</p>
+              <strong>Who was in the library at nine?</strong>
+              <div className="sketch-board" aria-hidden="true">
+                {["Ada", "Basil", "Clara"].map(name => (
+                  <div key={name}><span>{name[0]}</span>{name}</div>
+                ))}
+              </div>
+              <RippleButton emphasis="quiet" className="example-next" data-preview="prototype" onClick={() => select(1)}>Try the first version →</RippleButton>
             </div>
-            <button type="button" className="arrow-link" onClick={() => select(1)}>Try the first version →</button>
-          </div>
-        )}
-        {stage === 1 && (
-          <div className="build-prototype">
-            <p className="eyebrow">One clue</p>
-            <strong>Basil was in the garden at nine.</strong>
-            <label><input type="checkbox" checked={cleared} onChange={e => setCleared(e.target.checked)} /> Rule out Basil</label>
-            <p aria-live="polite">{cleared ? "That leaves Ada and Clara." : "Three suspects left."}</p>
-            <button type="button" className="arrow-link" onClick={() => select(2)}>Try the game →</button>
-          </div>
-        )}
-        {stage === 2 && <AlibiPreview />}
+          )}
+          {stage === 1 && (
+            <div className="build-prototype">
+              <p className="eyebrow">One clue</p>
+              <strong>Basil was in the garden at nine.</strong>
+              <label><input type="checkbox" checked={cleared} onChange={e => setCleared(e.target.checked)} /> Rule out Basil</label>
+              <div aria-live="polite">
+                <StepPanel step={Number(cleared)}>
+                  <p>{cleared ? "That leaves Ada and Clara." : "Three suspects left."}</p>
+                </StepPanel>
+              </div>
+              <RippleButton emphasis="quiet" className="example-next" onClick={() => select(2)}>Try the game →</RippleButton>
+            </div>
+          )}
+          {stage === 2 && <AlibiPreview />}
+        </StepPanel>
       </div>
     </div>
   );
@@ -55,11 +66,14 @@ function BuildExample() {
 
 function PilotExample() {
   const [view, select] = useState(0);
+  const panel = usePanelHeight(view);
   return (
-    <div>
+    <div ref={panel}>
       <Choice label="AI pilot" items={["Agent access", "Sample results"]} current={view} onChange={select} />
-      <div key={view} className="mt-4 scene-in">
-        {view === 0 ? <MaturityList /> : <FoxtrailExample showLink />}
+      <div className="mt-4">
+        <StepPanel step={view}>
+          {view === 0 ? <MaturityList /> : <FoxtrailExample showLink />}
+        </StepPanel>
       </div>
     </div>
   );
@@ -70,7 +84,9 @@ function CostExperiment() {
   const [rework, setRework] = useState(15);
   const hourly = 60;
   const manual = 120 * hourly / 60;
-  const assisted = (60 + rework) * hourly / 60 + 10;
+  const toolCost = 10;
+  const assisted = (60 + rework) * hourly / 60 + toolCost;
+  const breakEven = (manual - toolCost) * 60 / hourly - 60;
   const scale = Math.max(manual, assisted);
   return (
     <div className="lab-cost">
@@ -80,11 +96,16 @@ function CostExperiment() {
           <i><span style={{ width: `${100 * value / scale}%` }} /></i>
         </div>
       ))}
-      <label>Rework with AI <b>{rework} min</b>
-        <input type="range" min="0" max="120" step="5" value={rework} aria-label="Rework with AI"
-          onChange={event => setRework(event.target.valueAsNumber)} />
-      </label>
-      <output>{assisted === manual ? "Break-even" : `$${Math.abs(manual-assisted)} ${assisted < manual ? "less" : "more"} with AI`}</output>
+      <RangeSlider label="Rework with AI" max={120} step={5} value={rework} unit=" min"
+        onChange={event => setRework(event.target.valueAsNumber)} />
+      <div className="lab-result">
+        <output><span className="value-change" key={rework}>
+          {assisted === manual ? "Break-even" : `$${Math.abs(manual-assisted)} ${assisted < manual ? "less" : "more"} with AI`}
+        </span></output>
+        <RippleButton className="studio-ripple" data-preview="break-even" onClick={() => setRework(rework === breakEven ? 15 : breakEven)}>
+          <StepLabel labels={["Find break-even", "Reset example"]} index={Number(rework === breakEven)} />
+        </RippleButton>
+      </div>
       <p className="mt-3 text-sm text-slate-300">One completed task at $60/hour. Two hours without AI, or one hour with AI plus $10 in tool costs and any rework.</p>
     </div>
   );

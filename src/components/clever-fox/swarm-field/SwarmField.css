@@ -1,0 +1,13 @@
+.fox-optic--swarm .fox-optic-cover {
+  background:
+    radial-gradient(circle, #95d6e3 1px, transparent 2px) 0 0/19px 23px,
+    radial-gradient(circle, #fbb279 1px, transparent 2px) 12px 5px/35px 31px,
+    #101927;
+  background-position:
+    var(--left) 0,
+    0 var(--left);
+  clip-path: inset(0 0 var(--left) 0);
+}
+.fox-optic--swarm .fox-optic-cover strong {
+  letter-spacing: calc((1 - var(--phase)) * 0.28em);
+}

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Portrait from "@/components/Portrait";

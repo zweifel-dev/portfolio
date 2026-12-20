@@ -1,0 +1,21 @@
+.fox-workshop--02 .fox-workshop-cover {
+  display: none;
+}
+.fox-workshop--02 {
+  background:
+    repeating-linear-gradient(90deg, #ffffff13 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(#ffffff13 0 1px, transparent 1px 24px), #2d4a44;
+}
+.fox-workshop--02[data-renderer='overlay'] .fox-workshop-source {
+  transform: rotate(calc(9deg * (1 - var(--phase))))
+    scale(calc(0.58 + var(--phase) * 0.42));
+  box-shadow:
+    0 0 0 14px #fff2d9,
+    0 20px 40px #0009;
+}
+.fox-workshop--02[data-effect='architect'] {
+  background-color: #235989;
+}
+.fox-workshop--02[data-effect='scrapbook'] {
+  background-color: #ab764f;
+}

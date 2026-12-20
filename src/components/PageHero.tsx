@@ -13,10 +13,10 @@ interface PageHeroProps {
 
 const PageHero = ({ eyebrow, title, lead, children, aside, className }: PageHeroProps) => (
   <section className={cn("hero-band", className)}>
-    <div className="page-container relative flex items-center justify-between gap-6 py-10 lg:min-h-64 lg:py-12">
+    <div className="studio-banner page-container relative flex items-center justify-between gap-6 py-10">
       <div className="relative z-10 max-w-3xl">
         {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-        <h1 className="hero-title">{title}</h1>
+        <h1 className="hero-title" key={title}>{title}</h1>
         {lead && <p className="hero-lead mt-4">{lead}</p>}
         {children && <div className="mt-6 flex flex-wrap items-center gap-3">{children}</div>}
       </div>

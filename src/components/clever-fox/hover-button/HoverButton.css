@@ -1,0 +1,201 @@
+.fox-button.fox-hover {
+  --fox-hover-light: #8ef8dd;
+  --fox-hover-ink: #092b2a;
+  --fox-hover-tip: 0px;
+  --fox-hover-open: 0;
+  --fox-hover-angle: 0deg;
+  --fox-hover-inset: 0.54em;
+  --fox-hover-flare: -135%;
+  --fox-hover-dot: 1;
+  --fox-hover-duration: 360ms;
+  --fox-hover-ease: cubic-bezier(0.28, 0.82, 0.32, 1);
+  border-radius: var(--fox-radius-pill, 99rem);
+  padding-block: 0.36em;
+  padding-inline-start: 1.35em;
+  padding-inline-end: 0.43em;
+  -webkit-tap-highlight-color: transparent;
+}
+.fox-button.fox-hover[data-emphasis='primary'] {
+  --fox-button-face: #162137;
+  --fox-button-hover: #101c32;
+  --fox-button-edge: #445677;
+  --fox-button-depth: 0 1px 3px #0d162a30, 0 9px 18px -10px #152f5ba8;
+  color: #f3f8ff;
+}
+.fox-button.fox-hover[data-emphasis='primary']::before {
+  background-image:
+    linear-gradient(165deg, #ffffff12, transparent 52%),
+    radial-gradient(ellipse at 90% 0%, #86ffdf26, transparent 62%);
+}
+.fox-button.fox-hover::after {
+  display: none;
+}
+.fox-button.fox-hover:active {
+  --fox-button-travel: 0px;
+}
+.fox-hover .fox-button__content {
+  gap: 0.75em;
+  min-inline-size: 0;
+}
+.fox-hover__label {
+  min-inline-size: 0;
+  text-wrap: balance;
+}
+.fox-hover__indicator {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  flex: none;
+  width: 3.5em;
+  height: 2.5em;
+  color: var(--fox-hover-ink);
+}
+.fox-hover__track {
+  position: absolute;
+  inset: 0.04em var(--fox-hover-inset);
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 99rem;
+  background: var(--fox-hover-light);
+  box-shadow:
+    inset 0 1px #ffffffbd,
+    inset 0 -2px 3px #06574430,
+    0 1px 5px #0c1f3138;
+}
+.fox-hover__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    #ffffffa6 50%,
+    transparent 70%
+  );
+  transform: translateX(var(--fox-hover-flare));
+}
+.fox-hover__indicator svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fox-hover__indicator:dir(rtl) {
+  transform: scaleX(-1);
+}
+/* Some CSS transforms compile :dir() to language checks. Respect explicit
+   direction changes even when a nested control keeps the page language. */
+@scope ([dir='rtl']) to ([dir]) {
+  .fox-button__content .fox-hover__indicator {
+    transform: scaleX(-1);
+  }
+}
+@scope ([dir='ltr']) to ([dir]) {
+  .fox-button__content .fox-hover__indicator {
+    transform: none;
+  }
+}
+.fox-hover__dot {
+  transform-origin: 28px 20px;
+  transform: translateX(calc(-1 * var(--fox-hover-tip)))
+    scale(var(--fox-hover-dot));
+}
+.fox-hover__shaft {
+  transform-origin: 28px 20px;
+  transform: scaleX(var(--fox-hover-open));
+  opacity: var(--fox-hover-open);
+}
+.fox-hover__head {
+  transform: translateX(var(--fox-hover-tip));
+}
+.fox-hover__wing {
+  transform-origin: 28px 20px;
+  transform: rotate(var(--fox-hover-angle)) scaleX(var(--fox-hover-open));
+}
+.fox-hover__wing:last-child {
+  transform: rotate(calc(-1 * var(--fox-hover-angle)))
+    scaleX(var(--fox-hover-open));
+}
+.fox-button.fox-hover[data-indicator='chevron'] {
+  --fox-hover-tip: 3px;
+  --fox-hover-angle: 45deg;
+  --fox-hover-dot: 0;
+}
+.fox-hover[data-indicator='chevron'] .fox-hover__wing {
+  transform: rotate(var(--fox-hover-angle))
+    scaleX(calc(0.75 + 0.25 * var(--fox-hover-open)));
+}
+.fox-hover[data-indicator='chevron'] .fox-hover__wing:last-child {
+  transform: rotate(calc(-1 * var(--fox-hover-angle)))
+    scaleX(calc(0.75 + 0.25 * var(--fox-hover-open)));
+}
+
+/* All parts share one pair of endpoints. CSS can reverse the travel even
+   if focus changes while the point and tail are still separating. */
+.fox-button.fox-hover:enabled:not([aria-disabled='true']):is(
+    :focus-visible,
+    :active
+  ) {
+  --fox-hover-tip: 14px;
+  --fox-hover-open: 1;
+  --fox-hover-angle: 42deg;
+  --fox-hover-inset: 0em;
+  --fox-hover-dot: 0.3;
+  --fox-hover-flare: 135%;
+  --fox-hover-ease: cubic-bezier(0.24, 1.45, 0.32, 1);
+  --fox-hover-duration: 490ms;
+}
+@media (hover: hover) {
+  .fox-button.fox-hover:enabled:not([aria-disabled='true']):hover {
+    --fox-hover-tip: 14px;
+    --fox-hover-open: 1;
+    --fox-hover-angle: 42deg;
+    --fox-hover-inset: 0em;
+    --fox-hover-dot: 0.3;
+    --fox-hover-flare: 135%;
+    --fox-hover-ease: cubic-bezier(0.24, 1.45, 0.32, 1);
+    --fox-hover-duration: 490ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-hover__track {
+    transition: inset var(--fox-hover-duration) var(--fox-hover-ease);
+  }
+  .fox-hover__track::after {
+    transition: transform 540ms cubic-bezier(0.5, 0.03, 0.18, 1);
+  }
+  .fox-hover__shaft,
+  .fox-hover__dot,
+  .fox-hover__head,
+  .fox-hover__wing {
+    transition:
+      transform var(--fox-hover-duration) var(--fox-hover-ease),
+      opacity 120ms;
+  }
+  .fox-button.fox-hover:active .fox-hover__indicator {
+    scale: 0.92;
+    transition: scale 65ms ease-out;
+  }
+  .fox-hover__indicator {
+    transition: scale 360ms cubic-bezier(0.24, 1.8, 0.3, 1);
+  }
+}
+@media (forced-colors: active) {
+  .fox-button.fox-hover[data-emphasis] {
+    --fox-hover-light: ButtonFace;
+    --fox-hover-ink: ButtonText;
+    color: ButtonText;
+  }
+  .fox-hover__track {
+    border: 1px solid ButtonText;
+  }
+  .fox-hover__track::after {
+    display: none;
+  }
+}
+@media (hover: none) {
+  .fox-hover:active .fox-hover__indicator,
+  .fox-hover:active .fox-hover__indicator * {
+    transition-duration: 0s;
+  }
+}

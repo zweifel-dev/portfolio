@@ -1,27 +1,19 @@
+import StudioButton from "./StudioButton";
+import { usePanelHeight } from "@/hooks/usePanelHeight";
+import { Tabs } from "./clever-fox/tabs";
 import { useState } from "react";
-import { ArrowUpRight, ChartNoAxesColumn, GitPullRequest, GitCommitHorizontal, CircleDot, Rocket, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ChartNoAxesColumn, GitPullRequest, ArrowRight } from "lucide-react";
+import { changes, metrics, traceLabels } from "@/lib/foxtrail";
 import Choice from "./Choice";
-
-// Foxtrail's public October sample. Both bars share a zero baseline and the same scale.
-const metrics = [
-  { name: "Time", label: "Median time to production", result: "2.5 days sooner", values: [4, 6.5], format: (n: number) => n + " days" },
-  { name: "Cost", label: "Estimated cost per success", result: "27.8% lower", values: [125, 173.08], format: (n: number) => "$" + n.toFixed(2) },
-  { name: "Success", label: "Successful deliveries", result: "5.6 points higher", values: [92.3, 86.7], format: (n: number) => n + "%", max: 100 },
-];
-
-const changes = [
-  { label: "Ticket", icon: CircleDot, title: "A receipt went missing", detail: "Customers who paid with store credit didn’t get a receipt." },
-  { label: "Code", icon: GitCommitHorizontal, title: "One change to checkout", detail: "Send the receipt when the order is paid, even if no card was charged." },
-  { label: "Review", icon: GitPullRequest, title: "One more test", detail: "The reviewer asked for a test with both store credit and a card." },
-  { label: "Deploy", icon: Rocket, title: "The fix is live", detail: "Both tests passed. The release links back to the original ticket." },
-];
+import StepPanel, { StepLabel } from "./StepPanel";
 
 function ChangeTrace() {
   const [step, setStep] = useState(0);
   const change = changes[step];
+  const content = usePanelHeight(step);
   const next = (step + 1) % changes.length;
   return (
-    <div className="change-trace panel-in">
+    <div className="change-trace">
       <div className="change-path" role="group" aria-label="Follow a sample change">
         <div className="change-line"><span style={{ transform: `scaleX(${step / (changes.length - 1)})` }} /></div>
         {changes.map(({ label, icon: Icon }, i) => (
@@ -30,59 +22,73 @@ function ChangeTrace() {
           </button>
         ))}
       </div>
-      <div aria-live="polite">
-        <div className="panel-in" key={step}>
+      <div ref={content} aria-live="polite">
+        <StepPanel step={step}>
           <strong>{change.title}</strong>
           <p>{change.detail}</p>
-        </div>
+        </StepPanel>
       </div>
-      <button className="trace-next" type="button" onClick={() => setStep(next)}>
-        {next ? `Next · ${changes[next].label}` : "Back to ticket"} <ArrowRight size={16} />
-      </button>
+      <StudioButton className="trace-next" type="button" onClick={() => setStep(next)}>
+        <StepLabel labels={traceLabels} index={next} /> <ArrowRight size={16} />
+      </StudioButton>
     </div>
   );
 }
 
-export default function FoxtrailExample({ showLink = false }: { showLink?: boolean }) {
-  const [trace, setTrace] = useState(false);
-  const [index, select] = useState(0);
+function MetricBody({ index }: { index: number }) {
   const metric = metrics[index];
   const max = metric.max ?? Math.max(...metric.values);
   const [amount, ...unit] = metric.result.split(" ");
-
   return (
-    <div className="fox-panel" data-product="ft">
+    <div className="metric-body" aria-live="polite" aria-atomic="true">
+      <StepPanel step={index}>
+        <div className="metric-heading">
+          <p>{metric.label}</p>
+          <div className="metric-result"><strong>{amount}</strong> {unit.join(" ")}</div>
+        </div>
+      </StepPanel>
+      {["With AI", "Without AI"].map((name, i) => (
+        <div key={name} className="metric-lane">
+          <div><span>{name}</span><strong key={index} className="value-change">{metric.format(metric.values[i])}</strong></div>
+          <div className="metric-track">
+            <span className="metric-bar" style={{ width: `${100 * metric.values[i] / max}%` }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function FoxtrailExample({ showLink = false, tabs = false }: { showLink?: boolean; tabs?: boolean }) {
+  const [trace, setTrace] = useState(false);
+  const [index, select] = useState(0);
+  const panelRef = usePanelHeight(trace ? "trace" : index);
+  const names = metrics.map(m => m.name);
+  return (
+    <div ref={panelRef} className="fox-panel" data-product="ft">
       <div className="fox-top">
         {showLink ? (
           <a href="https://foxtrail.tech" target="_blank" rel="noopener noreferrer">
             <img src="/brand/foxtrail.png" alt="" width={27} height={27} />Foxtrail <ArrowUpRight size={14} />
           </a>
         ) : <span>Sample data</span>}
-        <button type="button" data-preview="trace" onClick={() => setTrace(!trace)} aria-pressed={trace}>
+        <StudioButton type="button" data-preview="trace" onClick={() => setTrace(!trace)} aria-pressed={trace}>
           {trace ? <ChartNoAxesColumn size={16} /> : <GitPullRequest size={16} />}
           {trace ? "Compare deliveries" : "Trace a change"}
-        </button>
+        </StudioButton>
       </div>
       {showLink && <span className="text-xs text-slate-300">Sample data</span>}
-      {trace ? <ChangeTrace /> : (
-        <>
-          <div className="metric-body" aria-live="polite" aria-atomic="true">
-            <div className="metric-heading" key={metric.name}>
-              <p>{metric.label}</p>
-              <div className="metric-result"><strong>{amount}</strong> {unit.join(" ")}</div>
-            </div>
-            {["With AI", "Without AI"].map((name, i) => (
-              <div key={name} className="metric-lane">
-                <div><span>{name}</span><strong>{metric.format(metric.values[i])}</strong></div>
-                <div className="metric-track">
-                  <span className="metric-bar" style={{ width: `${100 * metric.values[i] / max}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <Choice label="Compare delivery metrics" items={metrics.map(m => m.name)} current={index} onChange={select} />
-        </>
-      )}
+      <StepPanel step={Number(trace)}>
+        {trace ? <ChangeTrace /> : tabs ? (
+          <Tabs label="Compare delivery metrics" value={index} onChange={select}
+            items={names.map((label, value) => ({ label, value, panel: <MetricBody index={value} /> }))} />
+        ) : (
+          <>
+            <MetricBody index={index} />
+            <Choice label="Compare delivery metrics" items={names} current={index} onChange={select} />
+          </>
+        )}
+      </StepPanel>
     </div>
   );
 }

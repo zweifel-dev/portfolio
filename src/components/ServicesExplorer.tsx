@@ -1,7 +1,7 @@
 import Link from "@/components/PageLink";
-import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import GuidePreview from "./GuidePreview";
 import { featuredGuide, type Service } from "@/lib/services";
-import { methodPath } from "@/lib/guides";
 import ServiceDrawing from "./ServiceDrawing";
 import Scene from "./Scene";
 import ServiceExample from "./ServiceExample";
@@ -58,7 +58,7 @@ export default function ServicesExplorer({ service, index }: { service: Service;
               <summary>{example.exercise}</summary>
               <ServiceExample service={service} preview />
             </details>
-            <Link to={methodPath(guide.slug)}><BookOpen size={18} />{guide.title}<ArrowUpRight size={17} /></Link>
+            <GuidePreview guide={guide} />
           </div>
         </div>
       </Scene>

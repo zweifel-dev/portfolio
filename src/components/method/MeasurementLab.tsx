@@ -1,3 +1,5 @@
+import { usePanelHeight } from "@/hooks/usePanelHeight";
+import { RangeSlider } from "../clever-fox/range-slider";
 import { useState } from "react";
 import AgentReturns from "./AgentReturns";
 import "@/pages/guides.css";
@@ -20,11 +22,10 @@ export function Accuracy() {
       <p>One attempt per ticket. A reviewer checks the result against the same criteria each time.</p>
       <div className="equation">p̂ = passes ÷ attempts</div>
       <div className="attempts" aria-hidden="true">{Array.from({length:samples}, (_,i) => <i key={i} data-pass={i < passes}/>)}</div>
-      <label>Tickets that passed <b>{passes} of {samples}</b>
-        <input aria-label="Tickets that passed" type="range" min="0" max={samples} value={passes} onChange={e=>setPasses(e.target.valueAsNumber)}/>
-      </label>
-      <output>{pct(p)} <small>95% Wilson interval · {pct(Math.max(0, midpoint-margin))} to {pct(Math.min(1, midpoint+margin))}</small></output>
-      <details>
+      <RangeSlider label="Tickets that passed" max={samples} value={passes} unit={` of ${samples}`}
+        onChange={e => setPasses(e.target.valueAsNumber)} />
+      <output><span className="value-change" key={passes}>{pct(p)} <small>95% Wilson interval · {pct(Math.max(0, midpoint-margin))} to {pct(Math.min(1, midpoint+margin))}</small></span></output>
+      <details className="disclosure">
         <summary>How much uncertainty is left?</summary>
         <p>With only 20 independent, comparable tickets the range is wide. Repeating the same ticket 20 times measures something different.</p>
         <div className="equation">CI = (p̂ + z²/(2N) ± z√(p̂(1 − p̂)/N + z²/(4N²))) / (1 + z²/N)</div>
@@ -36,6 +37,7 @@ export function Accuracy() {
 
 export function Reliability({ compact = false }: { compact?: boolean }) {
   const [steps, setSteps] = useState(5);
+  const chart = usePanelHeight<HTMLOListElement>(steps);
   const [rate, setRate] = useState(96);
   const p = rate / 100;
   const target = .85;
@@ -45,16 +47,16 @@ export function Reliability({ compact = false }: { compact?: boolean }) {
       <h3>First pass through the workflow</h3>
       <p>Start with 1,000 changes. Each must pass every step. This forecast assumes independent steps with the same pass rate.</p>
       <div className="equation">A = p<sup>n</sup> = {p.toFixed(2)}<sup>{steps}</sup></div>
-      <ol className="survival" aria-label="Expected changes still passing after each step">
+      <RangeSlider label="Required steps" min={1} max={10} value={steps} onChange={e => setSteps(e.target.valueAsNumber)} />
+      <RangeSlider label="Pass rate per step" min={50} max={100} value={rate} unit="%" onChange={e => setRate(e.target.valueAsNumber)} />
+      <ol ref={chart} className="survival" aria-label="Expected changes still passing after each step">
         {Array.from({length:steps}, (_,i) => {
           const chance = p ** (i+1);
           return <li key={i}>Step {i+1}<span><i style={{width:pct(chance)}}/></span><b>{Math.round(1000*chance)}</b></li>;
         })}
       </ol>
-      <label>Required steps <b>{steps}</b><input aria-label="Required steps" type="range" min="1" max="10" value={steps} onChange={e=>setSteps(e.target.valueAsNumber)}/></label>
-      <label>Pass rate per step <b>{rate}%</b><input aria-label="Pass rate per step" type="range" min="50" max="100" value={rate} onChange={e=>setRate(e.target.valueAsNumber)}/></label>
-      <output>{pct(p ** steps)} <small>expected to pass every step on the first try</small></output>
-      {!compact && <details>
+      <output><span className="value-change" key={p ** steps}>{pct(p ** steps)}</span> <small>expected to pass every step on the first try</small></output>
+      {!compact && <details className="disclosure">
         <summary>What would it take to reach 85%?</summary>
         <div className="equation">p = 0.85<sup>1/{steps}</sup> → {required.toFixed(2)}% per step</div>
         <p>Round up to the next hundredth of a percentage point to meet the target. With unequal or dependent steps, keep the same tickets linked throughout.</p>
@@ -80,13 +82,15 @@ function DeliveryCost() {
       <dl>
         <div><dt>Model and infrastructure · S</dt><dd>{money(spend)}</dd></div>
         <div><dt>Human time · H</dt><dd>2,008 min ÷ 60</dd></div>
-        <div><dt>Total cost</dt><dd>{money(total)}</dd></div>
-        <div><dt>Per submission · {submitted} changes</dt><dd>{money(total/submitted)}</dd></div>
+        <div><dt>Total cost</dt><dd className="value-change" key={hourly}>{money(total)}</dd></div>
+        <div><dt>Per submission · {submitted} changes</dt><dd className="value-change" key={hourly}>{money(total/submitted)}</dd></div>
       </dl>
-      <label>Hourly rate · λ <b>{money(hourly)}</b><input aria-label="Hourly rate" type="range" min="0" max="200" value={hourly} onChange={e=>setHourly(e.target.valueAsNumber)}/></label>
-      <label>Verified correct <b>{correct} of {submitted}</b><input aria-label="Verified correct" type="range" min="0" max={submitted} value={correct} onChange={e=>setCorrect(e.target.valueAsNumber)}/></label>
-      <output>{correct ? money(total/correct) : "Undefined"} <small>{correct ? "per verified correct delivery" : "No verified correct deliveries"}</small></output>
-      <details>
+      <RangeSlider label="Hourly rate · λ" aria-label="Hourly rate" max={200} value={hourly}
+        formatValue={money} onChange={e => setHourly(e.target.valueAsNumber)} />
+      <RangeSlider label="Verified correct" max={submitted} value={correct} unit={` of ${submitted}`}
+        onChange={e => setCorrect(e.target.valueAsNumber)} />
+      <output><span className="value-change" key={`${hourly}-${correct}`}>{correct ? money(total/correct) : "Undefined"}</span> <small>{correct ? "per verified correct delivery" : "No verified correct deliveries"}</small></output>
+      <details className="disclosure">
         <summary>What’s included in the cost?</summary>
         <p>$54.76 for inference and $39.26 for pipelines and hosting. Of the 2,008 human minutes, 281 are estimates. The example holds that effort fixed when you change the number of correct deliveries.</p>
         <p>Keeping unresolved work in the numerator makes its cost visible. Compare teams using the same types of changes, cost rules and observation window.</p>

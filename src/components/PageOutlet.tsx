@@ -1,20 +1,25 @@
+import { durationMs } from "@/lib/motion";
 import { Suspense, useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { restorePreview } from "@/lib/preview";
+import { FocusRing } from "./clever-fox/focus-ring";
+import { Loader } from "./clever-fox/loader";
 import PageMeta from "./PageMeta";
 
 const PageLoader = () => (
-  <div className="flex min-h-[60vh] items-center justify-center">
-    <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-primary" />
+  <div className="page-loading flex min-h-[60vh] items-center justify-center">
+    <Loader label="Loading page" size={40} delay={160} />
   </div>
 );
 
 // The current page inside a layout: sets its meta tags, starts it at the top, and shows a spinner while it loads.
-const PageOutlet = () => {
+const PageOutlet = ({ controls = true }: { controls?: boolean }) => {
+  const Main = controls ? FocusRing : "main";
   const { pathname } = useLocation();
 
   const navigation = useNavigationType();
-  const previous = useRef(pathname);
+  // A link between the company and founder sites mounts a new layout.
+  const previous = useRef(navigation === "POP" ? pathname : null);
   useLayoutEffect(() => {
     if (previous.current !== pathname) {
       previous.current = pathname;
@@ -24,21 +29,21 @@ const PageOutlet = () => {
         const tokens = getComputedStyle(document.documentElement);
         document.getElementById("main")?.animate(
           [{ opacity: .58, transform: "translateY(1rem)" }, { opacity: 1, transform: "none" }],
-          { duration: parseFloat(tokens.getPropertyValue("--motion-enter")), easing: tokens.getPropertyValue("--ease-out") },
+          { duration: durationMs(tokens.getPropertyValue("--motion-enter")), easing: tokens.getPropertyValue("--ease-out") },
         );
       }
     }
-    // The home carousel calls this when its drag and button handlers are attached.
+    // The homepage restores its own preview after the product controls mount.
     if (pathname !== "/") restorePreview();
   }, [pathname, navigation]);
 
   return (
-    <>
+    <Main id="main" className="flex-1" {...(controls && { as: "main" })}>
       <PageMeta />
       <Suspense fallback={<PageLoader />}>
         <Outlet />
       </Suspense>
-    </>
+    </Main>
   );
 };
 

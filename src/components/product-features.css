@@ -4,26 +4,6 @@
 .gallery-feature > div:first-child p { color: color-mix(in srgb,var(--type) 80%,var(--field)); max-width: 27rem; font-size: 1rem; }
 .gallery-feature a:not(.book-art) { display: inline-flex; gap: .45rem; align-items: center; min-height: 46px; margin-top: .4rem; font-weight: 550; color: var(--spot); }
 .gallery-feature a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.assistant-example { background: var(--tile); border: 1px solid #ffffff26; border-radius: 1rem; padding: clamp(.85rem,2.3vw,1.8rem); }
-.assistant-example > p { color: #d4d4d8; }
-.assistant-example > div[aria-live] { padding: 1.15rem 0; line-height: 1.45; }
-.assistant-example strong { font-size: 1.1rem; letter-spacing: -.02em; }
-.assistant-example p:not(:first-child) { color: #d4d4d8; margin-block: .4rem; font-size: .96rem; }
-.assistant-example code { font: 500 .8rem "JetBrains Mono Variable",monospace; color: var(--ft-pine); }
-.assistant-example button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: .45rem;
-  flex: 1;
-  padding-inline: .55rem;
-  min-height: 46px;
-  font-size: .9rem;
-  border-radius: .55rem;
-  transition: background-color var(--motion-enter), color var(--motion-enter);
-}
-.assistant-example button:hover { background: var(--tab); }
-.assistant-example button[aria-pressed=true] { background: var(--spot); color: var(--field); font-weight: 550; }
 .book-art {
   display: grid;
   place-items: center;

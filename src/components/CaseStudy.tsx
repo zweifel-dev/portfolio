@@ -1,5 +1,5 @@
 import StepMap, { type Step } from "@/components/StepMap";
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { StaggerContainer, StaggerItem } from "@/components/ScrollReveal";

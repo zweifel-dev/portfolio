@@ -1,0 +1,96 @@
+.fox-button.fox-ripple {
+  isolation: isolate;
+  border-radius: var(--fox-radius-pill);
+  --fox-ripple-ink: var(--fox-on-accent);
+}
+.fox-button.fox-ripple[data-emphasis='primary'] {
+  --fox-button-face: #243cc1;
+  --fox-button-edge: #4967ed;
+  --fox-button-hover: #263caf;
+  --fox-ripple-ink: #a8faff;
+  --fox-button-depth: 0 10px 32px -10px #345dfaab;
+  --fox-button-lip: inset 0 2px 2px #ffffff4a, inset 0 -4px 14px #11186488;
+  color: white;
+}
+.fox-button.fox-ripple[data-emphasis='primary']::before {
+  background-image: linear-gradient(
+    165deg,
+    #6ae9ff28,
+    transparent 50%,
+    #7300ff38
+  );
+}
+.fox-ripple:is([data-emphasis='quiet'], [data-emphasis='secondary']) {
+  --fox-ripple-ink: var(--fox-accent);
+}
+.fox-button.fox-ripple .fox-button__content {
+  position: static;
+  transform: none;
+}
+.fox-ripple__surface {
+  position: absolute;
+  inset: 1px;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--fox-ripple-ink);
+}
+.fox-button.fox-ripple::before {
+  z-index: -2;
+}
+.fox-ripple__surface i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 18%,
+    currentColor 19%,
+    transparent 22%,
+    transparent 57%,
+    currentColor 75%,
+    transparent 78%,
+    transparent 85%,
+    currentColor 98%,
+    transparent
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    #0001 15%,
+    #0003 40%,
+    #0004 77%,
+    #000a
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fox-ripple__surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      75px circle at var(--hit-x, 50%) var(--hit-y, 50%),
+      currentColor,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.32s ease;
+  }
+  .fox-ripple:enabled:hover:not([aria-disabled='true'])
+    .fox-ripple__surface::after {
+    opacity: 0.2;
+    transition-duration: 0.12s;
+  }
+  .fox-ripple:active .fox-ripple__surface {
+    transform: translateY(1.5px);
+  }
+}
+@media (forced-colors: active) {
+  .fox-button.fox-ripple[data-emphasis] {
+    color: ButtonText;
+    --fox-button-face: ButtonFace;
+    --fox-button-hover: ButtonFace;
+  }
+  .fox-ripple__surface {
+    display: none;
+  }
+}

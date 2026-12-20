@@ -1,54 +1,7 @@
 import "./product-features.css";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, FileCode2, History, SquareTerminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
-
-const questions = [
-  {
-    icon: FileCode2, label: "Code", question: "Where do we send a receipt?",
-    source: "checkout / receipts.py", answer: "send_receipt() runs when an order is marked paid.",
-  },
-  {
-    icon: BookOpen, label: "Glossary", question: "What counts as paid?",
-    source: "Team glossary / Paid", answer: "The balance is zero. A customer can pay entirely with store credit.",
-  },
-  {
-    icon: History, label: "Decisions", question: "Why did we stop waiting for a card charge?",
-    source: "Decision / Receipt timing", answer: "Orders paid with store credit never trigger a card charge. Those customers missed their receipts.",
-  },
-];
-
-function AssistantExample({ project }: { project: Project }) {
-  const [index, select] = useState(0);
-  const current = questions[index];
-  return (
-    <div className="gallery-feature">
-      <div>
-        <span className="feature-label">Coding assistants</span>
-        <h2>Code, terms and decisions</h2>
-        <p>Tracing a missing receipt through checkout.</p>
-        <a href={project.support.help}>Read the docs <ArrowUpRight size={16} /></a>
-      </div>
-      <div className="assistant-example">
-        <p className="flex items-center gap-2 text-xs"><SquareTerminal size={18} /> Sample conversation · Checkout</p>
-        <div aria-live="polite">
-          <div key={index} className="panel-in">
-            <strong>{current.question}</strong>
-            <p>{current.answer}</p>
-            <code>{current.source}</code>
-          </div>
-        </div>
-        <div role="group" aria-label="Ask about the checkout example" className="flex flex-wrap gap-1">
-          {questions.map(({ icon: Icon, label }, i) => (
-            <button key={label} type="button" onClick={() => select(i)} data-preview={label} aria-pressed={index === i}>
-              <Icon size={16} />{label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function PuzzleBook() {
   return (
@@ -106,7 +59,6 @@ function FloorArea() {
 }
 
 export default function ProductFeatures({ project }: { project: Project }) {
-  if (project.slug === "foxtrail") return <AssistantExample project={project} />;
   if (project.slug === "midnight-alibi") return <PuzzleBook />;
   return <FloorArea />;
 }

@@ -1,13 +1,26 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import Link from "@/components/PageLink";
+import { PreviewLink } from "./clever-fox/preview-link";
+import { usePageClick } from "@/hooks/usePageClick";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { activeProjects, productAt, productPath } from "@/lib/projects";
+import { activeProjects, productAt, productPath, type Project } from "@/lib/projects";
+
+function ProductPreview({ project, selected, close }: { project: Project; selected: boolean; close: () => void }) {
+  const to = productPath(project);
+  const onClick = usePageClick({ to, onClick: close });
+  return (
+    <PreviewLink href={to} onClick={onClick} src={project.art.image} current={selected}>
+      {project.name}
+    </PreviewLink>
+  );
+}
 
 export default function ProductsMenu({ onSelect }: { onSelect?: () => void }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const { pathname, key } = useLocation();
   const product = productAt(pathname);
+  const select = () => { disclosure.current.open = false; onSelect?.(); };
 
   useEffect(() => {
     const menu = disclosure.current;
@@ -16,10 +29,10 @@ export default function ProductsMenu({ onSelect }: { onSelect?: () => void }) {
       if (menu.open && !menu.contains(event.target as Node)) close();
     };
     const desktop = matchMedia("(min-width: 900px)");
-    close();
     document.addEventListener("pointerdown", outside);
     desktop.addEventListener("change", close);
     return () => {
+      close();
       document.removeEventListener("pointerdown", outside);
       desktop.removeEventListener("change", close);
     };
@@ -48,9 +61,11 @@ export default function ProductsMenu({ onSelect }: { onSelect?: () => void }) {
       }}>
       <summary>Products <ChevronDown size={16} aria-hidden="true" /></summary>
       <div className="product-links">
-        {activeProjects.map(p => (
+        {activeProjects.map(p => product?.colors === "ma" ? (
+          <ProductPreview key={p.slug} project={p} selected={product === p} close={select} />
+        ) : (
           <Link key={p.slug} to={productPath(p)} aria-current={product === p ? "page" : undefined}
-            onClick={() => { disclosure.current.open = false; onSelect?.(); }}>
+            onClick={select}>
             <img src={p.art.image} width="38" height="38" alt="" />
             <span>{p.name}<small>{p.category}</small></span>
             <ArrowUpRight size={17} aria-hidden="true" />

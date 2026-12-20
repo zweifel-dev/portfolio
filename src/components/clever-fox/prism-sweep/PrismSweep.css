@@ -1,0 +1,18 @@
+.fox-optic--prism .fox-optic-cover {
+  background: linear-gradient(
+    115deg,
+    #18243d 30%,
+    #f6747f99,
+    #ffc47799,
+    #84eaeaab,
+    #b692ee99,
+    #1b2846 70%
+  );
+  background-size: 240% 100%;
+  background-position: var(--left) 0;
+}
+.fox-optic--prism .fox-optic-cover strong {
+  text-shadow:
+    -0.055em 0 #c6486b,
+    0.06em 0 #3177d4;
+}

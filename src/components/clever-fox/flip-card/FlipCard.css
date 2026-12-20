@@ -1,0 +1,127 @@
+.fox-turn {
+  position: relative;
+  isolation: isolate;
+  width: min(90%, 20rem);
+  border-radius: 18px;
+  perspective: 1100px;
+  font: 500 0.9rem/1.4 var(--fox-font-sans);
+}
+.fox-turn__key {
+  appearance: none;
+  display: block;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.fox-turn__key svg {
+  position: absolute;
+  bottom: 13px;
+  right: 13px;
+  width: 22px;
+  height: 22px;
+  padding: 9px;
+  border-radius: 50%;
+  background: #101d31;
+  color: #ecfcff;
+  border: 1px solid #fff8;
+  box-shadow: 0 2px 6px #06132855;
+}
+.fox-turn__key:focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: 5px;
+}
+.fox-turn__key:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.fox-turn__plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  border-radius: inherit;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(52px * var(--lift))) rotateY(var(--angle))
+    rotateX(calc(-6deg * var(--arc)));
+}
+.fox-turn__face {
+  position: relative;
+  grid-area: 1/1;
+  border-radius: inherit;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--fox-surface);
+  color: var(--fox-text);
+  backface-visibility: hidden;
+  transform: translateZ(2px);
+  overflow-wrap: anywhere;
+  user-select: none;
+  box-shadow:
+    0 2px 1px #0f1a3144,
+    calc(-22px * var(--arc)) calc(12px + var(--lift) * 15px) 24px -10px
+      #0a173c66;
+}
+.fox-turn__face[data-side='back'] {
+  transform: rotateY(180deg) translateZ(2px);
+}
+.fox-turn__face::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: var(--lift);
+  background: linear-gradient(
+    108deg,
+    #12163280,
+    transparent 36%,
+    #fff8 49%,
+    transparent 53%,
+    #231a3b77
+  );
+  background-size: 200% 100%;
+  background-position: calc(50% + var(--arc) * 47%) 0;
+}
+.fox-turn__face[aria-hidden='false']
+  :is(a, button, input, select, textarea, summary, [tabindex]) {
+  pointer-events: auto;
+}
+.fox-turn__plate::before,
+.fox-turn__plate::after {
+  content: '';
+  position: absolute;
+  top: 6%;
+  height: 88%;
+  width: 4px;
+  left: -2px;
+  transform: rotateY(90deg);
+  background: linear-gradient(#f2e9d0, #58687c);
+}
+.fox-turn__plate::after {
+  left: auto;
+  right: -2px;
+}
+.fox-turn__key {
+  z-index: 0;
+}
+.fox-turn__key svg {
+  z-index: 2;
+}
+.fox-turn[data-pulling='true'] .fox-turn__key {
+  cursor: grabbing;
+}
+@media (forced-colors: active) {
+  .fox-turn__face {
+    border: 1px solid CanvasText;
+  }
+  .fox-turn__key svg {
+    border-color: ButtonText;
+  }
+}

@@ -1,5 +1,7 @@
+import StepPanel from "@/components/StepPanel";
+import { usePanelHeight } from "@/hooks/usePanelHeight";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowDown, ArrowRight, Bot, Database, GitMerge, UserCheck } from "lucide-react";
 import Choice from "@/components/Choice";
 import { Button } from "@/components/ui/button";
@@ -42,6 +44,7 @@ function Illustration({ topic }: { topic: string }) {
 export default function Work() {
   const [current, select] = useState(0);
   const item = caseStudies[current];
+  const panel = usePanelHeight(current);
   return (
     <>
       <section className="hero-band">
@@ -51,16 +54,20 @@ export default function Work() {
           <div className="mt-6 max-w-xl">
             <Choice label="Explore case studies" items={topics} current={current} onChange={select} underline />
           </div>
-          <div className="mt-8 grid items-center gap-8 md:grid-cols-2 lg:gap-14" aria-live="polite">
-            <div key={item.to} className="panel-in">
-              <h2 className="text-balance">{item.title}</h2>
-              <div className="mt-4 flex flex-wrap gap-2">{item.tags.map(tag =>
-                <span key={tag} className="rounded-full border border-white/25 px-3 py-1 text-xs">{tag}</span>)}</div>
-              <Button asChild variant="accent" className="mt-6"><Link to={item.to}>Read the case study <ArrowRight /></Link></Button>
-            </div>
-            <div className="work-art grid min-h-64 min-w-0 grid-cols-1 items-center rounded-xl bg-card p-6 text-foreground sm:p-9">
-              <Illustration key={current} topic={topics[current]} />
-            </div>
+          <div ref={panel} className="mt-8" aria-live="polite">
+            <StepPanel step={current}>
+              <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-14">
+                <div>
+                  <h2 className="text-balance">{item.title}</h2>
+                  <div className="mt-4 flex flex-wrap gap-2">{item.tags.map(tag =>
+                    <span key={tag} className="rounded-full border border-white/25 px-3 py-1 text-xs">{tag}</span>)}</div>
+                  <Button asChild variant="accent" className="mt-6"><Link to={item.to}>Read the case study <ArrowRight /></Link></Button>
+                </div>
+                <div className="work-art grid min-h-64 min-w-0 grid-cols-1 items-center rounded-xl bg-card p-6 text-foreground sm:p-9">
+                  <Illustration topic={topics[current]} />
+                </div>
+              </div>
+            </StepPanel>
           </div>
         </div>
       </section>

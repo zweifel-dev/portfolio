@@ -1,0 +1,133 @@
+.fox-lightbox {
+  width: min(100%, 22rem);
+  color: var(--fox-text);
+  font: 500 0.88rem/1.5 var(--fox-font-sans);
+}
+.fox-lightbox__thumbnail {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.65;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  background: #172232;
+  color: white;
+  box-shadow:
+    0 2px 3px #09122144,
+    0 18px 24px -16px #091221aa;
+}
+.fox-lightbox__thumbnail:disabled {
+  cursor: default;
+}
+.fox-lightbox:has(.fox-lightbox__viewer[open]) .fox-lightbox__thumbnail {
+  opacity: 0;
+}
+.fox-lightbox__thumbnail img,
+.fox-lightbox__print img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fox-lightbox__badge,
+.fox-lightbox__close {
+  display: grid;
+  place-items: center;
+  background: #0a1023ca;
+  border: 1px solid #fff9;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  box-sizing: border-box;
+}
+.fox-lightbox__thumbnail:focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: 5px;
+}
+.fox-lightbox__legend {
+  text-align: left;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.fox-lightbox__viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: rgb(5 9 18 / calc(0.94 * var(--lift, 0)));
+  color: #fff;
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;
+  cursor: zoom-out;
+}
+.fox-lightbox__viewer::backdrop {
+  background: transparent;
+}
+.fox-lightbox__print {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow:
+    0 2px 0 #ced3dc,
+    0 5px 1px #465368,
+    0 30px 72px -10px #000c;
+}
+.fox-lightbox__print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--glint);
+  transform: translateX(var(--sweep));
+  background: linear-gradient(
+    113deg,
+    transparent 19%,
+    #c4e6ff40 36%,
+    #fff9 43%,
+    #fff2 44%,
+    transparent 70%
+  );
+}
+.fox-lightbox__close {
+  top: 14px;
+  bottom: auto;
+  cursor: pointer;
+}
+.fox-lightbox__close:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.fox-lightbox__caption {
+  position: absolute;
+  bottom: 20px;
+  inset-inline: 8%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: var(--lift);
+  text-align: center;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .fox-lightbox__thumbnail,
+  .fox-lightbox__print {
+    outline: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,8 @@
+.fox-optic--focus .fox-optic-cover {
+  background: linear-gradient(#344960, #67546d);
+  clip-path: inset(0 0 var(--left) 0);
+}
+.fox-optic--focus .fox-optic-cover strong {
+  font: italic 500 min(15cqw, 22cqh)/1 Georgia;
+  filter: blur(calc((1 - var(--phase)) * var(--energy) * 12px));
+}

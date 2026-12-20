@@ -1,4 +1,4 @@
-import { RoomPreview } from "@/components/ProductPreviews";
+import ServiceRoom from "@/components/ServiceRoom";
 import { ArrowUpRight } from "lucide-react";
 import ServiceLayout from "@/components/ServiceLayout";
 import { serviceBySlug } from "@/lib/services";
@@ -12,7 +12,7 @@ export default function SoftwareArchitecture() {
           <h2>One kitchen, two views</h2>
           <a href="https://vulpendesign.com" className="arrow-link mt-3">Open Vulpen Design <ArrowUpRight /></a>
         </div>
-        <RoomPreview />
+        <ServiceRoom />
       </section>
     </ServiceLayout>
   );

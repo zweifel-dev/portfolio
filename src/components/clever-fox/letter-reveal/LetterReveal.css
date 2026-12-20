@@ -1,0 +1,189 @@
+.fox-letter-reveal {
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fox-letter-reveal__source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: pre;
+  user-select: none;
+}
+.fox-letter-reveal__surface {
+  display: inline-block;
+  max-width: 100%;
+}
+.fox-letter-reveal__word {
+  display: inline-block;
+  max-width: 100%;
+}
+.fox-letter-reveal__cell {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.fox-letter-reveal__cell > span {
+  display: inline-block;
+  max-width: 100%;
+  transform-origin: 50% 88%;
+  text-shadow:
+    0 calc(var(--foil, 0) * 0.12em) calc(var(--foil, 0) * 0.15em)
+      rgb(44 202 255 / calc(0.85 * var(--foil, 0))),
+    0 calc(var(--foil, 0) * -0.07em) 0
+      rgb(255 112 226 / calc(0.62 * var(--foil, 0)));
+}
+.fox-letter-demo {
+  width: 100%;
+  max-width: 48rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  background: radial-gradient(ellipse at 50% 120%, #224079, #0b1426 72%);
+  color: #eefbff;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  container-type: inline-size;
+  border-radius: var(--fox-radius-lg);
+  overflow: hidden;
+  text-align: center;
+}
+.fox-letter-demo h2 {
+  margin: 0;
+  font: 650 16cqw/1.08 var(--fox-font-sans);
+  letter-spacing: -0.043em;
+}
+.fox-letter-demo p {
+  margin: 0;
+  font:
+    italic clamp(1.1rem, 5cqw, 2rem)/1.12 Georgia,
+    serif;
+  color: #afddff;
+}
+.fox-letter-demo button {
+  font: 600 0.82rem var(--fox-font-sans);
+  padding: 0.7rem 0.9rem;
+  border-radius: 36px;
+  background: #e8f8ff;
+  color: #071a36;
+  border: 0;
+  cursor: pointer;
+  min-height: 42px;
+}
+.fox-letter-demo button:focus-visible,
+.fox-letter-demo input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.fox-letter-demo label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font: 500 0.8rem var(--fox-font-sans);
+}
+.fox-letter-demo input {
+  max-width: 36cqw;
+  height: 34px;
+  accent-color: #84ddfa;
+}
+.fox-letter-demo > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.fox-letter-reveal[data-variant='generate'] .fox-letter-reveal__cell > span {
+  position: relative;
+  transform-origin: left 60%;
+  text-shadow:
+    calc(var(--foil, 0) * 0.09em) 0 0.095em
+      rgb(88 235 245 / calc(0.68 * var(--foil, 0))),
+    calc(var(--foil, 0) * -0.07em) 0 0.05em
+      rgb(255 180 110 / calc(0.58 * var(--foil, 0)));
+}
+.fox-letter-reveal[data-variant='generate']
+  .fox-letter-reveal__cell
+  > span:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent calc(var(--focus-edge) - 15%),
+    #a7fcff var(--focus-edge),
+    transparent calc(var(--focus-edge) + 13%)
+  );
+  opacity: calc(var(--foil) * 0.45);
+  filter: blur(0.12em);
+}
+.fox-letter-demo.fox-letter-demo--focus {
+  justify-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: start;
+  padding: clamp(18px, 5%, 32px);
+}
+.fox-letter-demo--focus h2 {
+  font: 700 clamp(24px, 10cqi, 48px)/1.14 var(--fox-font-sans);
+  letter-spacing: -0.04em;
+}
+.fox-letter-demo--focus > div {
+  justify-content: space-between;
+  gap: 10px;
+}
+.fox-letter-demo--focus button {
+  padding-inline: 18px;
+}
+.fox-letter-demo--focus label {
+  flex-wrap: wrap;
+}
+.fox-letter-demo--generate {
+  background: radial-gradient(ellipse at 70% 0, #224854, #0a161f 85%);
+}
+.fox-letter-reveal[data-variant='dia'] .fox-letter-reveal__cell > span {
+  transform-origin: 50% 100%;
+  text-shadow: 0 calc(var(--foil, 0) * 0.19em) calc(var(--foil, 0) * 0.21em)
+    rgb(255 194 139 / calc(0.55 * var(--foil, 0)));
+}
+.fox-letter-demo--dia {
+  background: linear-gradient(160deg, #55334b, #22172b 72%);
+  color: #fdf8ed;
+}
+.fox-letter-demo--dia h2 {
+  font:
+    italic 500 clamp(26px, 10.4cqi, 49px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.036em;
+}
+.fox-letter-demo--dia button {
+  background: #fddac7;
+  color: #3b1c30;
+}
+.fox-letter-demo--dia input {
+  accent-color: #ffc8ac;
+}
+.fox-letter-reveal[data-variant='blur'] .fox-letter-reveal__cell > span {
+  transform-origin: 50% 50%;
+  text-shadow: 0 0 calc(var(--foil, 0) * 0.33em)
+    rgb(145 172 255 / calc(0.74 * var(--foil, 0)));
+}
+.fox-letter-demo--blur {
+  background: radial-gradient(ellipse at 0 80%, #383683, #10122a 78%);
+  color: #fff;
+}
+.fox-letter-demo--blur h2 {
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  max-width: 11em;
+}
+.fox-letter-demo--blur button {
+  background: #d8ddff;
+  color: #24234e;
+}
+.fox-letter-demo--blur input {
+  accent-color: #c6d1ff;
+}

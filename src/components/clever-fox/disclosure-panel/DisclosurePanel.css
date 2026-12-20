@@ -1,0 +1,192 @@
+.fox-reveal {
+  --fox-reveal-time: 490ms;
+  --fox-reveal-curve: cubic-bezier(0.22, 0.78, 0.23, 1);
+  width: min(100%, 22rem);
+  min-width: 0;
+  position: relative;
+  font: 500 0.9rem/1.45 var(--fox-font-sans);
+  color: var(--fox-text);
+}
+.fox-reveal__key {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px 13px 18px;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: #e7f7ff;
+  background: linear-gradient(171deg, #364c63, #19283c 70%);
+  box-shadow:
+    inset 0 1px 1px #c2e7ff38,
+    inset 0 -3px 2px #07112368,
+    0 2px 3px #07142548,
+    0 8px 18px -12px #142a4b7d;
+  border: 1px solid #172a43;
+  border-radius: 15px;
+}
+.fox-reveal__label {
+  flex: 1;
+}
+.fox-reveal__summary {
+  font-size: 0.8rem;
+  color: #98f6dd;
+  font-variant-numeric: tabular-nums;
+}
+.fox-reveal__key:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.fox-reveal__key:focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: 3px;
+}
+.fox-reveal__latch {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: #0a1729;
+  box-shadow:
+    inset 0 1px 3px #050817,
+    0 1px 1px #9ec4df4d;
+}
+.fox-reveal__latch span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(
+    110deg,
+    #638492,
+    #f5ffff 35%,
+    #8aa3ad 69%,
+    #4c6378
+  );
+  box-shadow: 0 2px 3px #0008;
+  transition: transform var(--fox-reveal-time) var(--fox-reveal-curve);
+}
+.fox-reveal__latch span::after {
+  content: '';
+  display: block;
+  margin: 7px auto 0;
+  width: 12px;
+  height: 4px;
+  border-radius: 3px;
+  background: #183447;
+  box-shadow: 0 1px #effffb;
+}
+.fox-reveal[data-open='true'] .fox-reveal__latch span {
+  transform: rotate(90deg);
+}
+.fox-reveal__gate {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: 7px;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows var(--fox-reveal-time) var(--fox-reveal-curve),
+    visibility 0s var(--fox-reveal-time);
+}
+.fox-reveal[data-open='true'] .fox-reveal__gate {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.fox-reveal__cut {
+  min-height: 0;
+  overflow: hidden;
+  perspective: 740px;
+  perspective-origin: 50% 0;
+  position: relative;
+}
+.fox-reveal__tray {
+  transform-origin: 50% 0;
+  transform: rotateX(-76deg);
+  transition: transform var(--fox-reveal-time) var(--fox-reveal-curve);
+  background: var(--fox-surface);
+  border-radius: 0 0 16px 16px;
+  box-shadow: inset 0 4px 8px #1a293627;
+}
+.fox-reveal[data-open='true'] .fox-reveal__tray {
+  transform: rotateX(0);
+}
+.fox-reveal__tray::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    174deg,
+    #061838bb 0%,
+    #12294364 34%,
+    #d7fff899 50%,
+    #ffffff00 58%
+  );
+  background-size: 100% 300%;
+  background-position: 50% 0;
+  transition: background-position var(--fox-reveal-time) var(--fox-reveal-curve);
+}
+.fox-reveal[data-open='true'] .fox-reveal__tray::after {
+  background-position: 50% 100%;
+}
+.fox-reveal__content {
+  padding: 20px;
+  overflow-wrap: anywhere;
+  border-inline: 1px solid var(--fox-divider);
+}
+.fox-reveal__lip {
+  height: 9px;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(#728a9b, #354c63 32%, #193047);
+  box-shadow:
+    inset 0 -1px 1px #001528,
+    0 3px 4px #0a254644;
+}
+.fox-reveal__lip::after {
+  content: '';
+  display: block;
+  width: min(50%, 58px);
+  height: 3px;
+  position: relative;
+  top: 2px;
+  border-radius: 5px;
+  background: #16293a;
+  margin: auto;
+  box-shadow: 0 1px 1px #91b1c8a1;
+}
+.fox-reveal[data-motion='false']
+  :is(.fox-reveal__gate, .fox-reveal__tray, .fox-reveal__latch span),
+.fox-reveal[data-motion='false'] .fox-reveal__tray::after {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .fox-reveal
+    :is(.fox-reveal__gate, .fox-reveal__tray, .fox-reveal__latch span),
+  .fox-reveal .fox-reveal__tray::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .fox-reveal__latch span::after {
+    background: ButtonText;
+  }
+  .fox-reveal__lip {
+    border: 1px solid ButtonText;
+  }
+}

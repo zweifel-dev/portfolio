@@ -1,0 +1,24 @@
+.fox-workshop--05 .fox-workshop-cover {
+  background: linear-gradient(
+    0deg,
+    #f6e7c7 0 89%,
+    #2b3232 89% 94%,
+    #9eb2ac 96%,
+    #20242b
+  );
+  transform: translateY(calc(var(--phase) * 100%));
+  clip-path: none;
+  color: #9f9072;
+}
+.fox-workshop--05[data-effect='foil'] .fox-workshop-cover {
+  background: linear-gradient(120deg, #b97a37, #fcf7c2, #875420);
+}
+.fox-workshop--05[data-effect='cmyk'] .fox-workshop-cover {
+  background: linear-gradient(
+    0deg,
+    #efe9d6 85%,
+    #0183bd 85% 90%,
+    #af1361 90% 95%,
+    #e9c559 95%
+  );
+}

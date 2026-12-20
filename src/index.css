@@ -367,15 +367,6 @@ any leftover bg-gradient-* class renders as a solid color.
   }
 }
 
-/* The prerendered product list is usable without the carousel script. */
-@media (scripting: none) {
-  .product-viewport > div {
-    display: grid;
-    gap: 1rem;
-  }
-  .product-viewport * { transform: none !important; }
-}
-
 /* Static markup is replaced by React on first load. */
 [data-snapshot] * { animation: none !important; }
 

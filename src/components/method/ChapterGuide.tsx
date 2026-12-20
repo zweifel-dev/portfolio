@@ -1,3 +1,4 @@
+import { CodeBlock } from "@/components/clever-fox/code-block";
 import { useSearchParams } from "react-router-dom";
 import { approvalExamples } from "@/lib/approvalExamples";
 import StepMap, { type Step } from "@/components/StepMap";
@@ -53,7 +54,8 @@ const guides: Record<MethodSlug, { label: string; steps?: Step[] }> = {
   foundation: {
     label: "Setup",
     steps: method.foundation.map((x,i) => ({
-      name: x.name, details: [["In place", x.tagline], ["Example repository", <code className="sample-tree">{setup.slice(0,i+1).map(path => <span key={path}>{path}</span>)}</code>], ["Owner", x.suggestedOwner]],
+      name: x.name, details: [["In place", x.tagline], ["Example repository", <CodeBlock className="sample-tree"
+        language="Repository" label="Example repository paths" code={setup.slice(0, i + 1).join("\n")} highlightLines={[i + 1]} />], ["Owner", x.suggestedOwner]],
     })),
   },
   "stage-contract": {

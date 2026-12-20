@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight, Linkedin, Mail } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { personal } from "@/lib/personal";

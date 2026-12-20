@@ -1,4 +1,5 @@
 import { useId } from "react";
+import StudioButton from "./StudioButton";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -16,13 +17,13 @@ export default function Choice({ label, items, current, onChange, underline }: P
   return (
     <div role="group" aria-label={label} className={cn("flex", underline ? "border-b border-white/20" : "rounded-lg bg-muted p-1")}>
       {items.map((item, index) => (
-        <button
+        <StudioButton
           key={item}
           data-preview={`${label}-${index}`}
           type="button"
           aria-pressed={index === current}
           className={cn(
-            "relative min-h-12 flex-1 px-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm",
+            "studio-choice relative min-h-12 flex-1 px-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm",
             underline ? "text-navy-muted hover:text-white aria-pressed:text-white" : "rounded-md text-muted-foreground hover:text-foreground aria-pressed:text-foreground"
           )}
           onClick={() => onChange(index)}
@@ -41,7 +42,7 @@ export default function Choice({ label, items, current, onChange, underline }: P
             />
           )}
           <span className="relative">{item}</span>
-        </button>
+        </StudioButton>
       ))}
     </div>
   );

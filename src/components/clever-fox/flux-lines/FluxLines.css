@@ -1,0 +1,28 @@
+.fox-flux-lines {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 18rem;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 95%, #073f50, transparent 60%),
+    radial-gradient(ellipse at 0% 20%, #421132, transparent 55%), #0b0b20;
+}
+.fox-flux-lines__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  mix-blend-mode: screen;
+}
+.fox-flux-lines__layer g:last-child {
+  filter: drop-shadow(0 0 4px #94eaff);
+}
+@media (forced-colors: active) {
+  .fox-flux-lines__layer {
+    display: none;
+  }
+}

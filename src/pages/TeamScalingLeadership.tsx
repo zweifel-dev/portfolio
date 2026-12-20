@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "@/components/PageLink";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";

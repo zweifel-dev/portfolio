@@ -1,11 +1,14 @@
-import { useState, type FormEvent } from "react";
+import StepPanel from "@/components/StepPanel";
+import { usePanelHeight } from "@/hooks/usePanelHeight";
+import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { Send } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import Link from "@/components/PageLink";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import { Button } from "@/components/ui/button";
+import { Select } from "@/components/clever-fox/select";
+import { RippleButton } from "@/components/clever-fox/ripple-button";
 import { company } from "@/lib/company";
 import { inquiriesConfigured } from "@/lib/firebase-config";
 import { limits, sendInquiry, topics, type Topic } from "@/lib/inquiry";
@@ -30,6 +33,19 @@ const Contact = () => {
     setCompleted(required.filter(field => field.value.trim() && field.validity.valid).length);
   }
   const [status, setStatus] = useState<Status>({ state: "idle" });
+
+  const sent = status.state === "sent";
+  const panel = usePanelHeight(sent ? "confirmation" : status.state === "error" ? "error" : "form");
+  const confirmation = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!sent) return;
+    const message = confirmation.current;
+    message.focus({ preventScroll: true });
+    message.scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }, [sent]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -80,81 +96,80 @@ const Contact = () => {
 
       <section className="page-section-sm" data-tone="read">
         <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
-          {status.state === "sent" ? (
-            <div className="ruled-card p-8" role="status">
-              <CheckCircle2 className="h-8 w-8 text-primary" aria-hidden="true" />
-              <h2 className="mt-4">Thanks{status.name ? `, ${status.name}` : ""}. We got your message.</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">We’ll reply from {company.email}.</p>
-              <Button className="mt-6" variant="outline" onClick={() => setStatus({ state: "idle" })}>
-                Send another message
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} onInput={updateProgress} className="inquiry-form grid gap-5" aria-label="Contact form">
-              <div className="flex items-center gap-5">
-                <div className="relative mx-3 h-px flex-1 border-t border-dashed border-slate-400" aria-hidden="true">
-                  <motion.span initial={false} className="absolute -top-3 -ml-3 grid h-6 w-6 place-items-center bg-white text-primary"
-                    animate={{ left: `${100 * completed / 3}%`, rotate: completed === 3 ? -10 : 30 }}>
-                    <Send size={20} />
-                  </motion.span>
+          <div className="min-w-0 self-start" ref={panel}>
+            <StepPanel step={Number(sent)}>
+              {status.state === "sent" ? (
+                <div ref={confirmation} tabIndex={-1} className="ruled-card scroll-mt-24 p-8" role="status">
+                  <CheckCircle2 className="h-8 w-8 text-primary" aria-hidden="true" />
+                  <h2 className="mt-4">Thanks{status.name ? `, ${status.name}` : ""}. We got your message.</h2>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">We’ll reply from {company.email}.</p>
+                  <RippleButton className="mt-6" emphasis="secondary" onClick={() => {
+                    setCompleted(0);
+                    setStatus({ state: "idle" });
+                  }}>
+                    Send another message
+                  </RippleButton>
                 </div>
-                <span className="font-mono text-xs text-muted-foreground">{completed} / 3 required</span>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className={labelClass}>
-                  Name
-                  <input name="name" required maxLength={limits.name} autoComplete="name" className={field} />
-                </label>
-                <label className={labelClass}>
-                  Email
-                  <input name="email" type="email" required maxLength={limits.email} autoComplete="email" className={field} />
-                </label>
-              </div>
-              <label className={labelClass}>
-                Company or team <span className="font-normal text-muted-foreground">(optional)</span>
-                <input name="organization" maxLength={limits.organization} autoComplete="organization" className={field} />
-              </label>
-              <label className={labelClass}>
-                What's it about?
-                <select name="topic" value={topic} onChange={event => setTopic(event.target.value as Topic)} className={field}>
-                  {topics.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={labelClass}>
-                Message
-                <textarea
-                  name="body"
-                  required
-                  minLength={10}
-                  maxLength={limits.body}
-                  rows={4}
-                  className={field}
-                  placeholder={topic === "training" ? "What would you like to try in the lab?" : topic === "support" ? "Which app are you using? What happened?" : "What are you working on?"}
-                />
-              </label>
-              {/* Honeypot: hidden from people and screen readers, filled in only by bots */}
-              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label>
-                  Website
-                  <input name="website" tabIndex={-1} autoComplete="off" />
-                </label>
-              </div>
-              {status.state === "error" && (
-                <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
-                  {status.message}
-                </p>
+              ) : (
+                <form onSubmit={onSubmit} onInput={updateProgress} className="inquiry-form grid gap-5" aria-label="Contact form">
+                  <div className="flex items-center gap-5">
+                    <div className="relative mx-3 h-px flex-1 border-t border-dashed border-slate-400" aria-hidden="true">
+                      <motion.span initial={false} className="absolute -top-3 -ml-3 grid h-6 w-6 place-items-center bg-white text-primary"
+                        animate={{ left: `${100 * completed / 3}%`, rotate: completed === 3 ? -10 : 30 }}>
+                        <Send size={20} />
+                      </motion.span>
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground">{completed} / 3 required</span>
+                  </div>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className={labelClass}>
+                      Name
+                      <input name="name" required maxLength={limits.name} autoComplete="name" className={field} />
+                    </label>
+                    <label className={labelClass}>
+                      Email
+                      <input name="email" type="email" required maxLength={limits.email} autoComplete="email" className={field} />
+                    </label>
+                  </div>
+                  <label className={labelClass}>
+                    Company or team <span className="font-normal text-muted-foreground">(optional)</span>
+                    <input name="organization" maxLength={limits.organization} autoComplete="organization" className={field} />
+                  </label>
+                  <Select name="topic" label="What's it about?" variant="glide" options={topics} value={topic}
+                    onChange={event => setTopic(event.target.value as Topic)} />
+                  <label className={labelClass}>
+                    Message
+                    <textarea
+                      name="body"
+                      required
+                      minLength={10}
+                      maxLength={limits.body}
+                      rows={4}
+                      className={field}
+                      placeholder={topic === "training" ? "What would you like to try in the lab?" : topic === "support" ? "Which app are you using? What happened?" : "What are you working on?"}
+                    />
+                  </label>
+                  {/* Honeypot: hidden from people and screen readers, filled in only by bots */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label>
+                      Website
+                      <input name="website" tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </div>
+                  {status.state === "error" && (
+                    <p role="alert" className="value-change rounded-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+                      {status.message}
+                    </p>
+                  )}
+                  <div>
+                    <RippleButton type="submit" className="studio-ripple" size="lg" pending={status.state === "sending"} disabled={status.state === "sending"}>
+                      {status.state === "sending" ? "Sending…" : "Send message"}
+                    </RippleButton>
+                  </div>
+                </form>
               )}
-              <div>
-                <Button type="submit" size="lg" disabled={status.state === "sending"}>
-                  {status.state === "sending" ? "Sending…" : "Send message"}
-                </Button>
-              </div>
-            </form>
-          )}
+            </StepPanel>
+          </div>
 
           <aside className="space-y-6 self-start rounded-2xl border bg-muted px-6 py-7">
             <div>

@@ -9,7 +9,7 @@ Company site for Zweifel Tech LLC, featuring [Foxtrail](https://foxtrail.tech), 
 - **Framework:** React 18 + TypeScript
 - **Build:** Vite 5
 - **Styling:** Tailwind CSS 3 + shadcn/ui (Radix UI)
-- **Interactions** use Motion 12, Embla Carousel 8 and native HTML disclosures.
+- **Interactions** use Motion 12, Clever Fox components and native HTML disclosures. The installed Clever Fox sources and their version lock live in `src/components/clever-fox/`.
 - **Routing** uses React Router 6 with prerendered HTML for every route.
 - **Hosting:** GitHub Pages
 
@@ -47,11 +47,13 @@ src/
 
 ## Interactive pages
 
-Home starts with Zweifel Tech. Foxtrail is the first product. Changing products updates the example, artwork, guide selection, consulting links and footer. Each ring in the Foxtrail chart represents 100 agent runs. Totals come from the invoice routing and support triage rows in `public/brand/foxtrail-agents.webp`.
+The homepage and Consulting index share the cream background, waves and `DotWeave` texture from `StudioPaper`. The homepage opens with the Zweifel Tech emblem and a short introduction. The product accordion starts with Foxtrail. Selecting a product changes its illustration and description, and visitors can open a demo in the same row. The company colors, featured guides, consulting links and footer stay consistent.
 
 The AI SDLC directory at `/guides` shares its list with the chapter navigation at the existing `/method` URLs. Titles, topics and shortcuts live in `src/lib/guides.ts`. The selected topic stays in the directory URL. The seven covers in `src/components/GuideArt.tsx` appear in the directory, the reader and the homepage selection. The measurement guide includes first-pass accuracy with a Wilson interval, workflow reliability and cost per correct delivery. At `/method/measurement#rework`, `AgentReturns.tsx` compares a fresh retry with a retry that includes a failing test. Only returned tickets reach the next attempt. The sliders in `src/components/method/MeasurementLab.tsx` use illustrative data. Keep citations pointed at the public full text.
 
 Consulting and AI Lab at `/services` covers AI pilots, software design and self-guided experiments. The AI Lab keeps the existing `/services/ai-training` URL and `training` contact topic. Links such as `/services?service=ai-training` jump to the corresponding chapter. The pilot streams in `src/components/ServiceScenes.tsx` use the October cohorts from Foxtrail's public [sample report](https://foxtrail.tech/sample-report). Update the counts alongside `src/components/FoxtrailExample.tsx` when the sample changes.
+
+The Consulting index and mobile Support page use `SectionNav` with Clever Fox `PillNav` to link to sections. Keep the destination IDs and native links in the prerendered page. `ServiceRoom` adds a separate magnifier to the kitchen comparison on the homepage and consulting pages. `GlassSurface` uses HTML in canvas where supported and a CSS lens elsewhere. Press Escape to return to the previous split.
 
 Home, Products, Company and Support share `src/lib/projects.ts`. The Products menu opens one page per product at `/products/foxtrail`, `/products/midnight-alibi` and `/products/vulpen-design`. Each page has a direct link to the product and its own interactive examples. Foxtrail leads with a comparison of time, cost and delivery success with and without AI. Old `/projects` links with a product slug or view still reach the relevant example. The Company dial links each product to the company’s work.
 
@@ -61,15 +63,27 @@ The guides and personal case studies use `StepMap` for interactive walkthroughs.
 
 ## Brand and motion
 
-Company pages use navy and gold. Each product keeps its own palette in `src/index.css`, scoped to its previews in `src/showcase.css`. The colors come from Foxtrail's `web/shared/src/tokens/theme.css`, Midnight Alibi's `public/midnight-alibi/assets/site.css` and Vulpen Design's `src/ui/styles.css`. The site tests verify the rendered colors.
+Company and founder layouts opt in to `src/studio.css` with `data-studio`. The shared header keeps the brand, current route and Contact in the same places across those pages. It uses navy, gold and blue on dark sections and switches to cream with navy text on light sections. Each product keeps its own palette in `src/index.css`, scoped to its previews in `src/showcase.css`. The colors come from Foxtrail's `web/shared/src/tokens/theme.css`, Midnight Alibi's `public/midnight-alibi/assets/site.css` and Vulpen Design's `src/ui/styles.css`. The site tests verify the rendered colors.
 
-The carousel advances only on user input. Decorative motion is time-limited or tied to scrolling. Respect the system reduced-motion setting. The shared navigation follows each section’s `data-tone` and `data-label` attributes. The menu and footer styles live in `src/components/frame.css`. The guide directory and reading view use a shared navigation component and CSS view transitions where supported.
+On the homepage, `FluxLines` draws the blue and gold strands behind the emblem. `OrbitField` animates two lights around it while it is in view. The emblem and product illustrations respect the system reduced-motion setting. The shared navigation follows each section’s `data-tone` and `data-label` attributes. Shared styles live in `src/components/frame.css` and homepage styles in `src/pages/home.css`. The guide directory and reading view use a shared navigation component and CSS view transitions where supported.
+
+## Interaction coverage
+
+| Surface | Clever Fox and browser behavior |
+| --- | --- |
+| Headers, mobile menus, main content and footers | `FocusRing` follows keyboard focus. `PageLink` keeps the current page visible while an internal destination loads, shows progress on a slow request and uses a view transition where supported. External, email and skip links retain browser behavior. |
+| Plans, guide questions, support and founder disclosures | Native `details` preserve keyboard activation and prerendered links. The grid row and chevron animate in both directions where the browser supports `::details-content`. |
+| Home and demos | `Accordion`, `DisclosurePanel`, `Tabs` and `PreviewLink` handle the product rows, demos, metric views and guide previews. Escape closes the magnifier first, then the demo. |
+| Guide steps, filters, case studies and company topics | `RippleButton` and `HoverButton` provide feedback on actions. The stage markers, maturity chart and company dial retain their own selection motion. `usePanelHeight` eases changes in content height. |
+| Calculators and contact | `RangeSlider` preserves numeric and keyboard input. The room comparison keeps a full-image drag target. `Select` uses the native picker with enhanced motion where supported. Text fields keep browser autofill and validation. |
+
+`tests/interactions.spec.ts` discovers the non-product routes from the route manifest and includes the 404 page. It checks focus and activation feedback without following external links or sending messages. The site suite also exercises navigation, touch, reduced motion and interruption during transitions.
 
 ## Product imagery
 
 Run `node scripts/optimize-previews.mjs` after replacing the originals to regenerate the WebP previews in `public/brand/`. The portfolio loads the smaller files and keeps the full-size report available by link.
 
-The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data. Copy `overview.webp` and `agents.webp` as `foxtrail-dashboard.webp` and `foxtrail-agents.webp` for the homepage. The additional report still `foxtrail-tour.webp` comes from `img/tour-poster.webp` in the same public folder.
+The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img/` in the Foxtrail repository. To refresh them, copy `logo.png`, `og.png` and `overview-mobile.webp` as `foxtrail.png`, `foxtrail-overview.png` and `foxtrail-overview-mobile.webp` respectively. Use the public screenshots with sample data. Copy `overview.webp` and `agents.webp` as `foxtrail-dashboard.webp` and `foxtrail-agents.webp`. The additional report still `foxtrail-tour.webp` comes from `img/tour-poster.webp` in the same public folder. The homepage uses the responsive `foxtrail-particles` images and the matching paths in `src/components/FoxtrailArtwork.tsx`.
 
 The sample mystery uses portraits from `public/midnight-alibi/assets/suspects/` and the manor backdrop from the same game. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
 

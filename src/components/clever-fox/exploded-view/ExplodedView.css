@@ -1,0 +1,19 @@
+.fox-optic--lens .fox-optic-cover strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 62cqmin;
+  aspect-ratio: 1;
+  font-size: 14cqmin;
+  background: radial-gradient(
+    ellipse at 40% 35%,
+    #6596ba,
+    #101829 52%,
+    #8cf3eb
+  );
+  box-shadow:
+    0 0 0 1cqmin #0c1528,
+    0 0 0 2cqmin #c3cfd4,
+    0 0 0 4cqmin #213444;
+  transform: scale(calc(0.85 + var(--phase) * 0.6));
+}

@@ -14,11 +14,6 @@ export function ProductActions({ project, gallery = false }: { project: Project;
         className="spot-action inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--spot)] px-5 text-sm font-semibold">
         {label}<Icon size={18} />
       </a>
-      {project.slug === "foxtrail" && gallery ? (
-        <a href="https://foxtrail.tech/sample-report" target="_blank" rel="noopener noreferrer">
-          Sample report <ArrowUpRight size={16} />
-        </a>
-      ) : null}
       {!gallery && (
         <Link to={productPath(project)}>Inside {project.name} <ArrowRight size={16} /></Link>
       )}
