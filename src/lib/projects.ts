@@ -83,7 +83,7 @@ export const projects: Project[] = [
     slug: "vulpen-design",
     name: "Vulpen Design",
     tagline: "Draw a floor plan and see the room in 3D.",
-    description: "Explore Vulpen Design by comparing a floor plan to the furnished room in 3D, then adjust the dimensions and see the floor area change.",
+    description: "Compare a Vulpen Design floor plan with its furnished 3D view, check room dimensions and floor area, and explore file exports and team access.",
     category: "Floor-plan software",
     platforms: ["Installable web app for desktop and mobile"],
     built: [

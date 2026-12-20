@@ -61,7 +61,7 @@ export default function ProductsMenu({ onSelect }: { onSelect?: () => void }) {
       }}>
       <summary>Products <ChevronDown size={16} aria-hidden="true" /></summary>
       <div className="product-links">
-        {activeProjects.map(p => product?.colors === "ma" ? (
+        {activeProjects.map(p => product?.colors === "ma" || product?.colors === "vd" ? (
           <ProductPreview key={p.slug} project={p} selected={product === p} close={select} />
         ) : (
           <Link key={p.slug} to={productPath(p)} aria-current={product === p ? "page" : undefined}

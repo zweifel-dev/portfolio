@@ -87,6 +87,8 @@ The Foxtrail images in `public/brand/` come from `deploy/website/site/public/img
 
 The sample mystery uses portraits from `public/midnight-alibi/assets/suspects/` and the manor backdrop from the same game. The matching kitchen images in `public/brand/vulpen-plan.jpg` and `vulpen-3d.jpg` come from `src/assets/landing/plan.jpg` and `view3d.jpg` in Vulpen Design.
 
+The Vulpen Design product page pairs Clever Fox `CompareSlider` with `SegmentedControl` to show the two kitchen views. The dimensions and area are a snapshot of Vulpen's Kitchen and laundry template (verified at `c95c695`). When the sample changes, check `resolveRooms` and the project and room summaries from `buildBillOfMaterials` in Vulpen. Update `public/brand/vulpen-kitchen.svg` (one drawing unit per inch), the product images and the net areas in `src/pages/VulpenDesign.tsx` together. The 144-inch and 72-inch rooms share a 4½-inch partition and have a clear depth of 126 inches. Including both exterior walls brings the overall width to 229½ inches. The feature accordion switches drawing sheets, and Help & privacy opens the product links in place.
+
 ## Deployment
 
 Pushes to `main` trigger a GitHub Actions workflow that builds and deploys to GitHub Pages. The workflow copies `CNAME` and `.nojekyll` into the build output and generates a `404.html` for SPA routing.

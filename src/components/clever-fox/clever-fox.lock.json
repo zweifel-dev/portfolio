@@ -25,7 +25,9 @@
     "pop-up-book": "0.1.0",
     "letter-reveal": "0.1.0",
     "photo-lightbox": "0.1.0",
-    "lens": "0.1.0"
+    "lens": "0.1.0",
+    "compare-slider": "0.1.0",
+    "grid-plane": "0.1.0"
   },
   "files": {
     "_shared/tokens.css": "ed16f30f48e6514797e51778cb734bb6224bb783990688aebc73fa6793561b30",
@@ -202,6 +204,17 @@
     "lens/Lens.jsx": "c9499383c6064aa4695937be3c8ac5bba44afc2264f0ade99253463970b9527c",
     "lens/index.js": "776d4de11dae592ac26a7f7c18f17950fe8d2dc354afb1dd11c1d0036957e31f",
     "lens/README.md": "b47d609f0708e81c61b34bddac506424712479eb42ef5a9320d1e1897c805be4",
-    "lens/example.jsx": "e927e7fc6237a698e8b28cddd9641d5cddece693fa5b0709105b058c5ae7fb0f"
+    "lens/example.jsx": "e927e7fc6237a698e8b28cddd9641d5cddece693fa5b0709105b058c5ae7fb0f",
+    "compare-slider/CompareSlider.css": "302c70b3328984158f334657d5f8325427c4f718b174ad525f1b1ce40bfd7416",
+    "compare-slider/CompareSlider.jsx": "6193103c89f10e5af576cb40fbcc7727fa51ad746f677e50fb602466ecc1cb31",
+    "compare-slider/index.js": "7c71ab1fb3918bac813dc20bfdb695c09e2d4d7125a602c37289ec7156f2d7fe",
+    "compare-slider/README.md": "6a7399135b803312e0d8aa978fa6404644b2315da3746cb28ff8c5e27dd95a8a",
+    "compare-slider/example.jsx": "0e28fea242aea6ce209d491fdace1b05b02e15cca46fe577ece9933a43991e44",
+    "_shared/useCanvasMotion.js": "fd9f186b5fc9ad002a75c9bda94dc09f25c3042aee54332c5ce216507072c063",
+    "grid-plane/GridPlane.css": "3e4a0d39a14f7e0617a7dc698c29274b4f08de47fcafbdbcf06374e8e673f2a9",
+    "grid-plane/GridPlane.jsx": "77097df63e68f176869b8390c09662d67340a8935d2078b1db9b19785d2a7ee2",
+    "grid-plane/index.js": "71d0ae110ddbb111767129976fd7f37e07f4b8c68d32e64f35afc1738118cb5d",
+    "grid-plane/README.md": "1892e62bfd6cb5c1db6860c78562935acffd9e6a2db506319f63ae9fef7c92c5",
+    "grid-plane/example.jsx": "95e4b58855e064bfc402c2cf717ca51611b19448b34be8944f1a6122e9dbfd73"
   }
 }

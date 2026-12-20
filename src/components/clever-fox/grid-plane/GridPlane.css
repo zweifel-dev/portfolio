@@ -1,0 +1,78 @@
+.fox-grid-plane {
+  position: relative;
+  width: min(100%, 34rem);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0e253e;
+  container-type: inline-size;
+}
+.fox-grid-plane__surface {
+  cursor: crosshair;
+  width: 100%;
+  display: block;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.fox-grid-plane canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fox-grid-plane__copy {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  padding: 6%;
+  color: white;
+}
+.fox-grid-plane__toggle,
+.fox-grid-plane-demo button:not(.fox-grid-plane__surface) {
+  border-radius: 24px;
+  border: 1px solid #8da4bb;
+  background: #102338;
+  color: #fff;
+  font: 600 14px/1 system-ui;
+  padding: 10px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.fox-grid-plane__toggle {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+}
+.fox-grid-plane button:focus-visible,
+.fox-grid-plane-demo button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 7px #123;
+}
+.fox-grid-plane-demo {
+  max-width: 34rem;
+}
+.fox-grid-plane-demo__tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14px;
+  font: 600 14px/1.4 system-ui;
+}
+.fox-grid-plane-demo__tools label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fox-grid-plane-demo__tools input {
+  width: 100px;
+}
+@media (forced-colors: active) {
+  .fox-grid-plane__surface {
+    border: 2px solid ButtonText;
+  }
+  .fox-grid-plane__toggle {
+    border: 1px solid ButtonText;
+  }
+}

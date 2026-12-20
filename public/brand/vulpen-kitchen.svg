@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-39 -41 298.5 208" fill="none" stroke="#cfe5ff" stroke-width=".77">
+  <title>Vulpen Design kitchen and laundry, inside dimensions and overall width</title>
+  <!-- One drawing unit is one inch. Origin is the kitchen's upper left inside corner.
+       Coordinates from the Vulpen kitchen template, including its three openings. -->
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" stroke="#8bbfff" stroke-width=".38" opacity=".38"/>
+    </pattern>
+    <pattern id="wall" width="2.2" height="2.2" patternUnits="userSpaceOnUse">
+      <path d="M0 2.2L2.2 0" stroke-width=".64"/>
+    </pattern>
+    <g id="burner"><circle r="5"/><circle r="3.3"/></g>
+    <g id="washer"><rect width="27" height="31" rx="1.4"/><path d="M0 25H27"/><circle cx="22" cy="28" r="1.2"/></g>
+  </defs>
+  <rect x="-39" y="-41" width="298.5" height="208" fill="url(#grid)" stroke="none"/>
+  <!-- The 4.5 inch partition has separate inside faces at x=144 and x=148.5. -->
+  <path fill="url(#wall)" d="M-4.5 -4.5H48V0H0V126H80.25V130.5H-4.5Z
+    M84 -4.5H225V130.5H116.25V126H144V103.75H148.5V126H220.5V0H148.5V73.75H144V0H84Z"/>
+  <path d="M48 -4.5H84M48 -2.25H84M48 0H84M80.25 126H116.25M80.25 130.5H116.25
+    M148.5 103.75H178.5V102.25H148.5M116.25 126V90H114.75V126"/>
+  <path stroke-dasharray="1.3 1.3" d="M80.25 126A36 36 0 0 1 116.25 90M148.5 73.75A30 30 0 0 1 178.5 103.75"/>
+  <path d="M0 25.5H114V0M24 0V24M84 0V24M0 24H114M114 30H144M0 55H26V85H0M66 48H114V84H66Z"/>
+  <rect x="50" y="4" width="32" height="17" rx="2"/>
+  <path d="M55 5V12M220.5 98H198.5V122H220.5"/>
+  <rect x="201" y="100" width="17" height="20" rx="2"/>
+  <use href="#burner" x="6.5" y="63"/><use href="#burner" x="19.5" y="63"/>
+  <use href="#burner" x="6.5" y="77"/><use href="#burner" x="19.5" y="77"/>
+  <use href="#washer" x="149"/><use href="#washer" x="177"/>
+  <g stroke="#b2d1fa" stroke-width=".54">
+    <path d="M-26 0H-7M-26 126H-7M227.5 0H246.5M227.5 126H246.5
+      M0 -26V-7M144 -26V-7M148.5 -26V-7M220.5 -26V-7M-4.5 133V147M225 133V147"/>
+    <path d="M-4.5 143H225M-7 145.5L-2 140.5M222.5 145.5L227.5 140.5"/>
+  </g>
+  <g stroke="#f6bf0c" stroke-width=".78">
+    <path d="M-20 0V126M240.5 0V126M0 -20H144M148.5 -20H220.5"/>
+    <path d="M-22.5 2.5L-17.5 -2.5M-22.5 128.5L-17.5 123.5M238 2.5L243 -2.5M238 128.5L243 123.5
+      M-2.5 -17.5L2.5 -22.5M142 -18L146 -22M146.5 -18L150.5 -22M218 -17.5L223 -22.5"/>
+  </g>
+  <g fill="#ffcf3c" stroke="none" font-family="monospace" font-size="12" text-anchor="middle">
+    <text x="72" y="-26">12′ 0″</text>
+    <text x="184.5" y="-26">6′ 0″</text>
+    <text transform="translate(-26 63) rotate(-90)">10′ 6″</text>
+    <text transform="translate(246.5 63) rotate(90)">10′ 6″</text>
+    <text x="110.25" y="159" fill="#cfe5ff">19′ 1½″ overall</text>
+  </g>
+</svg>

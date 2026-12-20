@@ -1,0 +1,93 @@
+.fox-compare {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  box-sizing: border-box;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  width: min(100%, 29rem);
+  aspect-ratio: 1.34;
+  min-height: 136px;
+  background: #132236;
+  border-radius: 18px;
+  box-shadow: var(--fox-shadow-md);
+}
+.fox-compare:focus-visible {
+  outline: 3px solid var(--fox-focus);
+  outline-offset: 4px;
+}
+.fox-compare > * {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.fox-compare__scene > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fox-compare__wire {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 4px #71f7ff);
+}
+.fox-compare__legend {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: start;
+  padding: 12px;
+  font: 600 0.78rem/1.4 var(--fox-font-sans);
+}
+.fox-compare__legend span {
+  border: 1px solid #fffa;
+  border-radius: 16px;
+  background: #0c1b2cdb;
+  color: white;
+  padding: 4px 10px;
+  overflow-wrap: anywhere;
+}
+.fox-compare__grip {
+  inset: auto;
+  top: var(--grip);
+  left: 0;
+  translate: var(--split-x) 0;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #e7fffc;
+  color: #f4ffff;
+  background: radial-gradient(ellipse at 42% 12%, #698ca7d9, #0b233dea 65%);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 4px 14px #07172966,
+    inset 0 1px 3px #fff8;
+  backdrop-filter: blur(5px);
+}
+.fox-compare[data-motion='true'][data-grab='false'] .fox-compare__grip {
+  transition:
+    top 310ms var(--fox-ease-spring),
+    box-shadow 0.2s;
+}
+.fox-compare[data-grab='true'] .fox-compare__grip {
+  box-shadow:
+    0 0 0 6px #acfeff55,
+    0 0 19px #8eeeff88,
+    inset 0 2px 3px #fff8;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .fox-compare .fox-compare__grip {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .fox-compare__grip {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+}

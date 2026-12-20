@@ -99,10 +99,9 @@ export default function Layout() {
   const product = productAt(path);
   const base = product?.colors ?? (path === "/" ? "home" : "paper");
   const tail = product?.colors ?? "paper";
-  const cleverControls = base !== "vd";
-  // Midnight Alibi includes its help and privacy links after the final chapter.
-  const next = base === "ma" ? undefined : ending(path);
-  const FooterBody = cleverControls ? FocusRing : "div";
+  // These products include their own help and privacy sections.
+  const next = base === "ma" || base === "vd" ? undefined : ending(path);
+  const credit = <><img src={company.logo.mark.src96} alt="" width="34" height="34" loading="lazy" />{copyright()}</>;
   const footerLinks = [
     ...activeProjects.map(p => ({ path: productPath(p), label: p.name })),
     ...navItems("primary").filter(item => item.section !== "projects"),
@@ -113,9 +112,9 @@ export default function Layout() {
     <div className="company-frame flex min-h-screen flex-col bg-background" data-base={base}
       data-studio={product ? undefined : "company"} ref={frame} onClickCapture={releaseControl}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]">Skip to content</a>
-      <Navigation controls={cleverControls} initialTone={base} />
+      <Navigation initialTone={base} />
       <StudioPaper product={product?.colors}>
-        <PageOutlet controls={cleverControls} />
+        <PageOutlet />
         {path === "/" ? (
           <footer className="home-footer">
             <FocusRing className="home-wrap">
@@ -129,18 +128,18 @@ export default function Layout() {
             </FocusRing>
           </footer>
         ) : <footer className="site-end" data-tone={tail}>
-          <FooterBody className="page-container">
+          <FocusRing className="page-container">
             {next && <Link to={next[2]} className="next-page">
               <span><small>{next[0]}</small>{next[1]}</span><ArrowUpRight />
             </Link>}
             <div className="end-links">
-              <p><img src={company.logo.mark.src96} alt="" width="34" height="34" loading="lazy" />{copyright()}</p>
+              <p>{base === "vd" ? <Link to="/" className="gap-3">{credit}</Link> : credit}</p>
               <nav aria-label="Footer">
                 {footerLinks.map(l =>
-                  <Link key={l.path} to={l.path}>{l.label}</Link>)}
+                  <Link key={l.path} to={l.path} aria-current={base === "vd" && path === l.path ? "page" : undefined}>{l.label}</Link>)}
               </nav>
             </div>
-          </FooterBody>
+          </FocusRing>
         </footer>}
       </StudioPaper>
     </div>

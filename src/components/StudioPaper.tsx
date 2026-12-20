@@ -31,6 +31,14 @@ function PaperFlow() {
 }
 
 export default function StudioPaper({ product, children }: { product?: Project["colors"]; children: ReactNode }) {
+  if (product === "vd") {
+    return (
+      <>
+        <div className="vp-pattern" aria-hidden="true"><i /><i /><i /></div>
+        {children}
+      </>
+    );
+  }
   if (product === "ft") {
     return (
       <DotWeave className="ft-surface flex flex-1 flex-col" spacing={16} radius={1} color="#8fc7a6" contrast={.2}>

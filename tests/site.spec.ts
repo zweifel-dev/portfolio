@@ -421,11 +421,15 @@ test.describe("company pages", () => {
     await page.keyboard.press("Escape");
     await goToProduct("Vulpen Design");
     await expect(main.getByRole("heading", { name: "Vulpen Design" })).toBeInViewport();
-    const width = main.getByRole("slider", { name: /Width/ });
-    await width.press("End");
-    await expect(main.locator("output")).toContainText("240 sq ft");
-    await width.press("Home");
-    await expect(main.locator("output")).toContainText("96 sq ft");
+    await expect(main.getByRole("slider", { name: "Compare kitchen views" })).toBeVisible();
+    await expect(main.locator(".vp-schedule dd")).toHaveText(["126 sq ft", "63 sq ft"]);
+    await expect(main.locator(".vp-sum .fox-ticker__readout")).toHaveAttribute("data-value", "189");
+    await expect(main.locator(".vp-sum .fox-ticker__readout")).toHaveAttribute("data-running", "false");
+    await expect(main.getByText(/inside faces of the 4½″ walls/)).toBeVisible();
+    const drawing = main.getByRole("img", { name: /Overall width including three walls, 19 feet 1½ inches/ });
+    await expect(drawing).toHaveJSProperty("complete", true);
+    expect(await drawing.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(main.getByRole("slider", { name: /Width/ })).toHaveCount(0);
   });
 
   test("mobile product choices, delivery trace and interactive clues", async ({ page }) => {
