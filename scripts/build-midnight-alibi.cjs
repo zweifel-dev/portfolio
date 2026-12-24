@@ -240,7 +240,7 @@ page('how-to-play', 'How to play', 'The rules of Midnight Alibi: fill in the tim
           <thead><tr><th>Level</th><th>Suspects</th><th>A liar</th><th>Methods</th><th>Opens</th></tr></thead>
           <tbody>${levelsHtml}</tbody>
         </table>
-        <p class="note" style="margin-top: 14px">Today’s case is always open, whatever its level. From 9 November 2026 it’s Easy on weekdays and Medium at the weekend, and the Hard and Expert cases of the daily list become the Detective’s Pass collection. <em>Case Files: Volume 1</em> and the Detective’s Pass add cases to every level, and Hard and Expert still open with rank.</p>
+        <p class="note" style="margin-top: 14px">Today’s case is always open, whatever its level, and the level can change from day to day. <em>Case Files: Volume 1</em> and the Detective’s Pass add cases to every level, and the Pass also opens a collection of Hard and Expert cases. Hard and Expert still open with rank.</p>
       </div>
     </section>
 
