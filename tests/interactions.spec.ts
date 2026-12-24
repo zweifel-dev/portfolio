@@ -93,6 +93,8 @@ test("switching examples preserves the outgoing content through its fade", async
 });
 
 test("the consulting and support disclosures grow below their headings", async ({ page }) => {
+  // It opens and closes seven panels and waits for every animation.
+  test.setTimeout(60_000);
   for (const [path, selector] of [
     ["/services", ".practice-more > details > summary"],
     ["/support", ".support-card summary"],
