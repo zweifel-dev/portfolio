@@ -1,12 +1,6 @@
 /* Clever Fox UI demo. It keeps the library's own light palette on every page. */
 .ripple-preview {
-  --fox-accent: var(--project-cf-accent);
-  --fox-accent-hover: #9d3207;
-  --fox-on-accent: #fff;
   --fox-text: var(--project-cf-ink);
-  --fox-bg: #fff;
-  --fox-subtle: #ffeddf;
-  --fox-border: #91877f;
   --fox-focus: #2456b2;
   display: grid;
   gap: 1.1rem;
@@ -17,6 +11,16 @@
   border: 1px solid #48342626;
   border-radius: 1.35rem;
   box-shadow: 0 24px 54px -34px #43240c80;
+}
+/* The company pages set their own slider colors. */
+.ripple-preview[data-product] .fox-range {
+  --fox-accent: var(--project-cf-accent);
+  --fox-accent-hover: #9d3207;
+  --fox-on-accent: #fff;
+  --fox-bg: #fff;
+  --fox-subtle: #ffeddf;
+  --fox-border: #91877f;
+  --fox-focus: #2456b2;
 }
 .ripple-stage {
   display: grid;
@@ -33,6 +37,7 @@
   --fox-button-hover: #342c27;
   --fox-ripple-ink: #ff925c;
   --fox-button-depth: 0 10px 22px -8px #43240c80;
+  --fox-button-lip: inset 0 1px 2px #ffffff5e, inset 0 -3px 0 #0d0c0b;
   min-width: min(100%, 13rem);
 }
 .ripple-preview .fox-ripple.fox-button[data-emphasis="primary"]::before { background-image: none; }
@@ -50,4 +55,4 @@
 
 .wave-fox { position: relative; display: block; width: 100%; }
 .wave-fox svg { display: block; width: 100%; height: auto; }
-.wave-fox img { position: absolute; left: 50%; top: 50%; width: 23%; height: auto; translate: -50% -50%; }
+.wave-fox img { position: absolute; left: 46.875%; top: 50%; width: 21.5%; height: auto; translate: -50% -50%; }

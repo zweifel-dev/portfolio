@@ -257,7 +257,7 @@
 .home-mystery > div img { height: 100%; width: 100%; object-fit: cover; }
 .home-art-vd::before { background: var(--blueprint) 50%/cover; mask-image: radial-gradient(ellipse,black 20%,transparent 72%); opacity: .42; }
 .home-art-cf::before { background: radial-gradient(ellipse,#ffd9bd 0%,transparent 66%); }
-.home .wave-fox { width: min(100%,400px); max-height: 100%; }
+.home .wave-fox { width: auto; height: 100%; max-width: 100%; aspect-ratio: 640 / 460; }
 .home .room-model { width: min(100%,410px); max-height: 100%; color: var(--ink-blue); }
 
 /* The shared demos retain their native palettes outside the homepage. */

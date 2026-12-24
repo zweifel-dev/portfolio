@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Contrast, Hand, LifeBuoy, Mail, PackagePlus, Scale, Shield, Tags } from "lucide-react";
+import { ArrowUpRight, BookOpen, Contrast, Hand, LifeBuoy, Mail, PackagePlus, Scale, Shield } from "lucide-react";
 import { Accordion } from "@/components/clever-fox/accordion";
 import { CodeBlock } from "@/components/clever-fox/code-block";
 import { LetterReveal } from "@/components/clever-fox/letter-reveal";
@@ -120,7 +120,7 @@ export default function CleverFox({ project }: ProductProps) {
       <div className="cf-wrap">
         <section className="cf-hero cf-row">
           <div className="cf-title">
-            <div className="cf-kicker"><Tags size={17} />{project.category}</div>
+            <div className="cf-kicker"><img src={project.art.image} width="24" height="24" alt="" />{project.category}</div>
             <h1 id="clever-fox-ui-title" aria-label={project.name}>
               <LetterReveal variant="blur" duration={660}>Clever</LetterReveal>
               <br />

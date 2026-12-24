@@ -27,7 +27,7 @@ const still = rings.map(radius => ring(radius, 0));
 
 function Lines() {
   return (
-    <svg viewBox="0 0 600 460" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 640 460" fill="none" aria-hidden="true">
       {still.map((d, i) => (
         <path key={i} d={d} stroke={i < 11 ? "#cf4210" : "#6f5646"} opacity={(0.95 - (i / rings.length) * 0.75).toFixed(2)} />
       ))}
