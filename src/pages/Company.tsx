@@ -17,7 +17,7 @@ const decisions = {
   foxtrail: "Compare delivery time, cost and success rates with and without AI.",
   "midnight-alibi": "Start a case in pencil. Find it by number in the app.",
   "vulpen-design": "Move a cabinet on the plan and it moves in the 3D kitchen, too.",
-  "clever-fox-ui": "A wave starts where you press. It stays still for people who ask for less motion.",
+  "clever-fox-ui": "The ripple starts where you press. People who ask for less motion get a still button.",
 };
 
 function DecisionArt({ project }: { project: Project }) {
