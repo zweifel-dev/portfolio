@@ -26,6 +26,7 @@ export default {
 					ft: { bg: "var(--project-ft-bg)", ink: "var(--project-ft-ink)", accent: "var(--project-ft-accent)" },
 					ma: { bg: "var(--project-ma-bg)", ink: "var(--project-ma-ink)", accent: "var(--project-ma-accent)" },
 					vd: { bg: "var(--project-vd-bg)", ink: "var(--project-vd-ink)", accent: "var(--project-vd-accent)" },
+					cf: { bg: "var(--project-cf-bg)", ink: "var(--project-cf-ink)", accent: "var(--project-cf-accent)" },
 				},
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

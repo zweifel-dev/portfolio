@@ -33,6 +33,15 @@
   --muted-ink: #faf5eb;
   --focus: var(--spot);
 }
+[data-product="cf"] {
+  --spot: var(--project-cf-accent);
+  --field: var(--project-cf-bg);
+  --type: var(--project-cf-ink);
+  --tile: #fff;
+  --tab: #ffe4ce;
+  --muted-ink: #514c46;
+  --focus: var(--spot);
+}
 :is(.showcase, .gallery-piece) :is(.spot-action, .round-control:hover) { color: var(--field); }
 .showcase :is(.product-stage, .product-picker button[aria-pressed=true]) { color: var(--type); }
 .showcase .product-title { color: var(--type); }

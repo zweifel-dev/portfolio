@@ -84,9 +84,10 @@ function productDetails(product: Project, page: Page) {
   if (product.slug === "midnight-alibi") return { mainEntity: videoGame, mentions: puzzleBook };
   return {
     mainEntity: {
-      "@type": "WebApplication", "@id": canonicalUrl(page.path) + "#app",
+      "@type": product.slug === "clever-fox-ui" ? "SoftwareApplication" : "WebApplication",
+      "@id": canonicalUrl(page.path) + "#app",
       name: product.name, description: product.description, url: product.primaryAction.href,
-      applicationCategory: product.slug === "foxtrail" ? "DeveloperApplication" : "DesignApplication",
+      applicationCategory: product.slug === "vulpen-design" ? "DesignApplication" : "DeveloperApplication",
       image: SITE_URL + (page.ogImage ?? product.art.image), publisher: ref(organization),
     },
   };

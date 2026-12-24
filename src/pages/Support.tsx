@@ -37,7 +37,7 @@ const Support = () => {
         title="Product help"
       />
       <section className="page-section support-body" data-tone="read" data-label="Support">
-        <div className="page-container grid gap-6 lg:grid-cols-3">
+        <div className="page-container grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           <SectionNav label="Product help" items={products} />
           {activeProjects.map((p) => (
             <section id={p.slug} key={p.slug} tabIndex={-1} aria-labelledby={`${p.slug}-h`} className="scroll-mt-24 support-card surface-card flex flex-col p-7 lg:p-8" data-product={p.colors}>

@@ -336,6 +336,7 @@ test.describe("company pages", () => {
       ["foxtrail", "Foxtrail", "ft", "https://foxtrail.tech"],
       ["midnight-alibi", "Midnight Alibi", "ma", "/midnight-alibi/"],
       ["vulpen-design", "Vulpen Design", "vd", "https://vulpendesign.com"],
+      ["clever-fox-ui", "Clever Fox UI", "cf", "https://cleverfox.zweifel.tech"],
     ]) {
       await trigger.click();
       await menu.locator(`a[href="/products/${slug}"]`).click();
@@ -378,6 +379,8 @@ test.describe("company pages", () => {
       } else if (tone === "ma") {
         await main.getByRole("button", { name: "Try a case" }).click();
         await expect(main.getByRole("button", { name: "Reveal a clue" })).toBeVisible();
+      } else if (tone === "cf") {
+        await expect(main.getByRole("button", { name: "Send a pulse" })).toBeVisible();
       } else {
         await expect(main.locator(".folio-art .room-model")).toBeVisible();
         await expect(main.getByRole("slider", { name: "Compare kitchen views" })).toBeVisible();
@@ -603,9 +606,9 @@ test.describe("company pages", () => {
     const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
     try {
       await page.goto("/");
-      await expect(page.locator(".home-static-products").getByRole("link")).toHaveCount(3);
+      await expect(page.locator(".home-static-products").getByRole("link")).toHaveCount(4);
       await expect(page.locator(".home-static-products a").first()).toBeVisible();
-      for (const slug of ["foxtrail", "midnight-alibi", "vulpen-design"]) {
+      for (const slug of ["foxtrail", "midnight-alibi", "vulpen-design", "clever-fox-ui"]) {
         await page.goto(`/products/${slug}/`);
         if (slug === "foxtrail") {
           await expect(page.locator(".foxtrail-art img")).toBeVisible();
@@ -613,7 +616,7 @@ test.describe("company pages", () => {
         }
         const menu = page.getByRole("navigation", { name: "Main" }).locator(".product-menu");
         await menu.locator("summary").click();
-        await expect(menu.getByRole("link")).toHaveCount(3);
+        await expect(menu.getByRole("link")).toHaveCount(4);
         await menu.locator("summary").click();
         const link = page.getByRole("article").locator(".spot-action");
         await link.scrollIntoViewIfNeeded();
@@ -665,6 +668,7 @@ test.describe("company pages", () => {
     }
     for (const p of ["/midnight-alibi/privacy/", "/midnight-alibi/terms/", "/midnight-alibi/delete-account/"]) expect(links).toContain(p);
     expect(links.some((h) => h.startsWith("https://vulpendesign.com"))).toBe(true);
+    for (const p of ["https://cleverfox.zweifel.tech/library/guides/", "https://cleverfox.zweifel.tech/terms", "mailto:cleverfox-support@zweifel.tech"]) expect(links).toContain(p);
   });
 
   test("contact page is an intake form, not a mail link", async ({ page }) => {
