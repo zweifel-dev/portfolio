@@ -1028,3 +1028,15 @@ test.describe("screenshots for review", () => {
     });
   }
 });
+
+test("saved pages give each animated number once", async ({ request }) => {
+  for (const [path, expected] of [
+    ["/products/midnight-alibi/", "80 cases on paper"],
+    ["/products/vulpen-design/", "189 sq ft"],
+    ["/products/foxtrail/", "2.5 days sooner"],
+  ]) {
+    const html = await (await request.get(path)).text();
+    expect(html).not.toContain("fox-ticker__readout");
+    expect(html.replace(/<[^>]+>/g, "")).toContain(expected);
+  }
+});

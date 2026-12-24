@@ -50,10 +50,12 @@ async function snapshot(page, base, urlPath, expectedTitle) {
         }));
       }
     }
-    // A rolling number holds its value for screen readers and its starting digit, so a heading that
-    // counts to 80 saves as "800". Save only the value. The page draws the animation again when it loads.
-    for (const ticker of node.querySelectorAll("h2 .fox-ticker")) {
+    // A rolling number holds its value for screen readers and its digits for the animation, so 80 saves
+    // as "800" and 189 as "189189". Save only the value, with a space before a unit in the next element.
+    // The page draws the animation again when it loads.
+    for (const ticker of node.querySelectorAll(".fox-ticker")) {
       ticker.textContent = ticker.querySelector(".fox-ticker__spoken").textContent;
+      if (ticker.nextSibling?.nodeType === Node.ELEMENT_NODE) ticker.after(" ");
     }
     // A prerendered contact form has no submit handler yet.
     node.querySelector(".inquiry-form button[type=submit]")?.setAttribute("disabled", "");
