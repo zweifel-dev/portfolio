@@ -131,6 +131,13 @@ for (const mobile of [false, true]) {
   });
 }
 
+test("the saved page gives the number of cases in the book once", async ({ request }) => {
+  const html = await (await request.get(route)).text();
+  const text = html.replace(/<[^>]+>/g, "");
+  expect(text).toContain("80 cases on paper");
+  expect(text).not.toContain("800 cases");
+});
+
 test("reduced motion and compact phones keep each stop readable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 320, height: 568 });
