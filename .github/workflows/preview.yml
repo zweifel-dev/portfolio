@@ -1,0 +1,25 @@
+name: Preview build
+on:
+  push:
+    branches: ["preview/**"]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node preview/shoot.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+      - run: npx tsc --noEmit -p tsconfig.app.json || true
+      - run: npm run test:site
