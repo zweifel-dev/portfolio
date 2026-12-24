@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Company website for Zweifel Tech LLC, hosted on GitHub Pages at zweifel.tech: services, the Method (the company's published AI-enabled delivery method), projects (Midnight Alibi, Vulpen Design), company and support pages. Brandon Zweifel's personal site lives under `/brandon` with its own header and is linked from the company footer and the "Who you'll work with" block (`FounderBlock`) on Home and Services. React + TypeScript SPA built with Vite and prerendered to static HTML per page.
+Company website for Zweifel Tech LLC, hosted on GitHub Pages at zweifel.tech: services, the Method (the company's published AI-enabled delivery method), products (Foxtrail, Midnight Alibi, Vulpen Design, Clever Fox UI), company and support pages. Brandon Zweifel's personal site lives under `/brandon` with its own header and is linked from the company footer and the "Who you'll work with" block (`FounderBlock`) on Home and Services. React + TypeScript SPA built with Vite and prerendered to static HTML per page.
 
 ## Commands
 
@@ -42,7 +42,7 @@ npm run preview    # Preview production build
 ### UI Components
 - **shadcn/ui** components in `src/components/ui/` — Radix UI primitives styled with Tailwind. These are library code; modify only if customizing component behavior.
 - **Custom components** in `src/components/`: `Layout.tsx`, `Navigation.tsx`, `PageHero.tsx` (navy band at the top of each page), `SectionHeading.tsx` (eyebrow + heading), `Portrait.tsx` (headshot from the 480/960 px copies; the original is 9 MB), `ScrollReveal.tsx` (plain wrappers kept for layout; no animation, content is visible without JavaScript)
-- **Company data**: `src/lib/company.ts` (legal name, email, mailing address, logo set), `src/lib/services.ts` (the three services), `src/lib/projects.ts` (Midnight Alibi and Vulpen Design, their art, colors and support links)
+- **Company data**: `src/lib/company.ts` (legal name, email, mailing address, logo set), `src/lib/services.ts` (the three services), `src/lib/projects.ts` (the four products, their art, colors and support links)
 - **Method**: `src/lib/method.ts` lists the seven pages; their content is structured data in `src/content/method/` (from white paper v9.3, employer names removed), rendered by `src/pages/method/MethodPage.tsx` with figures from `src/components/method/Figures.tsx`. No download link: the Method is read on the site
 - **Personal site**: `src/lib/personal.ts` (name, email, LinkedIn, case-study cards) and `src/lib/resume.ts` (experience, loaded only by the personal About page). No phone number or home location anywhere. Case study pages use `CaseFacts` and `RelatedWork` from `src/components/CaseStudy.tsx`
 - **Contact form**: `/contact` is an intake form (`src/pages/Contact.tsx`, `src/lib/inquiry.ts`). It writes to the Firestore collection `inquiries` in the website's Firebase project, and an Apps Script under the company Workspace account (`firebase/apps-script/`) emails each one to the company inbox every five minutes, so the project stays on the free Spark plan. The web app config goes in `src/lib/firebase-config.ts`; rules and setup steps are in `firebase/`. "Start a conversation" buttons link to `/contact?topic=...`, never to a mailto
@@ -70,7 +70,8 @@ GitHub Actions workflow (`.github/workflows/deploy.yml`) installs Chromium for t
 ### Content rules
 - **Company pages never name Brandon's employer** (HHAeXchange) or its internal systems; the build's content check enforces this. The employer appears only on the personal About page.
 - **Experity is under an NDA.** Brandon left Experity in 2026. Describe that work only at résumé level, as on the About page: no internal dollar figures or metrics, executive quotes, product analytics findings, vendor contracts, system names, org charts or internal documents. The Experity deep dives and MBA files about Experity were removed for this reason; don't bring them back. Three leadership case studies (`/brandon/work/ai-augmented-sdlc`, `/brandon/work/team-scaling-leadership`, `/brandon/work/delta-framework-implementation`) are deliberately anonymized: they don't name the company, and carry no internal figures, system or vendor names, or org charts. Keep them that way. The only figures they use are ones on the About page (team growth from 15 to 65+, seven production agents).
-- Brandon is Director of Software Engineering at HHAeXchange (2026 – present) and founder of Zweifel Tech LLC, which sells software design, architecture and AI-adoption services and owns Midnight Alibi and Vulpen Design. Consulting through Zweifel Tech is cleared with his employer.
+- Brandon is Director of Software Engineering at HHAeXchange (2026 – present) and founder of Zweifel Tech LLC, which sells software design, architecture and AI-adoption services and owns Foxtrail, Midnight Alibi, Vulpen Design and Clever Fox UI. Consulting through Zweifel Tech is cleared with his employer.
+- **Clever Fox UI**: never state how many components there are, in total or by category. Describe only what is released on cleverfox.zweifel.tech.
 
 ## TypeScript Config
 

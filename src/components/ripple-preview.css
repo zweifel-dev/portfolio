@@ -1,0 +1,58 @@
+/* Clever Fox UI demo. It keeps the library's own light palette on every page. */
+.ripple-preview {
+  --fox-text: var(--project-cf-ink);
+  --fox-focus: #2456b2;
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--project-cf-ink);
+  background: #fff;
+  border: 1px solid #48342626;
+  border-radius: 1.35rem;
+  box-shadow: 0 24px 54px -34px #43240c80;
+}
+/* The company pages set their own slider colors. */
+.ripple-preview[data-product] .fox-range {
+  --fox-accent: var(--project-cf-accent);
+  --fox-accent-hover: #9d3207;
+  --fox-on-accent: #fff;
+  --fox-bg: #fff;
+  --fox-subtle: #ffeddf;
+  --fox-border: #91877f;
+  --fox-focus: #2456b2;
+}
+.ripple-stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(9rem, 22vw, 14rem);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle, #bb380826 1px, transparent 1.4px) center / 16px 16px,
+    radial-gradient(ellipse at 60% 40%, #ffe4ce, var(--project-cf-bg) 72%);
+}
+.ripple-preview .fox-ripple.fox-button[data-emphasis="primary"] {
+  --fox-button-face: #26211e;
+  --fox-button-edge: #0d0c0b;
+  --fox-button-hover: #342c27;
+  --fox-ripple-ink: #ff925c;
+  --fox-button-depth: 0 10px 22px -8px #43240c80;
+  --fox-button-lip: inset 0 1px 2px #ffffff5e, inset 0 -3px 0 #0d0c0b;
+  min-width: min(100%, 13rem);
+}
+.ripple-preview .fox-ripple.fox-button[data-emphasis="primary"]::before { background-image: none; }
+.ripple-preview code {
+  display: block;
+  padding: .8rem 1rem;
+  border-radius: .7rem;
+  background: #23211d;
+  color: #ffd9c2;
+  font: 450 clamp(.75rem, 1.4vw, .875rem)/1.6 "JetBrains Mono Variable", monospace;
+  overflow-wrap: anywhere;
+}
+.ripple-preview code b { color: #ff925c; font-weight: 600; }
+.ripple-preview code span { color: #fff; }
+
+.wave-fox { position: relative; display: block; width: 100%; }
+.wave-fox svg { display: block; width: 100%; height: auto; }
+.wave-fox img { position: absolute; left: 46.875%; top: 50%; width: 21.5%; height: auto; translate: -50% -50%; }

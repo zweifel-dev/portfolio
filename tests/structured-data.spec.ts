@@ -59,7 +59,7 @@ test("separate sitemaps cover the published pages and each has a single, scoped 
           expect(entry.mainEntity["@type"]).toBe("VideoGame");
           expect(entry.mentions["@type"]).toBe("Book");
         } else if (url.includes("/products/")) {
-          expect(entry.mainEntity["@type"]).toBe("WebApplication");
+          expect(entry.mainEntity["@type"]).toBe(url.includes("/clever-fox-ui/") ? "SoftwareApplication" : "WebApplication");
         } else if (url.includes("/services/") && url !== canonicalUrl("/services")) {
           expect(entry.mainEntity["@type"]).toBe(url.includes("/ai-training/") ? "LearningResource" : "Service");
         }

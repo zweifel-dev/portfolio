@@ -72,7 +72,7 @@ export const routes: RouteEntry[] = [
     component: Home,
     title: "Zweifel Tech LLC · Software, AI SDLC guides and consulting",
     description:
-      "Explore Foxtrail for AI SDLC metrics, Midnight Alibi and Vulpen Design. Read our guides to software delivery with AI.",
+      "Explore Foxtrail for AI SDLC metrics, Midnight Alibi, Vulpen Design and Clever Fox UI. Read our guides to software delivery with AI.",
     section: "company",
   },
   {
@@ -129,7 +129,7 @@ export const routes: RouteEntry[] = [
     component: product.colors === "ma" ? MidnightAlibi : Projects,
     title: `${product.name} · ${product.category} · Zweifel Tech LLC`,
     description: product.description,
-    ogImage: { ft: foxDeliveryArt.large, ma: "/midnight-alibi/assets/og-image.jpg", vd: "/brand/kitchen.webp" }[product.colors],
+    ogImage: { ft: foxDeliveryArt.large, ma: "/midnight-alibi/assets/og-image.jpg", vd: "/brand/kitchen.webp", cf: "/brand/clever-fox-share.webp" }[product.colors],
     nav: index === 0 ? { area: "primary", label: "Products", order: 1 } : undefined,
     section: "projects",
   })),
@@ -147,7 +147,7 @@ export const routes: RouteEntry[] = [
     component: Support,
     title: "Support · Zweifel Tech LLC",
     description:
-      "Get support for Foxtrail, Midnight Alibi and Vulpen Design. Find documentation, privacy policies, terms and data deletion instructions.",
+      "Get support for Foxtrail, Midnight Alibi, Vulpen Design and Clever Fox UI. Find documentation, privacy policies, terms and data deletion instructions.",
     nav: { area: "footer", label: "Support", order: 1 },
     section: "company",
   },

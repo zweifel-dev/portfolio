@@ -3,6 +3,7 @@ import Link from "@/components/PageLink";
 import { productPath, type Project } from "@/lib/projects";
 import FoxtrailArtwork from "./FoxtrailArtwork";
 import FoxtrailExample from "./FoxtrailExample";
+import RipplePreview from "./RipplePreview";
 import { AlibiPreview, RoomPreview } from "./ProductPreviews";
 
 export function ProductActions({ project, gallery = false }: { project: Project; gallery?: boolean }) {
@@ -23,6 +24,7 @@ export function ProductActions({ project, gallery = false }: { project: Project;
 
 export function ProductDemo({ project }: { project: Project }) {
   if (project.slug === "foxtrail") return <FoxtrailExample />;
+  if (project.slug === "clever-fox-ui") return <RipplePreview />;
   return project.slug === "midnight-alibi" ? <AlibiPreview /> : <RoomPreview />;
 }
 

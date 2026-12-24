@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Mail } from "lucide-react";
 import Scene from "@/components/Scene";
 import FoxtrailExample from "@/components/FoxtrailExample";
 import ServiceArt from "@/components/ServiceArt";
+import WaveFox from "@/components/WaveFox";
 import { company } from "@/lib/company";
 import { methodPath } from "@/lib/guides";
 import { activeProjects, productPath, type Project } from "@/lib/projects";
@@ -16,6 +17,7 @@ const decisions = {
   foxtrail: "Compare delivery time, cost and success rates with and without AI.",
   "midnight-alibi": "Start a case in pencil. Find it by number in the app.",
   "vulpen-design": "Move a cabinet on the plan and it moves in the 3D kitchen, too.",
+  "clever-fox-ui": "The ripple starts where you press. People who ask for less motion get a still button.",
 };
 
 function DecisionArt({ project }: { project: Project }) {
@@ -26,6 +28,7 @@ function DecisionArt({ project }: { project: Project }) {
       <img loading="lazy" src="/midnight-alibi/assets/screens/casebook.webp" alt="Case numbers in the app" />
     </a>
   );
+  if (project.slug === "clever-fox-ui") return <WaveFox />;
   return (
     <div className="kitchen-pair">
       <img loading="lazy" src="/brand/plan.webp" alt="Kitchen floor plan" />
@@ -170,7 +173,7 @@ export default function Company() {
         <div ref={notes} className="company-notes">
           <div className="company-intro" data-active={index === -1}>
             <h2>Software, guides <em>and consulting.</em></h2>
-            <p>We make software for engineering teams and home designers. We publish mysteries, too.</p>
+            <p>We make software for engineering teams, React developers and home designers. We publish mysteries, too.</p>
             <HoverButton data-preview="company-intro" className="studio-next" indicator="chevron" onClick={() => select(0)}>Explore Foxtrail</HoverButton>
           </div>
           {activeProjects.map(project => (

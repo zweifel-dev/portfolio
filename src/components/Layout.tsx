@@ -40,7 +40,7 @@ function useSectionColors(path: string) {
       const tone = current?.dataset.tone || root.dataset.base;
       if (tone !== header.dataset.tone) {
         // Cross-fading light text and dark text loses contrast midway through the fade.
-        const light = (value: string) => value === "paper" || value === "read";
+        const light = (value: string) => value === "paper" || value === "read" || value === "cf";
         header.toggleAttribute("data-fade", !!header.dataset.tone && light(header.dataset.tone) === light(tone));
         header.dataset.tone = tone;
       }
@@ -100,7 +100,7 @@ export default function Layout() {
   const base = product?.colors ?? (path === "/" ? "home" : "paper");
   const tail = product?.colors ?? "paper";
   // These products include their own help and privacy sections.
-  const next = base === "ma" || base === "vd" ? undefined : ending(path);
+  const next = ["ma", "vd", "cf"].includes(base) ? undefined : ending(path);
   const credit = <><img src={company.logo.mark.src96} alt="" width="34" height="34" loading="lazy" />{copyright()}</>;
   const footerLinks = [
     ...activeProjects.map(p => ({ path: productPath(p), label: p.name })),

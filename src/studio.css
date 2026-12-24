@@ -224,7 +224,7 @@
 .section-nav .fox-pill-nav__track a[aria-current]::after { height: 2px; bottom: 6px; background: currentColor; }
 .section-nav .fox-pill-nav__track a:focus-visible { outline-color: currentColor; }
 
-.support-body .section-nav { display: none; }
+.support-body .section-nav { display: none; grid-column: 1 / -1; }
 @media(max-width: 1023px) {
   .support-body { padding-top: 1.6rem; }
   .support-body .section-nav { display: block; width: min(100%,32rem); margin-inline: auto; }

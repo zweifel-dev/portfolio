@@ -10,20 +10,23 @@ import FoxtrailArtwork from "@/components/FoxtrailArtwork";
 import FoxtrailExample from "@/components/FoxtrailExample";
 import ServiceRoom from "@/components/ServiceRoom";
 import { AlibiPreview } from "@/components/ProductPreviews";
+import RipplePreview from "@/components/RipplePreview";
 import RoomModel from "@/components/RoomModel";
 import Scene from "@/components/Scene";
+import WaveFox from "@/components/WaveFox";
 
 const descriptions = {
   ft: "Compare delivery time, cost and success rates for software changes with and without AI.",
   ma: "Solve a murder mystery one clue at a time, in the daily game or the book of 80 cases.",
   vd: "Draw a floor plan, arrange the furniture and see the room take shape in 3D.",
+  cf: "Add React components that respond to each press, hold and drag. The free ones need no account.",
 };
 
 function ProductArt({ project }: { project: Project }) {
   if (project.colors === "ft") return <FoxtrailArtwork />;
   return (
     <Scene className={`home-art home-art-${project.colors}`}>
-      {project.colors === "vd" ? <RoomModel /> : (
+      {project.colors === "vd" ? <RoomModel /> : project.colors === "cf" ? <WaveFox /> : (
         <div className="home-mystery">
           {["ada", "basil"].map(name => (
             <div key={name}><img alt="" src={`/midnight-alibi/assets/suspects/${name}.webp`} /></div>
@@ -38,6 +41,7 @@ function ProductArt({ project }: { project: Project }) {
 function Demo({ project }: { project: Project }) {
   if (project.colors === "ma") return <AlibiPreview />;
   if (project.colors === "vd") return <ServiceRoom />;
+  if (project.colors === "cf") return <RipplePreview />;
   return <FoxtrailExample tabs />;
 }
 

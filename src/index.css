@@ -400,5 +400,9 @@ any leftover bg-gradient-* class renders as a solid color.
     --project-vd-bg: #010e2f;
     --project-vd-ink: #faf5eb;
     --project-vd-accent: #f6bf0c;
+    /* Clever Fox UI, apps/landing/landing.css */
+    --project-cf-bg: #faf8f4;
+    --project-cf-ink: #201f1c;
+    --project-cf-accent: #bb3808;
   }
 }

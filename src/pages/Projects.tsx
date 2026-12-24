@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { activeProjects, productAt, productPath } from "@/lib/projects";
 import Foxtrail from "./Foxtrail";
+import CleverFox from "./CleverFox";
 import VulpenDesign from "./VulpenDesign";
 
 export default function Projects() {
@@ -25,5 +26,7 @@ export default function Projects() {
     return <Navigate replace to={productPath(legacy) + (section ? "#" + legacy.slug + "-" + section : "")} />;
   }
 
-  return project.colors === "ft" ? <Foxtrail project={project} /> : <VulpenDesign project={project} />;
+  if (project.colors === "ft") return <Foxtrail project={project} />;
+  if (project.colors === "cf") return <CleverFox project={project} />;
+  return <VulpenDesign project={project} />;
 }

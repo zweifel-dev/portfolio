@@ -2,7 +2,7 @@
 // To retire a sold or discontinued product, set status to "retired": its tile and support section disappear.
 
 export interface Project {
-  slug: "foxtrail" | "midnight-alibi" | "vulpen-design";
+  slug: "foxtrail" | "midnight-alibi" | "vulpen-design" | "clever-fox-ui";
   name: string;
   tagline: string;
   description: string;
@@ -13,7 +13,7 @@ export interface Project {
   support: { help: string; helpLabel: string; email?: string; privacy: string; terms: string; deleteData?: string; note?: string };
   art: { image: string; alt: string };
   /** Tailwind color group from the --project-* tokens in index.css */
-  colors: "ft" | "ma" | "vd";
+  colors: "ft" | "ma" | "vd" | "cf";
   status: "active" | "retired";
 }
 
@@ -106,6 +106,33 @@ export const projects: Project[] = [
       alt: "The Vulpen Design logo, a fox head on navy",
     },
     colors: "vd",
+    status: "active",
+  },
+  {
+    slug: "clever-fox-ui",
+    name: "Clever Fox UI",
+    tagline: "Give a React app motion people can feel.",
+    description: "Add React components that respond to each press, hold and drag. Try Clever Fox UI in your browser, then install the free components without an account.",
+    category: "React component library",
+    platforms: ["React projects"],
+    // Never state how many components there are, in total or by category.
+    built: [
+      "Every component and block has a live demo and a written guide. Try it before you install it.",
+      "Add one component at a time. It arrives with its styles, an example and a guide.",
+      "Light, dark and contrast themes come from one set of design tokens, so you can match your own colors.",
+      "Components follow the reduced motion preference without any setup.",
+    ],
+    primaryAction: { label: "Open Clever Fox UI", href: "https://cleverfox.zweifel.tech", external: true },
+    support: {
+      help: "https://cleverfox.zweifel.tech/library/guides/",
+      helpLabel: "Guides",
+      email: "cleverfox-support@zweifel.tech",
+      privacy: "https://cleverfox.zweifel.tech/privacy",
+      terms: "https://cleverfox.zweifel.tech/terms",
+      note: "Writing about a purchase? Use your checkout email and include the order reference. Never send your activation key or card details.",
+    },
+    art: { image: "/brand/clever-fox.svg", alt: "The Clever Fox UI logo, an orange fox head" },
+    colors: "cf",
     status: "active",
   },
 ];
