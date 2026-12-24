@@ -1040,3 +1040,15 @@ test("saved pages give each animated number once", async ({ request }) => {
     expect(html.replace(/<[^>]+>/g, "")).toContain(expected);
   }
 });
+
+test("saved pages give each product name once", async ({ request }) => {
+  for (const [path, name] of [
+    ["/products/midnight-alibi/", "Midnight Alibi"],
+    ["/products/vulpen-design/", "Vulpen Design"],
+  ]) {
+    const html = await (await request.get(path)).text();
+    expect(html).not.toContain("fox-letter-reveal__surface");
+    const heading = html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    expect(heading).toBe(name);
+  }
+});

@@ -57,6 +57,12 @@ async function snapshot(page, base, urlPath, expectedTitle) {
       ticker.textContent = ticker.querySelector(".fox-ticker__spoken").textContent;
       if (ticker.nextSibling?.nodeType === Node.ELEMENT_NODE) ticker.after(" ");
     }
+    // An animated product name holds its text for screen readers and again as letters, so "Midnight" saves
+    // as "MidnightMidnight". Save the text only, with a space before the line break.
+    for (const name of node.querySelectorAll(".fox-letter-reveal")) {
+      name.textContent = name.querySelector(".fox-letter-reveal__source")?.textContent ?? name.textContent;
+      if (name.nextSibling?.nodeType === Node.ELEMENT_NODE) name.after(" ");
+    }
     // A prerendered contact form has no submit handler yet.
     node.querySelector(".inquiry-form button[type=submit]")?.setAttribute("disabled", "");
     return root.outerHTML;
